@@ -1,234 +1,509 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Young Foundry — Where Young Minds Build</title>
+<meta name="description" content="The all-in-one coding & computational thinking platform for kids 9–14. Teachers teach, students build, parents track — all in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0A1628;--navy2:#0F1D32;--navy3:#162240;--navy4:#1E2D4F;
+  --gold:#D4A853;--gold2:#F0D68A;--gold3:#B8903A;--goldglow:rgba(212,168,83,.12);
+  --white:#F0EDE6;--white2:#C8C3BA;--white3:#8A857D;
+  --green:#34D399;--blue:#60A5FA;--pink:#F472B6;--purple:#A78BFA;--red:#FB7185;
+  --font-display:'Outfit',sans-serif;--font-body:'Plus Jakarta Sans',sans-serif;
+  --radius:16px;--radius-sm:10px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font-body);background:var(--navy);color:var(--white);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--font-body);cursor:pointer;border:none}
+img{max-width:100%}
+.container{max-width:1140px;margin:0 auto;padding:0 24px}
+section{padding:100px 0}
 
-  <title>Young Foundry Apps</title>
+/* ═══════ KEYFRAMES ═══════ */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(212,168,83,.15)}50%{box-shadow:0 0 40px rgba(212,168,83,.3)}}
+@keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(30px);transition:all .7s cubic-bezier(.16,1,.3,1)}
+.reveal.visible{opacity:1;transform:none}
 
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+/* ═══════ NAV ═══════ */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 0;transition:all .35s}
+nav.scrolled{background:rgba(10,22,40,.92);backdrop-filter:blur(20px);border-bottom:1px solid rgba(212,168,83,.1);padding:10px 0}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;max-width:1140px;margin:0 auto;padding:0 24px}
+.nav-logo{display:flex;align-items:center;gap:10px}
+.yf-mark{width:42px;height:42px;background:linear-gradient(135deg,var(--gold),var(--gold3));border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:900;font-size:18px;color:var(--navy);letter-spacing:-1px}
+.nav-brand{font-family:var(--font-display);font-weight:700;font-size:1.15rem;color:var(--white)}
+.nav-brand span{color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:32px}
+.nav-links a{font-size:.88rem;font-weight:600;color:var(--white2);transition:color .25s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--navy);font-weight:700;padding:10px 24px;border-radius:var(--radius-sm);font-size:.88rem;transition:all .25s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(212,168,83,.3)}
+.mobile-menu{display:none;background:none;border:none;color:var(--white);font-size:1.5rem;cursor:pointer}
 
-  <style>
+/* ═══════ HERO ═══════ */
+.hero{padding:160px 0 100px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(212,168,83,.08) 0%,transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(96,165,250,.06) 0%,transparent 70%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.hero-tag{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;background:var(--goldglow);border:1px solid rgba(212,168,83,.2);border-radius:100px;font-size:.78rem;font-weight:700;color:var(--gold);margin-bottom:20px;animation:fadeUp .6s ease both}
+.hero-tag span{width:6px;height:6px;border-radius:50%;background:var(--gold);animation:glow 2s infinite}
+.hero h1{font-family:var(--font-display);font-size:3.6rem;font-weight:900;line-height:1.08;letter-spacing:-2px;margin-bottom:20px;animation:fadeUp .6s .1s ease both}
+.hero h1 em{font-style:normal;color:var(--gold);position:relative}
+.hero h1 em::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:4px;background:var(--gold);opacity:.3;border-radius:2px}
+.hero-sub{font-size:1.12rem;line-height:1.7;color:var(--white2);max-width:480px;margin-bottom:32px;animation:fadeUp .6s .2s ease both}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .6s .3s ease both}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--navy);font-weight:800;padding:14px 32px;border-radius:var(--radius-sm);font-size:.95rem;transition:all .25s;box-shadow:0 4px 20px rgba(212,168,83,.2)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(212,168,83,.35)}
+.btn-outline{background:transparent;border:2px solid var(--navy4);color:var(--white);font-weight:700;padding:13px 28px;border-radius:var(--radius-sm);font-size:.95rem;transition:all .25s}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-visual{position:relative;animation:fadeUp .8s .3s ease both}
+.hero-card{background:var(--navy2);border:1px solid var(--navy4);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden}
+.hero-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--blue),var(--pink))}
+.hero-card-header{display:flex;align-items:center;gap:10px;margin-bottom:18px;font-family:var(--font-display);font-weight:700;font-size:1rem;color:var(--white)}
+.hero-card-header span{font-size:1.4rem}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.stat-box{background:var(--navy3);border-radius:var(--radius-sm);padding:14px;text-align:center}
+.stat-num{font-family:var(--font-display);font-size:1.6rem;font-weight:900;color:var(--gold)}
+.stat-label{font-size:.72rem;font-weight:600;color:var(--white3);margin-top:2px}
+.hero-progress{display:flex;flex-direction:column;gap:8px}
+.prog-row{display:flex;align-items:center;gap:10px}
+.prog-label{font-size:.78rem;font-weight:600;color:var(--white2);width:90px}
+.prog-bar{flex:1;height:8px;background:var(--navy3);border-radius:4px;overflow:hidden}
+.prog-fill{height:100%;border-radius:4px;transition:width 1.5s ease}
+.floating-badge{position:absolute;padding:10px 16px;background:var(--navy2);border:1px solid var(--navy4);border-radius:var(--radius-sm);font-size:.78rem;font-weight:700;animation:float 3s ease infinite;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.fb1{top:-20px;right:-10px;color:var(--green);animation-delay:0s}
+.fb2{bottom:10px;left:-30px;color:var(--blue);animation-delay:1s}
 
-    :root{
-      --navy:#07111E;
-      --navy-light:#12233B;
-      --gold:#C9A84C;
-      --cream:#F5EFE0;
-      --text:#D6DCE5;
-      --card:rgba(255,255,255,0.04);
-      --border:rgba(201,168,76,0.15);
-    }
+/* ═══════ ROLES ═══════ */
+.roles{background:var(--navy2)}
+.section-tag{display:inline-block;font-size:.78rem;font-weight:800;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:12px}
+.section-title{font-family:var(--font-display);font-size:2.5rem;font-weight:900;letter-spacing:-1.5px;margin-bottom:12px}
+.section-sub{font-size:1rem;color:var(--white2);max-width:560px;line-height:1.65;margin-bottom:48px}
+.roles-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.role-card{background:var(--navy);border:1px solid var(--navy4);border-radius:var(--radius);padding:32px 24px;transition:all .35s;position:relative;overflow:hidden}
+.role-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:3px 3px 0 0;transition:height .35s}
+.role-card:hover{transform:translateY(-6px);border-color:transparent}
+.role-card:hover::before{height:100%;opacity:.06}
+.role-card.student::before{background:var(--blue)}
+.role-card.teacher::before{background:var(--gold)}
+.role-card.parent::before{background:var(--pink)}
+.role-card:hover.student{border-color:rgba(96,165,250,.3)}
+.role-card:hover.teacher{border-color:rgba(212,168,83,.3)}
+.role-card:hover.parent{border-color:rgba(244,114,182,.3)}
+.role-emoji{font-size:2.4rem;margin-bottom:14px;display:block}
+.role-title{font-family:var(--font-display);font-size:1.3rem;font-weight:800;margin-bottom:8px;position:relative;z-index:1}
+.role-desc{font-size:.88rem;line-height:1.65;color:var(--white2);position:relative;z-index:1;margin-bottom:18px}
+.role-features{list-style:none;display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.role-features li{font-size:.82rem;font-weight:600;color:var(--white2);padding-left:20px;position:relative}
+.role-features li::before{content:'✦';position:absolute;left:0;font-size:.7rem}
+.role-card.student .role-features li::before{color:var(--blue)}
+.role-card.teacher .role-features li::before{color:var(--gold)}
+.role-card.parent .role-features li::before{color:var(--pink)}
 
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
+/* ═══════ FEATURES ═══════ */
+.features-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.feat-card{background:var(--navy2);border:1px solid var(--navy4);border-radius:var(--radius);padding:28px;transition:all .3s}
+.feat-card:hover{border-color:var(--gold);transform:translateY(-4px)}
+.feat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:14px}
+.feat-title{font-family:var(--font-display);font-weight:800;font-size:1.1rem;margin-bottom:6px}
+.feat-desc{font-size:.85rem;line-height:1.6;color:var(--white2)}
 
-    body{
-      font-family:'DM Sans',sans-serif;
-      background:
-        radial-gradient(circle at top right,#1A2D4A 0%,transparent 30%),
-        linear-gradient(160deg,var(--navy),#0D1B2A 55%,#152841 100%);
-      color:var(--cream);
-      min-height:100vh;
-      padding:40px 20px;
-    }
+/* ═══════ TRACKS ═══════ */
+.tracks{background:var(--navy2)}
+.track-path{display:flex;align-items:center;gap:0;overflow-x:auto;padding:20px 0}
+.track-node{flex-shrink:0;width:150px;text-align:center}
+.track-circle{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 10px;border:3px solid var(--navy4);transition:all .35s}
+.track-node:hover .track-circle{transform:scale(1.12);border-color:var(--gold)}
+.track-label{font-size:.82rem;font-weight:700;color:var(--white2)}
+.track-level{font-size:.68rem;color:var(--white3);font-weight:600;margin-top:2px}
+.track-arrow{flex-shrink:0;font-size:1.2rem;color:var(--gold);margin:0 -6px}
 
-    .container{
-      max-width:1200px;
-      margin:auto;
-    }
+/* ═══════ APPS ═══════ */
+.apps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.app-card{background:var(--navy2);border:1px solid var(--navy4);border-radius:var(--radius);overflow:hidden;transition:all .3s}
+.app-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.3)}
+.app-preview{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative;overflow:hidden}
+.app-preview::after{content:'';position:absolute;bottom:0;left:0;right:0;height:60px;background:linear-gradient(transparent,var(--navy2))}
+.app-body{padding:20px}
+.app-tag{font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.app-name{font-family:var(--font-display);font-weight:800;font-size:1.1rem;margin-bottom:6px}
+.app-desc{font-size:.82rem;color:var(--white2);line-height:1.55;margin-bottom:14px}
+.app-link{font-size:.82rem;font-weight:700;color:var(--gold);display:inline-flex;align-items:center;gap:6px;transition:gap .2s}
+.app-link:hover{gap:10px}
 
-    .hero{
-      text-align:center;
-      margin-bottom:60px;
-    }
+/* ═══════ PRICING ═══════ */
+.pricing{background:var(--navy2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+.price-card{background:var(--navy);border:1px solid var(--navy4);border-radius:var(--radius);padding:32px 24px;transition:all .3s;position:relative}
+.price-card.featured{border-color:var(--gold);box-shadow:0 0 40px rgba(212,168,83,.1)}
+.price-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--navy);font-size:.72rem;font-weight:800;padding:4px 16px;border-radius:100px}
+.price-name{font-family:var(--font-display);font-weight:800;font-size:1.2rem;margin-bottom:4px}
+.price-for{font-size:.82rem;color:var(--white3);margin-bottom:16px}
+.price-amount{font-family:var(--font-display);font-size:2.8rem;font-weight:900;color:var(--gold);margin-bottom:4px}
+.price-amount span{font-size:1rem;font-weight:600;color:var(--white3)}
+.price-period{font-size:.78rem;color:var(--white3);margin-bottom:24px}
+.price-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.price-features li{font-size:.85rem;font-weight:600;color:var(--white2);padding-left:24px;position:relative}
+.price-features li::before{content:'✓';position:absolute;left:0;color:var(--green);font-weight:800}
+.price-btn{width:100%;padding:14px;border-radius:var(--radius-sm);font-weight:800;font-size:.92rem;transition:all .25s;text-align:center}
+.price-btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold3));color:var(--navy)}
+.price-btn.outline{background:transparent;border:2px solid var(--navy4);color:var(--white)}
+.price-btn:hover{transform:translateY(-2px)}
 
-    .logo{
-      width:90px;
-      height:90px;
-      border-radius:20px;
-      background:linear-gradient(135deg,var(--gold),#A07830);
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      margin:0 auto 24px;
-      color:#07111E;
-      font-size:34px;
-      font-weight:700;
-      box-shadow:0 10px 40px rgba(201,168,76,0.25);
-    }
+/* ═══════ BLOG ═══════ */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.blog-card{background:var(--navy2);border:1px solid var(--navy4);border-radius:var(--radius);overflow:hidden;transition:all .3s}
+.blog-card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.blog-img{height:140px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.blog-body{padding:20px}
+.blog-category{font-size:.68rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:6px}
+.blog-title{font-family:var(--font-display);font-weight:800;font-size:1rem;margin-bottom:8px;line-height:1.35}
+.blog-excerpt{font-size:.82rem;color:var(--white2);line-height:1.55;margin-bottom:12px}
+.blog-meta{font-size:.72rem;color:var(--white3);font-weight:600;display:flex;align-items:center;gap:8px}
 
-    h1{
-      font-size:48px;
-      margin-bottom:14px;
-      color:var(--cream);
-    }
+/* ═══════ CTA ═══════ */
+.cta-section{text-align:center;position:relative}
+.cta-section::before{content:'';position:absolute;top:50%;left:50%;width:500px;height:500px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(212,168,83,.06) 0%,transparent 70%);pointer-events:none}
+.cta-title{font-family:var(--font-display);font-size:2.8rem;font-weight:900;letter-spacing:-1.5px;margin-bottom:16px}
+.cta-sub{font-size:1.05rem;color:var(--white2);max-width:500px;margin:0 auto 32px;line-height:1.65}
 
-    .subtitle{
-      color:var(--text);
-      font-size:18px;
-      max-width:700px;
-      margin:auto;
-      line-height:1.7;
-    }
+/* ═══════ FOOTER ═══════ */
+footer{background:var(--navy2);border-top:1px solid var(--navy4);padding:60px 0 32px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-brand{font-family:var(--font-display);font-weight:800;font-size:1.2rem;margin-bottom:10px}
+.footer-brand span{color:var(--gold)}
+.footer-desc{font-size:.82rem;color:var(--white3);line-height:1.6;max-width:280px}
+.footer-col h4{font-family:var(--font-display);font-weight:700;font-size:.88rem;margin-bottom:14px;color:var(--white)}
+.footer-col a{display:block;font-size:.82rem;color:var(--white3);font-weight:500;padding:4px 0;transition:color .2s}
+.footer-col a:hover{color:var(--gold)}
+.footer-bottom{border-top:1px solid var(--navy4);padding-top:24px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--white3)}
 
-    .grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-      gap:24px;
-    }
-
-    .card{
-      background:var(--card);
-      border:1px solid var(--border);
-      border-radius:20px;
-      padding:28px;
-      transition:0.3s;
-      backdrop-filter:blur(8px);
-    }
-
-    .card:hover{
-      transform:translateY(-6px);
-      border-color:rgba(201,168,76,0.4);
-      box-shadow:0 18px 50px rgba(0,0,0,0.4);
-    }
-
-    .emoji{
-      font-size:44px;
-      margin-bottom:18px;
-    }
-
-    .card h2{
-      font-size:26px;
-      margin-bottom:10px;
-    }
-
-    .card p{
-      color:var(--text);
-      line-height:1.6;
-      margin-bottom:24px;
-      min-height:70px;
-    }
-
-    .btn{
-      display:inline-block;
-      text-decoration:none;
-      background:linear-gradient(135deg,var(--gold),#A07830);
-      color:#07111E;
-      padding:12px 22px;
-      border-radius:12px;
-      font-weight:700;
-      transition:0.25s;
-    }
-
-    .btn:hover{
-      transform:scale(1.04);
-    }
-
-    footer{
-      text-align:center;
-      margin-top:70px;
-      color:#7F8DA3;
-      font-size:14px;
-    }
-
-    @media(max-width:700px){
-
-      h1{
-        font-size:34px;
-      }
-
-      .subtitle{
-        font-size:16px;
-      }
-
-    }
-
-  </style>
+/* ═══════ RESPONSIVE ═══════ */
+@media(max-width:900px){
+  .hero-grid,.roles-grid,.features-grid,.pricing-grid,.footer-grid{grid-template-columns:1fr}
+  .apps-grid,.blog-grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:2.4rem}
+  .section-title{font-size:2rem}
+  .nav-links{display:none}
+  .mobile-menu{display:block}
+  .hero-visual{margin-top:40px}
+  .track-path{flex-wrap:wrap;gap:12px;justify-content:center}
+  .track-arrow{display:none}
+  .pricing-grid{gap:16px}
+  .price-card.featured{order:-1}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .hero-grid{gap:32px}
+  .hero h1{font-size:2.8rem}
+}
+</style>
 </head>
-
 <body>
 
-  <div class="container">
-
-    <section class="hero">
-
-      <div class="logo">
-        YF
-      </div>
-
-      <h1>Young Foundry Apps</h1>
-
-      <p class="subtitle">
-        Interactive learning experiences, computational thinking tools,
-        logic games, and coding playgrounds for young innovators.
-      </p>
-
-    </section>
-
-    <section class="grid">
-
-      <div class="card">
-
-        <div class="emoji">🧠</div>
-
-        <h2>ThinkFirst</h2>
-
-        <p>
-          Learn computational thinking, sequencing, loops,
-          conditionals, and problem solving through interactive challenges.
-        </p>
-
-        <a class="btn" href="thinkfirst.html">
-          Launch App
-        </a>
-
-      </div>
-
-      <div class="card">
-
-        <div class="emoji">⚡</div>
-
-        <h2>AlgoLab</h2>
-
-        <p>
-          Explore algorithms visually with sorting,
-          searching, and data structure simulations designed for students.
-        </p>
-
-        <a class="btn" href="algolab.html">
-          Launch App
-        </a>
-
-      </div>
-
-      <div class="card">
-
-        <div class="emoji">🧩</div>
-
-        <h2>Logic Flow Designer</h2>
-
-        <p>
-          Build flowcharts, create logic systems,
-          and design computational workflows visually.
-        </p>
-
-        <a class="btn" href="yf-logic-flow-designer.html">
-          Launch App
-        </a>
-
-      </div>
-
-    </section>
-
-    <footer>
-      © 2026 Young Foundry • Built for curious minds
-    </footer>
-
+<!-- ═══════ NAV ═══════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="yf-mark">YF</div>
+      <span class="nav-brand">Young <span>Foundry</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="#roles">Who It's For</a>
+      <a href="#apps">App Showcase</a>
+      <a href="#free-apps">Free Apps</a>
+      <a href="#blog">Blog</a>
+      <a href="#apps" class="nav-cta">Explore Apps →</a>
+    </div>
+    <button class="mobile-menu" onclick="document.querySelector('.nav-links').classList.toggle('show')">☰</button>
   </div>
+</nav>
 
+<!-- ═══════ HERO ═══════ -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-tag"><span></span> Now open for early access</div>
+        <h1>Where Young Minds <em>Build</em></h1>
+        <p class="hero-sub">The all-in-one coding & computational thinking platform for ages 9–14. Teachers teach. Students build. Parents track. All in one place.</p>
+        <div class="hero-actions">
+          <a href="#apps" class="btn-gold">Explore Apps</a>
+          <a href="#free-apps" class="btn-outline">Free Apps →</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-header"><span>📊</span> Student Dashboard — Aditi, Grade 5</div>
+          <div class="hero-stats">
+            <div class="stat-box"><div class="stat-num">Level 3</div><div class="stat-label">Current Level</div></div>
+            <div class="stat-box"><div class="stat-num">87%</div><div class="stat-label">Accuracy</div></div>
+            <div class="stat-box"><div class="stat-num">6</div><div class="stat-label">Apps Available</div></div>
+          </div>
+          <div class="hero-progress">
+            <div class="prog-row"><span class="prog-label">Sequencer</span><div class="prog-bar"><div class="prog-fill" style="width:100%;background:var(--green)"></div></div></div>
+            <div class="prog-row"><span class="prog-label">Decisions</span><div class="prog-bar"><div class="prog-fill" style="width:100%;background:var(--blue)"></div></div></div>
+            <div class="prog-row"><span class="prog-label">Searching</span><div class="prog-bar"><div class="prog-fill" style="width:60%;background:var(--purple)"></div></div></div>
+            <div class="prog-row"><span class="prog-label">Sorting</span><div class="prog-bar"><div class="prog-fill" style="width:20%;background:var(--pink)"></div></div></div>
+          </div>
+        </div>
+        <div class="floating-badge fb1">🏆 3 Badges Earned!</div>
+        <div class="floating-badge fb2">🔥 5-day streak</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ ROLES ═══════ -->
+<section class="roles" id="roles">
+  <div class="container">
+    <div class="section-tag reveal">Built for Everyone</div>
+    <h2 class="section-title reveal">Three roles. One platform.</h2>
+    <p class="section-sub reveal">Teachers create classes and design learning paths. Students build, play, and level up. Parents monitor progress and celebrate wins.</p>
+    <div class="roles-grid">
+      <div class="role-card teacher reveal">
+        <span class="role-emoji">👩‍🏫</span>
+        <h3 class="role-title" style="color:var(--gold)">Teacher</h3>
+        <p class="role-desc">Create classrooms, design custom learning paths, assign activities, and track every student's progress in real time.</p>
+        <ul class="role-features">
+          <li>Create class via invite code or link</li>
+          <li>Design & assign custom learning plans</li>
+          <li>Real-time student analytics dashboard</li>
+          <li>Grade activities and give feedback</li>
+          <li>Batch management (up to 30 per class)</li>
+          <li>Blog space to share lessons & tips</li>
+        </ul>
+      </div>
+      <div class="role-card student reveal" style="transition-delay:.1s">
+        <span class="role-emoji">👧🏽</span>
+        <h3 class="role-title" style="color:var(--blue)">Student</h3>
+        <p class="role-desc">Learn algorithms through interactive apps, build flowcharts, earn badges, level up from Sequencer to Collector!</p>
+        <ul class="role-features">
+          <li>Gamified learning with 5 progressive levels</li>
+          <li>Drag-and-drop flowchart builder</li>
+          <li>Quizzes to unlock new concepts</li>
+          <li>Personal progress dashboard</li>
+          <li>Badges, streaks, and achievements</li>
+          <li>Self-paced or teacher-guided tracks</li>
+        </ul>
+      </div>
+      <div class="role-card parent reveal" style="transition-delay:.2s">
+        <span class="role-emoji">👨‍👩‍👧</span>
+        <h3 class="role-title" style="color:var(--pink)">Parent</h3>
+        <p class="role-desc">Stay in the loop — see what your child is learning, how they're progressing, and what's next in their journey.</p>
+        <ul class="role-features">
+          <li>Register child & link to teacher</li>
+          <li>Weekly progress email summaries</li>
+          <li>Score & accuracy trends over time</li>
+          <li>Activity completion reports</li>
+          <li>Family plan for multiple children</li>
+          <li>Purchase & manage subscriptions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ APPS ═══════ -->
+<section id="apps">
+  <div class="container">
+    <div class="section-tag reveal">App Showcase</div>
+    <h2 class="section-title reveal">Try our learning apps. Right now.</h2>
+    <p class="section-sub reveal">Every app is a self-contained widget — embeddable, playable, and ready to use in any classroom.</p>
+    <div class="apps-grid">
+
+      <div class="app-card reveal">
+        <div class="app-preview" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">🧩</div>
+        <div class="app-body">
+          <div class="app-tag" style="color:var(--gold)">Flagship App</div>
+          <h3 class="app-name">FlowChart Quest</h3>
+          <p class="app-desc">5-level progression from simple sequences to arrays. Drag-and-drop flowchart builder with quiz gates at 85% accuracy.</p>
+          <a href="flowchart-quest.html" class="app-link" target="_blank">Launch App →</a>
+        </div>
+      </div>
+
+      <div class="app-card reveal" style="transition-delay:.06s">
+        <div class="app-preview" style="background:linear-gradient(135deg,#162a1a,#0f2027)">🧪</div>
+        <div class="app-body">
+          <div class="app-tag" style="color:var(--green)">Algorithm Track</div>
+          <h3 class="app-name">AlgoLab</h3>
+          <p class="app-desc">Master algorithms through hands-on modules. Earn XP, climb the belt system from White to Black belt, and prove your skills.</p>
+          <a href="algolab.html" class="app-link" target="_blank">Launch App →</a>
+        </div>
+      </div>
+
+      <div class="app-card reveal" style="transition-delay:.12s">
+        <div class="app-preview" style="background:linear-gradient(135deg,#2d1b1a,#1a1a2e)">🧠</div>
+        <div class="app-body">
+          <div class="app-tag" style="color:var(--pink)">Thinking Track</div>
+          <h3 class="app-name">ThinkFirst</h3>
+          <p class="app-desc">Build computational thinking through structured challenges — sequential thinking, pattern recognition, decomposition, and abstraction.</p>
+          <a href="thinkfirst.html" class="app-link" target="_blank">Launch App →</a>
+        </div>
+      </div>
+
+      <div class="app-card reveal" style="transition-delay:.18s">
+        <div class="app-preview" style="background:linear-gradient(135deg,#1a2332,#0f2027)">💡</div>
+        <div class="app-body">
+          <div class="app-tag" style="color:var(--blue)">Binary &amp; Data</div>
+          <h3 class="app-name">Binary Decoder Ring</h3>
+          <p class="app-desc">Convert between text, numbers, and binary. Encode images and files into 1s and 0s — see how computers really store data.</p>
+          <a href="yf-binary-converter.html" class="app-link" target="_blank">Launch App →</a>
+        </div>
+      </div>
+
+      <div class="app-card reveal" style="transition-delay:.24s">
+        <div class="app-preview" style="background:linear-gradient(135deg,#1a1a2e,#2d1b4e)">🔗</div>
+        <div class="app-body">
+          <div class="app-tag" style="color:var(--purple)">Logic &amp; Flow</div>
+          <h3 class="app-name">Logic Flow Designer</h3>
+          <p class="app-desc">Full visual flowchart designer with Start, Action, Decision, and three kinds of Loops. Drag nodes, connect them, and build real program logic.</p>
+          <a href="yf-logic-flow-designer.html" class="app-link" target="_blank">Launch App →</a>
+        </div>
+      </div>
+
+      <div class="app-card reveal" style="transition-delay:.3s">
+        <div class="app-preview" style="background:linear-gradient(135deg,#1a2332,#2d1b4e)">🐍</div>
+        <div class="app-body">
+          <div class="app-tag" style="color:var(--white3)">Coming Soon</div>
+          <h3 class="app-name">Python AI Builder</h3>
+          <p class="app-desc">Build real AI tools using the Anthropic API via Google Colab. Guided classroom lessons from "Hello World" to chatbots.</p>
+          <span class="app-link" style="color:var(--white3)">Coming Soon</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FREE APPS ═══════ -->
+<section id="free-apps" style="background:var(--navy2)">
+  <div class="container">
+    <div class="section-tag reveal">Free Apps</div>
+    <h2 class="section-title reveal">Creative tools. Completely free.</h2>
+    <p class="section-sub reveal">No sign-up needed — open, play, and create. Great for creative writing, storytelling, and building imagination.</p>
+    <div class="apps-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))">
+
+      <div class="app-card reveal">
+        <div class="app-preview" style="background:linear-gradient(135deg,#2d1b4e,#4a1942)">✍️</div>
+        <div class="app-body">
+          <div class="app-tag" style="color:var(--pink)">Creative Writing</div>
+          <h3 class="app-name">MyFirstChapter</h3>
+          <p class="app-desc">A narrative writing studio for young authors. Pick a genre, roll the plot dice, build chapters, track word count, and export your story to Word.</p>
+          <a href="MyFirstChapter.html" class="app-link" target="_blank">Launch App →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ BLOG ═══════ -->
+<section id="blog">
+  <div class="container">
+    <div class="section-tag reveal">Blog & Community</div>
+    <h2 class="section-title reveal">Learn. Share. Discuss.</h2>
+    <p class="section-sub reveal">Teachers and approved contributors publish articles, start discussions, and share teaching strategies — all moderated by platform admins.</p>
+    <div class="blog-grid">
+      <div class="blog-card reveal">
+        <div class="blog-img" style="background:linear-gradient(135deg,#1a2332,#162240)">🧠</div>
+        <div class="blog-body">
+          <div class="blog-category">Teaching Tips</div>
+          <h3 class="blog-title">How to Teach Algorithms to 10-Year-Olds Without Losing Them</h3>
+          <p class="blog-excerpt">Start with sandwich-making. Seriously. The key to teaching computational thinking is grounding abstract concepts in everyday activities.</p>
+          <div class="blog-meta"><span>By Priya S.</span><span>•</span><span>5 min read</span></div>
+        </div>
+      </div>
+      <div class="blog-card reveal" style="transition-delay:.08s">
+        <div class="blog-img" style="background:linear-gradient(135deg,#1a1a2e,#2d1b4e)">🔍</div>
+        <div class="blog-body">
+          <div class="blog-category">Student Spotlight</div>
+          <h3 class="blog-title">Arjun, 11, Completed All 5 Levels in 3 Weeks — Here's How</h3>
+          <p class="blog-excerpt">Consistent 20-minute daily sessions, a competitive streak with classmates, and a love for the sorting level puzzles.</p>
+          <div class="blog-meta"><span>By Young Foundry</span><span>•</span><span>3 min read</span></div>
+        </div>
+      </div>
+      <div class="blog-card reveal" style="transition-delay:.16s">
+        <div class="blog-img" style="background:linear-gradient(135deg,#1a2332,#0f2027)">📊</div>
+        <div class="blog-body">
+          <div class="blog-category">Discussion</div>
+          <h3 class="blog-title">Should Kids Learn Sorting Algorithms? A Parent-Teacher Debate</h3>
+          <p class="blog-excerpt">Two perspectives on whether Bubble Sort belongs in a 5th grader's curriculum — and what the research says.</p>
+          <div class="blog-meta"><span>Community Thread</span><span>•</span><span>12 replies</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Young <span>Foundry</span></div>
+        <p class="footer-desc">Where young minds build. The all-in-one platform for teaching computational thinking to kids aged 9–14.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <a href="#apps">App Showcase</a>
+        <a href="#free-apps">Free Apps</a>
+        <a href="#blog">Blog</a>
+      </div>
+      <div class="footer-col">
+        <h4>Roles</h4>
+        <a href="#roles">For Teachers</a>
+        <a href="#roles">For Students</a>
+        <a href="#roles">For Parents</a>
+      </div>
+      <div class="footer-col">
+        <h4>Community</h4>
+        <a href="#blog">Blog</a>
+        <a href="#">Help Centre</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Young Foundry. All rights reserved.</span>
+      <span>Made with 💛 in Hyderabad</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════ JS ═══════ -->
+<script>
+// Scroll nav
+const nav=document.getElementById("navbar");
+window.addEventListener("scroll",()=>{nav.classList.toggle("scrolled",window.scrollY>40)});
+
+// Reveal on scroll
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");observer.unobserve(e.target)}})
+},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener("click",e=>{
+    const t=document.querySelector(a.getAttribute("href"));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:"smooth",block:"start"})}
+  });
+});
+
+// Mobile menu
+const style=document.createElement("style");
+style.textContent=`.nav-links.show{display:flex!important;flex-direction:column;position:absolute;top:70px;left:0;right:0;background:rgba(10,22,40,.97);padding:20px;gap:16px;border-bottom:1px solid var(--navy4);backdrop-filter:blur(20px)}`;
+document.head.appendChild(style);
+</script>
 </body>
 </html>
