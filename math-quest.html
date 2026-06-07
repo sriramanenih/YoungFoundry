@@ -254,6 +254,15 @@ h1,h2,h3,.head{font-family:var(--head);font-weight:400;letter-spacing:.2px;}
 .ex-prob{font-size:17px;font-weight:800;color:var(--dark);margin-bottom:14px;}
 .ex-steps{margin:0;padding-left:22px;line-height:2.2;}
 .ex-steps li{font-size:14.5px;color:var(--ink);}
+/* skill navigation card */
+.skill-card{display:flex;align-items:center;justify-content:space-between;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px;cursor:pointer;transition:.12s;}
+.skill-card:hover{border-color:var(--blue);background:#f0f7ff;transform:translateX(3px);}
+.sk-title{font-weight:800;font-size:15px;color:var(--dark);}
+.sk-arrow{font-size:18px;color:var(--muted);}
+/* concept box */
+.concept-box{background:#f0f7ff;border:2px solid var(--blue);border-radius:14px;padding:16px 18px;margin-bottom:20px;}
+.concept-box strong{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:var(--blue);}
+.concept-box p{margin:8px 0 0;font-size:15px;font-weight:700;color:var(--dark);line-height:1.6;}
 /* sidebar expandable topics */
 .tgroup{border-bottom:1px solid var(--line);}
 .tgroup:last-child{border-bottom:none;}
@@ -2045,32 +2054,59 @@ function statCard(ic,v,l){return '<div class="statcard"><div class="ic" style="f
 
 /* ---- learn panel ---- */
 function renderLearn(tid){
-  var LD=LEARN[tid];
-  if(!LD){renderLevelMap(tid);return;}
+  var topic=TOPICS.filter(function(t){return t.id===tid;})[0];
+  if(!topic){renderLevelMap(tid);return;}
   var m=$('main');m.innerHTML='';
   var bk=el('button','back','← Back');bk.onclick=function(){APP.activeTopic=null;renderSidebar();renderWelcome();};m.appendChild(bk);
   var wrap=el('div','learn-wrap');
-  wrap.innerHTML='<h2>'+LD.title+' — Learn</h2>';
-  LD.examples.forEach(function(ex,i){
-    var card=el('div','ex-card');
-    card.innerHTML='<div class="ex-num">Example '+(i+1)+'</div>'
-      +'<div class="ex-prob">'+esc(ex.problem)+'</div>'
-      +'<ol class="ex-steps">'+ex.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>';
+  var col=TCOLOR[tid]||'blue';
+  wrap.innerHTML='<h2 style="display:flex;align-items:center;gap:10px"><span style="background:'+tint(col)+';border-radius:12px;padding:6px 12px">'+topic.emoji+'</span>'+topic.name+' — Learn</h2>'
+    +'<p style="color:var(--muted);font-weight:700;margin-bottom:20px">Choose a sub-topic below to read the concept and see worked examples.</p>';
+  topic.skills.forEach(function(skillId){
+    var sd=LEARN_SKILLS[skillId];
+    if(!sd)return;
+    var card=el('div','skill-card');
+    card.innerHTML='<span class="sk-title">'+esc(sd.title)+'</span>'
+      +'<span class="sk-arrow">›</span>';
+    card.onclick=(function(sid,topicId){return function(){renderSkillLearn(sid,topicId);};})(skillId,tid);
     wrap.appendChild(card);
   });
-  var btn=el('button','btn green','Start Practising →');
-  btn.style.marginTop='12px';
+  var btn=el('button','btn green','Skip to Practice →');
+  btn.style.marginTop='16px';
   btn.onclick=function(){tp(tid).learnVisited=true;saveProg();renderLevelMap(tid);};
   wrap.appendChild(btn);
   m.appendChild(wrap);
   tp(tid).learnVisited=true;saveProg();
 }
 
+function renderSkillLearn(skillId,tid){
+  var sd=LEARN_SKILLS[skillId];
+  if(!sd){renderLearn(tid);return;}
+  var m=$('main');m.innerHTML='';
+  var bk=el('button','back','← Back to topic');bk.onclick=function(){renderLearn(tid);};m.appendChild(bk);
+  var wrap=el('div','learn-wrap');
+  wrap.innerHTML='<h2>'+esc(sd.title)+'</h2>'
+    +'<div class="concept-box"><strong>Concept</strong><p>'+esc(sd.concept)+'</p></div>';
+  sd.examples.forEach(function(ex,i){
+    var card=el('div','ex-card');
+    card.innerHTML='<div class="ex-num">Example '+(i+1)+'</div>'
+      +'<div class="ex-prob">'+esc(ex.problem)+'</div>'
+      +'<ol class="ex-steps">'+ex.steps.map(function(s){return '<li>'+esc(s)+'</li>';}).join('')+'</ol>';
+    wrap.appendChild(card);
+  });
+  var btn=el('button','btn green','Practise this now →');
+  btn.style.marginTop='16px';
+  btn.onclick=function(){tp(tid).learnVisited=true;saveProg();renderLevelMap(tid);};
+  wrap.appendChild(btn);
+  m.appendChild(wrap);
+}
+
 /* ---- level map ---- */
 function selectTopic(tid){
   APP.activeTopic=tid;renderSidebar();
   var p=tp(tid);
-  if(!p.learnVisited&&LEARN[tid]){
+  var topicHasLearn=TOPICS.filter(function(t){return t.id===tid;})[0].skills.some(function(sk){return !!LEARN_SKILLS[sk];});
+  if(!p.learnVisited&&topicHasLearn){
     var mb=$('modalBox');
     mb.innerHTML='<h3>Learn first?</h3>'
       +'<p>We recommend reviewing the worked examples before practising.</p>'
