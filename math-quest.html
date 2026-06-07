@@ -228,6 +228,54 @@ h1,h2,h3,.head{font-family:var(--head);font-weight:400;letter-spacing:.2px;}
 .seg button.on{background:var(--orange);border-color:var(--orange);color:#fff;}
 .clab{font-size:12px;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin:6px 2px 8px;}
 
+/* profile */
+.profile{display:flex;align-items:center;gap:12px;}
+.avatar{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-family:var(--head);font-size:20px;color:#fff;background:linear-gradient(150deg,var(--purple),var(--blue));flex:0 0 auto;}
+.profile .pn{flex:1;min-width:0;}
+.profile .pn .nm{font-weight:900;font-size:16px;color:var(--dark);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.profile .pn .ed{font-size:12px;font-weight:800;color:var(--blue);cursor:pointer;}
+.nameinp{width:100%;border:2.5px solid var(--line);border-radius:14px;padding:13px 15px;font-family:var(--body);font-weight:800;font-size:17px;color:var(--dark);margin-bottom:16px;}
+.nameinp:focus{outline:none;border-color:var(--blue);}
+
+/* quote ribbon */
+.quoteribbon{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:50;
+  background:#fff;border:2px solid var(--line);border-radius:999px;padding:11px 20px;box-shadow:var(--shadow);
+  display:none;align-items:center;gap:10px;max-width:560px;width:max-content;}
+.quoteribbon.show{display:flex;}
+.quoteribbon .sp{font-size:16px;flex:0 0 auto;}
+.quoteribbon .qt{font-weight:800;font-size:14px;color:var(--dark);font-style:italic;}
+@media(max-width:680px){.quoteribbon{bottom:84px;max-width:calc(100vw - 32px);}.quoteribbon .qt{font-size:12.5px;}}
+
+/* AI chat */
+.chatfab{position:fixed;left:18px;bottom:18px;z-index:70;display:flex;align-items:center;gap:9px;
+  background:linear-gradient(150deg,var(--purple),var(--blue));color:#fff;border:none;border-radius:999px;
+  padding:13px 18px;font-family:var(--body);font-weight:900;font-size:15px;cursor:pointer;box-shadow:var(--shadow);transition:.2s;}
+.chatfab:hover{transform:translateY(-2px);}
+.chatfab .em{font-size:19px;}
+.chatpanel{position:fixed;left:18px;bottom:18px;z-index:71;width:350px;max-width:calc(100vw - 36px);height:480px;max-height:78vh;
+  background:#fff;border:2px solid var(--line);border-radius:22px;box-shadow:0 24px 60px -18px rgba(45,55,72,.5);display:none;flex-direction:column;overflow:hidden;}
+.chatpanel.show{display:flex;}
+.chead{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(150deg,var(--purple),var(--blue));color:#fff;}
+.chead .ct{font-family:var(--head);font-size:17px;flex:1;}
+.chead button{background:rgba(255,255,255,.2);border:none;color:#fff;width:30px;height:30px;border-radius:9px;cursor:pointer;font-size:15px;font-weight:900;}
+.cmsgs{flex:1;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:9px;background:var(--light);}
+.cmsg{max-width:85%;padding:10px 13px;border-radius:14px;font-weight:700;font-size:14px;line-height:1.45;}
+.cmsg.bot{background:#fff;border:2px solid var(--line);color:var(--ink);align-self:flex-start;border-bottom-left-radius:5px;}
+.cmsg.user{background:var(--blue);color:#fff;align-self:flex-end;border-bottom-right-radius:5px;}
+.cmsg.typing{color:var(--muted);font-style:italic;border-style:dashed;}
+.cset{display:none;flex-direction:column;gap:8px;padding:12px 14px;background:#fff;border-top:2px solid var(--line);}
+.cset.show{display:flex;}
+.cset input{border:2px solid var(--line);border-radius:11px;padding:10px 12px;font-family:var(--body);font-weight:700;font-size:13px;}
+.cset .note{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.4;}
+.crow{display:flex;gap:8px;padding:12px;border-top:2px solid var(--line);background:#fff;}
+.crow input{flex:1;border:2px solid var(--line);border-radius:13px;padding:12px 14px;font-family:var(--body);font-weight:700;font-size:14px;}
+.crow input:focus{outline:none;border-color:var(--blue);}
+.crow button{background:var(--blue);color:#fff;border:none;border-radius:13px;padding:0 16px;font-weight:900;cursor:pointer;font-size:16px;}
+.crow button:disabled{opacity:.5;}
+@media(max-width:680px){.chatpanel{height:70vh;}}
+.timer.low{background:var(--red);}
+body{padding-bottom:88px;}
+
 .spark{position:fixed;inset:0;pointer-events:none;z-index:60;}
 .spark i{position:absolute;font-size:22px;animation:fly 1s ease-out forwards;}
 @keyframes fly{0%{opacity:1;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.2) rotate(var(--rot))}}
@@ -257,6 +305,7 @@ h1,h2,h3,.head{font-family:var(--head);font-weight:400;letter-spacing:.2px;}
 
 <div class="shell">
   <aside class="sidebar">
+    <div class="side" id="profileCard"></div>
     <div class="side">
       <h3>🎓 Grade</h3>
       <div class="gradesel" id="gradeSel"></div>
@@ -273,6 +322,22 @@ h1,h2,h3,.head{font-family:var(--head);font-weight:400;letter-spacing:.2px;}
     </div>
   </aside>
   <main class="main" id="main"></main>
+</div>
+
+<div class="quoteribbon" id="quoteRibbon"><span class="sp">✨</span><span class="qt" id="quoteText"></span></div>
+
+<button class="chatfab" id="chatFab"><span class="em">🤖</span> Ask Buddy</button>
+<div class="chatpanel" id="chatPanel">
+  <div class="chead"><span class="em" style="font-size:18px">🤖</span><span class="ct">Foundry Buddy</span>
+    <button id="chatGear" title="Settings">⚙</button><button id="chatClear" title="Clear">🗑</button><button id="chatClose" title="Close">✕</button></div>
+  <div class="cmsgs" id="chatMsgs"></div>
+  <div class="cset" id="chatSet">
+    <div class="note">A grown-up: paste an OpenAI API key to switch Buddy on. It stays only on this device and talks to OpenAI directly.</div>
+    <input id="chatKey" type="password" placeholder="sk-... OpenAI API key">
+    <input id="chatModelInp" placeholder="Model (default: gpt-4o-mini)">
+    <button class="btn green" id="chatSaveKey" style="padding:10px">Save</button>
+  </div>
+  <div class="crow"><input id="chatInput" placeholder="Ask a maths question…"><button id="chatSend">➤</button></div>
 </div>
 
 <div class="spark" id="spark"></div>
@@ -299,6 +364,43 @@ function rnd(x,dp){var f=Math.pow(10,dp);return Math.round(x*f)/f;}
 function fx(x,dp){return Number(x).toFixed(dp);}
 function sup(n){var m={'0':'\u2070','1':'\u00b9','2':'\u00b2','3':'\u00b3','4':'\u2074','5':'\u2075','6':'\u2076','7':'\u2077','8':'\u2078','9':'\u2079'};return String(n).split('').map(function(c){return m[c];}).join('');}
 function neg(n){return n<0?('('+n+')'):(''+n);}
+function isPrime(n){
+  if(n<2)return false;
+  for(var i=2;i<=Math.sqrt(n);i++){
+    if(n%i===0)return false;
+  }
+  return true;
+}
+function factors(n){
+  var f=[];
+  for(var i=1;i<=n;i++){
+    if(n%i===0)f.push(i);
+  }
+  return f;
+}
+function randPrime(max){
+  var p=[];
+  for(var i=2;i<=max;i++){
+    if(isPrime(i))p.push(i);
+  }
+  return pick(p);
+}
+function Rnz(a,b){
+  var x=0;
+  while(x===0)x=R(a,b);
+  return x;
+}
+function polySum(n){
+  return (n-2)*180;
+}
+function polyAngle(n){
+  return ((n-2)*180)/n;
+}
+function properFrac(maxDen){
+  var d=R(2,maxDen);
+  var n=R(1,d-1);
+  return [n,d];
+}
 function signedPoly(terms){var p=terms.filter(function(t){return t[0]!==0;});if(!p.length)return '0';var o='';p.forEach(function(t,i){var c=t[0],v=t[1],m=Math.abs(c),cs=(v&&m===1)?'':String(m),pc=cs+v;if(i===0)o=(c<0?'\u2212':'')+pc;else o+=(c<0?' \u2212 ':' + ')+pc;});return o;}
 function lv(L,a){return a[Math.max(0,Math.min(a.length-1,L-1))];}
 var NAMES=['Aanya','Vihaan','Mira','Kabir','Zara','Reyansh','Anika','Dev','Sara','Arjun','Isha','Rohan','Tara','Aryan','Nila','Ada','Leo','Maya'];
@@ -314,14 +416,17 @@ function fmtNum(kind,v,it){
   if(kind==='pct')return (Number.isInteger(v)?v:rnd(v,2))+'%';
   if(kind==='units')return (it.dp?fx(v,it.dp):CN(Math.round(v)))+(it.unit||'');
   if(kind==='alg')return 'x = '+v;
+  if(kind==='text')return ''+v;
   return ''+v;
 }
 function finalize(it){
   var k=it.kind;
   if(['int','dec','angle','money','pct','units','alg'].indexOf(k)>=0){ it.a=fmtNum(k,it.av,it); }
+  else if(k==='text') {it.a=it.av;}
   else if(k==='frac'){ it.av=it.fn/it.fd; it.a=mixstr(it.fn,it.fd); }
   else if(k==='ratio'){ it.a=it.rat.join(' : '); }
   else if(k==='pair'){ it.a=it.pair.join(' and '); }
+ 
   return it;
 }
 /* ---------- distractor builders ---------- */
@@ -368,6 +473,7 @@ function makeMCQ(it){
   else if(it.kind==='cmp'){ ['<','>','='].forEach(function(s){add(s);}); }
   else if(it.kind==='yn'){ add(it.a==='Yes'?'No':'Yes'); }
   else if(it.kind==='angtype'){ shuffle(['Acute','Right','Obtuse','Straight','Reflex']).forEach(add); }
+  else if(it.kind==='evenodd'){  ['Even','Odd'].forEach(add);}
   else if(it.kind==='time') timeDistract(it).forEach(add);
   else if(['int','dec','angle','money','pct','units','alg'].indexOf(it.kind)>=0) numDistract(it).forEach(add);
   else return null;
@@ -394,6 +500,30 @@ SK.bodmas=function(L){var a=R(2,lv(L,[9,12,12,15,20])),b=R(2,lv(L,[6,9,9,12,12])
   if(L===3)return{kind:'int',av:(a+b)*c-d,q:'('+a+' + '+b+') \u00d7 '+c+' \u2212 '+d+' = ?',disv:[(a+b)*(c-d),a+b*c-d,(a+b)*c+d],e:'Brackets: '+(a+b)+'; \u00d7 '+c+' = '+((a+b)*c)+'; \u2212 '+d+' = '+((a+b)*c-d)+'.'};
   if(L===4)return{kind:'int',av:a*a+b*c,q:a+sup(2)+' + '+b+' \u00d7 '+c+' = ?',disv:[(a*2)+b*c,a*a+b+c,(a+b)*c],e:'Indices first: '+a+'\u00b2 = '+(a*a)+'; then '+b+' \u00d7 '+c+' = '+(b*c)+'; add = '+(a*a+b*c)+'.'};
   return{kind:'int',av:a*a+b*c-d,q:a+sup(2)+' + '+b+' \u00d7 '+c+' \u2212 '+d+' = ?',disv:[a*a+b*(c-d),(a*2)+b*c-d,a*a+(b*c-d)+2*d],e:a+'\u00b2 = '+(a*a)+'; '+b+' \u00d7 '+c+' = '+(b*c)+'; '+(a*a)+' + '+(b*c)+' \u2212 '+d+' = '+(a*a+b*c-d)+'.'};};
+SK.compare=function(L){
+var a=R(100,99999),
+    b=R(100,99999);
+
+return{
+kind:'cmp',
+a:a>b?'>':a<b?'<':'=',
+q:'Compare: '+CN(a)+' ? '+CN(b),
+e:a>b?
+CN(a)+' is greater than '+CN(b)+'.':
+a<b?
+CN(a)+' is less than '+CN(b)+'.':
+'Both numbers are equal.'
+};
+};
+SK.evenodd=function(L){
+var n=R(10,9999);
+
+return{
+a:n%2===0?'Even':'Odd',
+q:'Is '+CN(n)+' even or odd?',
+e:'Numbers ending in 0, 2, 4, 6 or 8 are even.'
+};
+};
 SK.round=function(L){var place=lv(L,[10,100,1000,10000,100000]),n=R(place*3,place*97)+R(0,place-1),decd=Math.floor(n/(place/10))%10,r=Math.round(n/place)*place,nm={1:'ones',10:'tens',100:'hundreds',1000:'thousands',10000:'ten-thousands'}[place/10]||'next';
   return{kind:'int',av:r,q:'Round '+CN(n)+' to the nearest '+CN(place)+'.',disv:[r+place,r-place,n],e:'Look at the '+nm+' digit ('+decd+'). Since '+decd+(decd>=5?' \u2265 5 round up':' < 5 round down')+': '+CN(r)+'.'};};
 SK.place=function(L){var dg=lv(L,[4,5,6,7,9]),num=R(Math.pow(10,dg-1),Math.pow(10,dg)-1),s=''+num,pos=R(0,s.length-1);for(var t=0;t<10&&+s[pos]===0;t++)pos=R(0,s.length-1);var digit=+s[pos],place=Math.pow(10,s.length-1-pos),nm={1:'ones',10:'tens',100:'hundreds',1000:'thousands',10000:'ten-thousands',100000:'hundred-thousands',1000000:'millions',10000000:'ten-millions',100000000:'hundred-millions'}[place];
@@ -402,6 +532,167 @@ SK.integers=function(L){var rg=lv(L,[10,15,25,40,80]),a=R(-rg,rg),b=R(-rg,rg),t=
   if(L>=4&&t<0.35){var x=R(-12,12),y=R(-12,12);return{kind:'int',av:x*y,q:neg(x)+' \u00d7 '+neg(y)+' = ?',disv:[-(x*y),x*y+x,Math.abs(x*y)===x*y?-Math.abs(x*y):Math.abs(x*y)],e:'Same signs \u2192 positive, different signs \u2192 negative. '+neg(x)+' \u00d7 '+neg(y)+' = '+(x*y)+'.'};}
   if(t<0.5)return{kind:'int',av:a+b,q:neg(a)+' + '+neg(b)+' = ?',disv:[a-b,-(a+b),a+b+(b<0?-1:1)],e:'Start at '+a+' and move '+(b>=0?'right '+b:'left '+Math.abs(b))+': '+(a+b)+'.'};
   return{kind:'int',av:a-b,q:neg(a)+' \u2212 '+neg(b)+' = ?',disv:[a+b,-(a-b),b-a],e:'Subtracting '+neg(b)+' means add its opposite: '+a+' + '+(-b)+' = '+(a-b)+'.'};};
+/* Factors */
+SK.factors=function(L){
+var n=pick([12,18,20,24,30,36,42]);
+var f=[];
+for(var i=1;i<=n;i++){
+  if(n%i===0)f.push(i);
+}
+var ans=pick(f);
+
+return{
+kind:'int',
+av:ans,
+q:'Which number is a factor of '+n+'?',
+disv:[ans+1,ans+2,ans+3],
+e:ans+' divides '+n+' exactly, so it is a factor of '+n+'.'
+};
+};
+/* Multiples */
+SK.multiples=function(L){
+var n=R(2,12);
+var k=R(4,10);
+
+return{
+kind:'int',
+av:n*k,
+q:'What is the '+k+(k===1?'st':k===2?'nd':k===3?'rd':'th')+' multiple of '+n+'?',
+disv:[n*(k-1),n*(k+1),n+k],
+e:'Multiply '+n+' by '+k+'. '+n+' × '+k+' = '+(n*k)+'.'
+};
+};
+
+
+/* Compare Numbers */
+SK.compare=function(L){
+var a=R(100,99999);
+var b=R(100,99999);
+
+return{
+kind:'cmp',
+a:a>b?'>':a<b?'<':'=',
+q:'Compare: '+CN(a)+' ? '+CN(b),
+e:a>b?
+CN(a)+' is greater than '+CN(b)+'.':
+a<b?
+CN(a)+' is less than '+CN(b)+'.':
+'Both numbers are equal.'
+};
+};
+/* Number Patterns */
+SK.pattern=function(L){
+var start=R(2,20);
+var step=R(2,12);
+
+return{
+kind:'int',
+av:start+step*4,
+q:start+', '+(start+step)+', '+(start+step*2)+', '+(start+step*3)+', ?',
+disv:[start+step*5,start+step*2,start+step*6],
+e:'Add '+step+' each time. The next number is '+(start+step*4)+'.'
+};
+};
+/* Prime Numbers */
+SK.prime=function(L){
+var primes=[2,3,5,7,11,13,17,19,23,29];
+var p=pick(primes);
+
+return{
+kind:'int',
+av:p,
+q:'Which of these is a prime number?',
+disv:[12,15,21],
+e:'A prime number has exactly two factors: 1 and itself. '+p+' is prime.'
+};
+};
+/* HCF */
+SK.hcf=function(L){
+var h=pick([2,3,4,5,6]);
+var a=h*R(2,8);
+var b=h*R(2,8);
+
+function gcd2(x,y){
+while(y){
+var t=y;
+y=x%y;
+x=t;
+}
+return x;
+}
+
+var g=gcd2(a,b);
+
+return{
+kind:'int',
+av:g,
+q:'Find the HCF of '+a+' and '+b+'.',
+disv:[1,a,b],
+e:'The highest common factor shared by '+a+' and '+b+' is '+g+'.'
+};
+};
+/* LCM */
+SK.lcm=function(L){
+var a=pick([4,6,8,9,10,12]);
+var b=pick([3,5,6,8,10,12]);
+
+function gcd2(x,y){
+while(y){
+var t=y;
+y=x%y;
+x=t;
+}
+return x;
+}
+
+var l=(a*b)/gcd2(a,b);
+
+return{
+kind:'int',
+av:l,
+q:'Find the LCM of '+a+' and '+b+'.',
+disv:[a*b,gcd2(a,b),l+a],
+e:'LCM = ('+a+' × '+b+') ÷ HCF = '+l+'.'
+};
+};
+/* Squares */
+SK.squares=function(L){
+var n=R(2,20);
+
+return{
+kind:'int',
+av:n*n,
+q:'What is '+n+sup(2)+' ?',
+disv:[n*2,n*n+10,n*n-5],
+e:n+'² means '+n+' × '+n+' = '+(n*n)+'.'
+};
+};
+/* Square Roots */
+SK.sqrt=function(L){
+var n=pick([4,9,16,25,36,49,64,81,100,121]);
+var r=Math.sqrt(n);
+
+return{
+kind:'int',
+av:r,
+q:'What is √'+n+' ?',
+disv:[r+1,r-1,n],
+e:'√'+n+' = '+r+' because '+r+' × '+r+' = '+n+'.'
+};
+};
+/* Exponents */
+SK.exp=function(L){
+var a=R(2,6);
+var b=R(2,4);
+
+return{
+kind:'int',
+av:Math.pow(a,b),
+q:a+sup(b)+' = ?',
+disv:[a*b,a+b,Math.pow(a,b-1)],
+e:a+sup(b)+' means multiplying '+a+' by itself '+b+' times = '+Math.pow(a,b)+'.'
+};
+};
 /* Fractions */
 SK.fsimp=function(L){var b=R(2,lv(L,[4,5,6,8,10])),a=R(1,b-1),s=simp(a,b);a=s[0];b=s[1];var k=lv(L,[2,3,4,6,9]);
   return{kind:'frac',fn:a,fd:b,q:'Write '+(a*k)+'/'+(b*k)+' in its simplest form.',dis:[(a*k)+'/'+(b*k),mixstr(a*k-1,b*k),mixstr(a,b*k)],e:'Divide top and bottom by their highest common factor ('+k+'): '+(a*k)+'/'+(b*k)+' = '+a+'/'+b+'.'};};
@@ -418,6 +709,102 @@ SK.fof=function(L){var den=R(2,lv(L,[5,6,8,9,12])),num=R(1,den-1),u=R(2,lv(L,[8,
   return{kind:'int',av:num*u,q:'Find '+num+'/'+den+' of '+M+'.',disv:[M*num,u,M-num*u],e:'Divide by the bottom, multiply by the top: '+M+' \u00f7 '+den+' = '+u+', \u00d7 '+num+' = '+(num*u)+'.'};};
 SK.fcomp=function(L){var b=R(3,lv(L,[6,8,8,10,12])),a=R(1,b-1),e=R(2,lv(L,[6,8,8,10,12])),c=R(1,e-1),l=a*e,r=c*b;
   return{kind:'cmp',a:l>r?'>':l<r?'<':'=',q:'Compare:  '+a+'/'+b+'  ?  '+c+'/'+e,e:'Cross-multiply: '+a+'\u00d7'+e+' = '+l+', '+c+'\u00d7'+b+' = '+r+'. So '+a+'/'+b+(l>r?' > ':l<r?' < ':' = ')+c+'/'+e+'.'};};
+SK.fdiv=function(L){
+var b=R(2,10),a=R(1,b-1);
+var d=R(2,10),c=R(1,d-1);
+
+var s=simp(a*d,b*c);
+
+return{
+kind:'frac',
+fn:s[0],
+fd:s[1],
+q:a+'/'+b+' ÷ '+c+'/'+d+' = ?',
+dis:[
+mixstr(a*c,b*d),
+mixstr(a*d+1,b*c),
+mixstr(a*d,b*c+1)
+],
+e:'Invert the second fraction and multiply: '+a+'/'+b+' × '+d+'/'+c+' = '+mixstr(a*d,b*c)+'.'
+};
+};
+SK.fmiximp=function(L){
+
+var whole=R(1,5);
+var den=R(2,8);
+var num=R(1,den-1);
+
+return{
+kind:'frac',
+fn:whole*den+num,
+fd:den,
+q:'Convert '+whole+' '+num+'/'+den+' to an improper fraction.',
+dis:[
+mixstr(whole*den+num+1,den),
+mixstr(num,den),
+mixstr(whole*den,den)
+],
+e:'('+whole+' × '+den+') + '+num+' = '+(whole*den+num)+'.'
+};
+};
+SK.fimpmix=function(L){
+
+var den=R(2,8);
+var whole=R(2,5);
+var rem=R(1,den-1);
+
+return{
+kind:'pair',
+pair:[whole,rem+'/'+den],
+q:'Convert '+(whole*den+rem)+'/'+den+' to a mixed number.',
+e:'Divide '+(whole*den+rem)+' by '+den+'.'
+};
+};
+SK.foff=function(L){
+
+var b=R(2,8),a=R(1,b-1);
+var d=R(2,8),c=R(1,d-1);
+
+var s=simp(a*c,b*d);
+
+return{
+kind:'frac',
+fn:s[0],
+fd:s[1],
+q:'Find '+a+'/'+b+' of '+c+'/'+d+'.',
+dis:[
+mixstr(a+c,b+d),
+mixstr(a*c+1,b*d),
+mixstr(a*d,b*c)
+],
+e:'"Of" means multiply fractions.'
+};
+};
+SK.fdec=function(L){
+
+var opts=[
+[1,2],
+[1,4],
+[3,4],
+[1,5],
+[2,5]
+];
+
+var p=pick(opts);
+
+return{
+kind:'dec',
+av:p[0]/p[1],
+dp:2,
+q:'Convert '+p[0]+'/'+p[1]+' to a decimal.',
+disv:[
+rnd((p[0]/p[1])+0.1,2),
+rnd((p[0]/p[1])-0.1,2),
+p[0]
+],
+e:'Divide numerator by denominator.'
+};
+};
 /* Decimals */
 function decval(dp){return R(Math.pow(10,dp),Math.pow(10,dp+2)-1)/Math.pow(10,dp);}
 SK.das=function(L){var p=lv(L,[1,1,2,2,3]),a=decval(p),b=decval(p);if(Math.random()<0.5){var s=rnd(a+b,p);return{kind:'dec',dp:p,av:s,q:fx(a,p)+' + '+fx(b,p)+' = ?',disv:[rnd(a+b+0.1,p),rnd(a-b,p),rnd(a+b+1,p)],e:'Line up the decimal points and add: '+fx(a,p)+' + '+fx(b,p)+' = '+fx(s,p)+'.'};}var x=Math.max(a,b),y=Math.min(a,b);return{kind:'dec',dp:p,av:rnd(x-y,p),q:fx(x,p)+' \u2212 '+fx(y,p)+' = ?',disv:[rnd(x-y+0.1,p),rnd(x+y,p),rnd(x-y-0.1,p)],e:'Line up the decimal points and subtract: '+fx(x,p)+' \u2212 '+fx(y,p)+' = '+fx(rnd(x-y,p),p)+'.'};};
@@ -429,6 +816,74 @@ SK.dfrac=function(L){var f=pick(lv(L,[[[1,2],[1,4],[1,5]],[[1,2],[1,4],[3,4],[1,
 SK.rsimp=function(L){var k=R(2,lv(L,[4,6,8,10,12])),a=R(1,9)*k,b=R(1,9)*k,g=gcd(a,b);return{kind:'ratio',rat:[a/g,b/g],q:'Simplify the ratio '+a+' : '+b+'.',dis:[(a-g)+' : '+(b-g),(a/g)+' : '+(b/g+1),(b/g)+' : '+(a/g)],e:'Divide both parts by the HCF ('+g+'): '+(a/g)+' : '+(b/g)+'.'};};
 SK.rdiv=function(L){var a=R(1,lv(L,[3,4,5,5,6])),b=R(1,lv(L,[3,4,5,5,6])),u=R(4,lv(L,[8,12,20,30,50])),tot=(a+b)*u;return{kind:'pair',pair:[a*u,b*u],q:'Share '+CN(tot)+' in the ratio '+a+' : '+b+'.',dis:[(b*u)+' and '+(a*u),Math.round(tot/2)+' and '+(tot-Math.round(tot/2)),(a*u+u)+' and '+(b*u-u)],e:''+(a+b)+' parts; each = '+CN(tot)+' \u00f7 '+(a+b)+' = '+u+'. Shares: '+a+'\u00d7'+u+' = '+(a*u)+' and '+b+'\u00d7'+u+' = '+(b*u)+'.'};};
 SK.rrate=function(L){var unit=R(2,8),price=R(2,lv(L,[8,12,15,20,30]))*unit,want=R(2,lv(L,[6,9,12,15,20])),th=pick(THINGS);return{kind:'money',av:price/unit*want,q:''+unit+' '+th+' cost \u20b9'+price+'. How much do '+want+' cost?',disv:[price/unit*(want+1),price*want,price/unit*want-price/unit],e:'One costs \u20b9'+price+' \u00f7 '+unit+' = \u20b9'+(price/unit)+'. \u00d7 '+want+' = \u20b9'+(price/unit*want)+'.'};};
+SK.req=function(L){
+var a=R(1,10);
+var b=R(1,10);
+var k=pick([2,3,4,5]);
+return{
+kind:'int',
+av:a*k,
+q:'Complete: '+a+' : '+b+' = ? : '+(b*k),
+disv:[a,a+k,a*k+1],
+e:'Multiply both parts by '+k+'. '+a+' × '+k+' = '+(a*k)+'.'
+};
+};
+SK.rmiss=function(L){
+var a=R(2,10);
+var b=R(2,10);
+var k=pick([2,3,4,5]);
+return{
+kind:'int',
+av:b*k,
+q:'Complete: '+a+' : '+b+' = '+(a*k)+' : ?',
+disv:[b,a*k,b*k+1],
+e:'Multiply both parts by '+k+'.'
+};
+};
+SK.rfrac=function(L){
+var a=R(1,6);
+var b=R(1,6);
+return{
+kind:'frac',
+fn:a,
+fd:a+b,
+q:'Express '+a+' : '+b+' as a fraction of the whole.',
+dis:[
+a+'/'+b,
+b+'/'+(a+b),
+(a+b)+'/'+a
+],
+e:'Total parts = '+(a+b)+'. Fraction = '+a+'/'+(a+b)+'.'
+};
+};
+SK.fratio=function(L){
+var b=pick([2,3,4,5,8,10]);
+var a=R(1,b-1);
+var s=simp(a,b);
+return{
+kind:'ratio',
+rat:[s[0],s[1]],
+q:'Write '+a+'/'+b+' as a ratio in simplest form.',
+dis:[
+(a+1)+' : '+b,
+a+' : '+(b+1),
+a+' : '+b
+],
+e:a+'/'+b+' = '+s[0]+' : '+s[1]+'.'
+};
+};
+SK.rprop=function(L){
+var a=R(2,8);
+var b=R(2,8);
+var k=pick([2,3,4]);
+return{
+kind:'int',
+av:b*k,
+q:'If '+a+' : '+b+' = '+(a*k)+' : x, find x.',
+disv:[b,a*k,b*k+1],
+e:'Multiply both sides by '+k+'. x = '+(b*k)+'.'
+};
+};
 /* Percentages */
 SK.pof=function(L){var p=pick(lv(L,[[10,20,25,50],[5,10,15,20,25,50],[12,18,24,36,45,8],[15,35,65,85,7,12],[37,63,84,16,29,91]])),N=R(2,lv(L,[8,15,25,40,80]))*pick([4,5,10,20]),ans=rnd(p*N/100,2);
   return{kind:(Number.isInteger(ans)?'int':'dec'),dp:2,av:ans,q:'Find '+p+'% of '+CN(N)+'.',disv:[p,N*p,rnd((100-p)*N/100,2)],e:p+'% = '+p+'/100. So '+p+'% of '+CN(N)+' = '+p+'/100 \u00d7 '+CN(N)+' = '+(Number.isInteger(ans)?CN(ans):fx(ans,2))+'.'};};
@@ -436,11 +891,408 @@ SK.pconv=function(L){if(Math.random()<0.5){var f=pick([[1,2],[1,4],[3,4],[1,5],[
 SK.pchg=function(L){var p=pick(lv(L,[[10,20,25,50],[5,10,15,20,25],[12,15,30,40,8],[35,65,85,15,24],[37,63,16,84,28]])),N=R(2,lv(L,[8,15,25,40,80]))*pick([4,5,10,20]),up=Math.random()<0.5,amt=rnd(p*N/100,2),ans=rnd(up?N+amt:N-amt,2);
   return{kind:(Number.isInteger(ans)?'int':'dec'),dp:2,av:ans,q:(up?'Increase':'Decrease')+' '+CN(N)+' by '+p+'%.',disv:[amt,up?N-amt:N+amt,N],e:p+'% of '+CN(N)+' = '+(Number.isInteger(amt)?CN(amt):fx(amt,2))+'. '+(up?'Add it on':'Take it away')+': '+CN(N)+(up?' + ':' \u2212 ')+(Number.isInteger(amt)?CN(amt):fx(amt,2))+' = '+(Number.isInteger(ans)?CN(ans):fx(ans,2))+'.'};};
 SK.pfind=function(L){var y=R(2,lv(L,[6,10,15,20,40]))*pick([4,5,10,20]),x=R(1,y-1);return{kind:'pct',av:rnd(x/y*100,2),q:''+x+' is what percentage of '+y+'?',disv:[rnd(y/x*100,2),rnd(x/y*10,2),rnd((y-x)/y*100,2)],e:'\u00d7 100: '+x+'/'+y+' \u00d7 100 = '+rnd(x/y*100,2)+'%.'};};
+SK.pdiscount=function(L){
+var price=pick([100,200,500,1000,1500]);
+var pct=pick([10,15,20,25,30,50]);
+
+var disc=rnd(price*pct/100,2);
+var sale=rnd(price-disc,2);
+
+return{
+kind:(Number.isInteger(sale)?'int':'dec'),
+dp:2,
+av:sale,
+q:'An item costs ₹'+CN(price)+'. It is discounted by '+pct+'%. Find the sale price.',
+disv:[disc,price+disc,price],
+e:'Discount = '+pct+'% of ₹'+CN(price)+' = ₹'+disc+'. Sale price = ₹'+CN(price)+' − ₹'+disc+' = ₹'+sale+'.'
+};
+};
+SK.porig=function(L){
+var orig=pick([100,200,400,500,1000]);
+var pct=pick([10,20,25,50]);
+
+var sale=orig-(orig*pct/100);
+
+return{
+kind:'int',
+av:orig,
+q:'After a '+pct+'% discount, an item costs ₹'+sale+'. What was the original price?',
+disv:[sale,orig-pct,orig+pct],
+e:'₹'+sale+' is '+(100-pct)+'% of the original. Original price = ₹'+orig+'.'
+};
+};
+SK.pprofit=function(L){
+
+var cost=pick([100,200,500,1000]);
+var pct=pick([10,20,25,50]);
+
+var sell=cost+(cost*pct/100);
+
+return{
+kind:'int',
+av:sell,
+q:'A shopkeeper buys an item for ₹'+cost+' and makes a '+pct+'% profit. Find the selling price.',
+disv:[cost,cost*pct/100,sell+50],
+e:'Profit = '+pct+'% of ₹'+cost+'. Selling price = ₹'+sell+'.'
+};
+};
+SK.ploss=function(L){
+
+var cost=pick([100,200,500,1000]);
+var pct=pick([10,20,25]);
+
+var sell=cost-(cost*pct/100);
+
+return{
+kind:'int',
+av:sell,
+q:'An item costing ₹'+cost+' is sold at a '+pct+'% loss. Find the selling price.',
+disv:[cost,sell+50,cost*pct/100],
+e:'Loss = '+pct+'% of ₹'+cost+'. Selling price = ₹'+sell+'.'
+};
+};
+SK.pdiff=function(L){
+
+var a=pick([40,50,80,100,120]);
+var b=a+pick([10,20,25,40]);
+
+return{
+kind:'pct',
+av:rnd((b-a)/a*100,2),
+q:'The value increased from '+a+' to '+b+'. What is the percentage increase?',
+disv:[
+rnd((b-a)/b*100,2),
+rnd((a/b)*100,2),
+rnd((b-a)*10,2)
+],
+e:'Increase = '+(b-a)+'. Percentage increase = ('+(b-a)+' ÷ '+a+') × 100.'
+};
+};
+SK.pword=function(L){
+
+var total=pick([80,100,120,200]);
+var pct=pick([25,40,60,75]);
+
+var ans=total*pct/100;
+
+return{
+kind:'int',
+av:ans,
+q:pct+'% of the students in a school of '+total+' students are girls. How many girls are there?',
+disv:[total-ans,pct,ans+10],
+e:pct+'% of '+total+' = '+ans+'.'
+};
+};
 /* Algebra */
 SK.asub=function(L){var x=R(2,lv(L,[6,9,12,15,20])),a=R(2,lv(L,[5,6,9,12,15])),b=R(1,9);if(Math.random()<0.5)return{kind:'int',av:a*x+b,q:'If x = '+x+', work out '+a+'x + '+b+'.',disv:[a*x-b,a+x+b,a*(x+b)],e:'Replace x with '+x+': '+a+'\u00d7'+x+' + '+b+' = '+(a*x)+' + '+b+' = '+(a*x+b)+'.'};return{kind:'int',av:a*x-b,q:'If x = '+x+', work out '+a+'x \u2212 '+b+'.',disv:[a*x+b,a+x-b,a*(x-b)],e:'Replace x with '+x+': '+a+'\u00d7'+x+' \u2212 '+b+' = '+(a*x)+' \u2212 '+b+' = '+(a*x-b)+'.'};};
 SK.asolve1=function(L){var x=R(2,lv(L,[9,12,15,20,30]));if(Math.random()<0.5){var a=R(2,lv(L,[9,15,20,30,50]));return{kind:'alg',av:x,q:'Solve:  x + '+a+' = '+(x+a),disv:[x+a,x+2*a,a-x],e:'Subtract '+a+' from both sides: x = '+(x+a)+' \u2212 '+a+' = '+x+'.'};}var c=R(2,lv(L,[9,12,12,15,20]));return{kind:'alg',av:x,q:'Solve:  '+c+'x = '+(c*x),disv:[c*x,x+c,c],e:'Divide both sides by '+c+': x = '+(c*x)+' \u00f7 '+c+' = '+x+'.'};};
 SK.asolve2=function(L){var x=R(2,lv(L,[6,8,9,12,15])),a=R(2,lv(L,[5,6,8,9,12])),b=R(1,lv(L,[9,12,15,20,30]));if(Math.random()<0.5)return{kind:'alg',av:x,q:'Solve:  '+a+'x + '+b+' = '+(a*x+b),disv:[x+b,a*x+b,Math.round((a*x+b)/a)],e:'Subtract '+b+': '+a+'x = '+(a*x)+'. Divide by '+a+': x = '+x+'.'};return{kind:'alg',av:x,q:'Solve:  '+a+'x \u2212 '+b+' = '+(a*x-b),disv:[x+b,a*x-b,Math.round((a*x-b)/a)],e:'Add '+b+': '+a+'x = '+(a*x)+'. Divide by '+a+': x = '+x+'.'};};
 SK.aseq=function(L){var a=R(1,9),diff=R(2,lv(L,[5,7,9,12,15]))*(L>=5&&Math.random()<0.4?-1:1),terms=[a,a+diff,a+2*diff,a+3*diff];return{kind:'int',av:a+4*diff,q:'What comes next?  '+terms.join(', ')+', ?',disv:[a+3*diff+(diff>0?1:-1),a+5*diff,terms[3]+terms[3]-terms[2]+1],e:'The common difference is '+diff+'. '+terms[3]+' + ('+diff+') = '+(a+4*diff)+'.'};};
+/* Number Patterns */
+SK.apattern=function(L){
+  var start=R(1,lv(L,[10,20,30,50,100]));
+  var step=R(2,lv(L,[5,10,15,20,25]));
+
+  if(L>=4 && Math.random()<0.4) step*=-1;
+
+  var terms=[
+    start,
+    start+step,
+    start+2*step,
+    start+3*step
+  ];
+
+  return{
+    kind:'int',
+    av:start+4*step,
+    q:'What comes next?  '+terms.join(', ')+', ?',
+    disv:[
+      start+5*step,
+      start+4*step+(step>0?1:-1),
+      terms[3]
+    ],
+    e:'The pattern changes by '+step+' each time. '+terms[3]+' + ('+step+') = '+(start+4*step)+'.'
+  };
+};
+
+/* Missing Number Equations */
+SK.amissing=function(L){
+  var x=R(2,lv(L,[15,20,30,40,60]));
+  var a=R(2,lv(L,[10,15,20,25,30]));
+
+  if(Math.random()<0.5){
+    return{
+      kind:'int',
+      av:x,
+      q:'□ + '+a+' = '+(x+a),
+      disv:[
+        x+a,
+        a,
+        x-1
+      ],
+      e:'Subtract '+a+' from '+(x+a)+'. The missing number is '+x+'.'
+    };
+  }
+
+  return{
+    kind:'int',
+    av:x,
+    q:'□ − '+a+' = '+(x-a),
+    disv:[
+      x-a,
+      a,
+      x+1
+    ],
+    e:'Add '+a+' to '+(x-a)+'. The missing number is '+x+'.'
+  };
+};
+
+/* Balance Equations */
+SK.abalance=function(L){
+  var x=R(2,lv(L,[15,20,30,40,60]));
+  var a=R(2,lv(L,[10,15,20,25,30]));
+
+  if(Math.random()<0.5){
+    return{
+      kind:'int',
+      av:x,
+      q:(x+a)+' = □ + '+a,
+      disv:[
+        x+a,
+        a,
+        x-1
+      ],
+      e:'Both sides must be equal. '+x+' + '+a+' = '+(x+a)+'.'
+    };
+  }
+
+  return{
+    kind:'int',
+    av:x,
+    q:(x*a)+' = □ × '+a,
+    disv:[
+      x*a,
+      a,
+      x+1
+    ],
+    e:'Both sides must have the same value. '+(x*a)+' ÷ '+a+' = '+x+'.'
+  };
+};
+
+/* Write Expressions */
+SK.aexpr=function(L){
+  var n=R(2,lv(L,[10,15,20,25,30]));
+
+  var qs=[
+    {
+      q:'Write an expression for: '+n+' more than x',
+      a:'x + '+n,
+      dis:[
+        'x - '+n,
+        n+'x',
+        'x + '+(n+1)
+      ],
+      e:'More than means add. So the expression is x + '+n+'.'
+    },
+    {
+      q:'Write an expression for: '+n+' less than x',
+      a:'x - '+n,
+      dis:[
+        'x + '+n,
+        n+'x',
+        'x - '+(n+1)
+      ],
+      e:'Less than means subtract. So the expression is x - '+n+'.'
+    },
+    {
+      q:'Write an expression for: '+n+' multiplied by x',
+      a:n+'x',
+      dis:[
+        'x + '+n,
+        'x - '+n,
+        n+' + x'
+      ],
+      e:'Multiplying a number by a variable is written as '+n+'x.'
+    }
+  ];
+
+  var p=pick(qs);
+
+  return{
+    kind:'text',
+    av:p.a,
+    q:p.q,
+    dis:p.dis,
+    e:p.e
+  };
+};
+SK.asimp=function(L){
+  var a=R(2,15),b=R(2,15);
+
+  return{
+    kind:'text',
+    av:(a+b)+'x',
+    q:'Simplify: '+a+'x + '+b+'x',
+    dis:[
+      a+'x',
+      b+'x',
+      (a*b)+'x'
+    ],
+    e:'Like terms can be added. '+a+'x + '+b+'x = '+(a+b)+'x.'
+  };
+};
+SK.aliketerms=function(L){
+  var a=R(2,9),
+      b=R(2,9),
+      c=R(1,20);
+
+  return{
+    kind:'text',
+    av:(a+b)+'x + '+c,
+    q:'Simplify: '+a+'x + '+c+' + '+b+'x',
+    dis:[
+      (a*b)+'x + '+c,
+      (a+b)+'x',
+      (a+b+c)+'x'
+    ],
+    e:'Combine the x terms only. '+a+'x + '+b+'x = '+(a+b)+'x.'
+  };
+};
+SK.aexpand=function(L){
+  var a=R(2,9),
+      b=R(1,12);
+
+  return{
+    kind:'text',
+    av:(a)+'x + '+(a*b),
+    q:'Expand: '+a+'(x + '+b+')',
+    dis:[
+      a+'x + '+b,
+      (a+b)+'x',
+      (a*b)+'x'
+    ],
+    e:'Multiply every term inside the bracket by '+a+'.'
+  };
+};
+SK.afactor=function(L){
+  var a=R(2,9);
+  var b=R(2,12);
+
+  return{
+    kind:'text',
+    av:a+'(x + '+b+')',
+    q:'Factorise: '+(a)+'x + '+(a*b),
+    dis:[
+      '(x + '+(a*b)+')',
+      a+'x('+b+')',
+      a+'(x + '+(a*b)+')'
+    ],
+    e:'Take out the common factor '+a+'.'
+  };
+};
+SK.aexpr=function(L){
+  var n=R(2,12);
+
+  return{
+    kind:'text',
+    av:'x + '+n,
+    q:'Write an expression for: '+n+' more than x',
+    dis:[
+      n+'x',
+      'x - '+n,
+      n+' + x²'
+    ],
+    e:n+' more than x means add '+n+' to x.'
+  };
+};
+SK.aword=function(L){
+  var x=R(5,20);
+
+  return{
+    kind:'int',
+    av:x+5,
+    q:'Sam has '+x+' stickers. He gets 5 more. How many stickers does he have now?',
+    disv:[
+      x-5,
+      x*5,
+      x
+    ],
+    e:'Add the extra 5 stickers.'
+  };
+};
+SK.aformula=function(L){
+  var l=R(3,15);
+  var w=R(2,10);
+
+  return{
+    kind:'int',
+    av:l*w,
+    q:'If A = l × w, find A when l = '+l+' and w = '+w,
+    disv:[
+      l+w,
+      l*w+1,
+      l*w-1
+    ],
+    e:'Substitute values into the formula.'
+  };
+};
+SK.acoord=function(L){
+  var x=R(1,10),
+      y=R(1,10);
+
+  return{
+    kind:'pair',
+    pair:[x,y],
+    q:'What are the coordinates of point P?',
+    e:'Coordinates are written as (x,y).'
+  };
+};
+SK.afunction=function(L){
+  var x=R(2,12);
+
+  return{
+    kind:'int',
+    av:2*x+3,
+    q:'If y = 2x + 3 and x = '+x+', find y.',
+    disv:[
+      2*x,
+      x+3,
+      2*x+1
+    ],
+    e:'Substitute x into the function.'
+  };
+};
+SK.agraph=function(L){
+  var x=R(1,10);
+
+  return{
+    kind:'int',
+    av:3*x+2,
+    q:'For y = 3x + 2, find y when x = '+x,
+    disv:[
+      3*x,
+      x+2,
+      3*x+1
+    ],
+    e:'Substitute x into the equation.'
+  };
+};
+SK.aineq=function(L){
+  var x=R(2,20);
+  var a=R(2,10);
+
+  return{
+    kind:'alg',
+    av:x,
+    q:'Solve: x + '+a+' > '+(x+a-1),
+    disv:[
+      x+a,
+      a,
+      x-1
+    ],
+    e:'Subtract '+a+' from both sides.'
+  };
+};
 /* Measurement */
 SK.mlen=function(L){var pr=pick([['km','m',1000],['m','cm',100],['cm','mm',10]]),up=Math.random()<0.5,useDec=L>=3;if(up){var v=useDec?rnd(R(11,999)/(L>=4?100:10),L>=4?2:1):R(2,9);return{kind:'units',unit:' '+pr[1],dp:0,av:rnd(v*pr[2],3),q:'Convert '+v+' '+pr[0]+' to '+pr[1]+'.',disv:[rnd(v*pr[2]*10,0),rnd(v/pr[2],3),rnd(v*pr[2]+pr[2],0)],e:'1 '+pr[0]+' = '+pr[2]+' '+pr[1]+'. '+v+' \u00d7 '+pr[2]+' = '+CN(rnd(v*pr[2],3))+' '+pr[1]+'.'};}var v2=(useDec?R(11,999)*(pr[2]/10):R(2,9)*pr[2]);return{kind:'units',unit:' '+pr[0],dp:useDec?(pr[2]===1000?3:pr[2]===100?2:1):0,av:v2/pr[2],q:'Convert '+CN(v2)+' '+pr[1]+' to '+pr[0]+'.',disv:[v2*pr[2],v2,v2/pr[2]+1],e:pr[2]+' '+pr[1]+' = 1 '+pr[0]+'. '+CN(v2)+' \u00f7 '+pr[2]+' = '+(v2/pr[2])+' '+pr[0]+'.'};};
 SK.mmass=function(L){var up=Math.random()<0.5,useDec=L>=3;if(up){var v=useDec?rnd(R(11,999)/(L>=4?100:10),L>=4?2:1):R(2,9);return{kind:'units',unit:' g',dp:0,av:rnd(v*1000,3),q:'Convert '+v+' kg to g.',disv:[rnd(v*100,0),rnd(v*10000,0),rnd(v*1000+100,0)],e:'1 kg = 1000 g. '+v+' \u00d7 1000 = '+CN(rnd(v*1000,3))+' g.'};}var v2=(useDec?R(11,999)*100:R(2,9)*1000);return{kind:'units',unit:' kg',dp:useDec?3:0,av:v2/1000,q:'Convert '+CN(v2)+' g to kg.',disv:[v2*1000,v2/100,v2/1000+1],e:'1000 g = 1 kg. '+CN(v2)+' \u00f7 1000 = '+(v2/1000)+' kg.'};};
@@ -450,14 +1302,311 @@ SK.gline=function(L){if(L>=3&&Math.random()<0.5){var a=R(30,70),b=R(30,70);while
 SK.gpoint=function(L){var k=lv(L,[2,2,3,3,3]),used=[],sum=0;for(var i=0;i<k;i++){var v=R(30,100);used.push(v);sum+=v;}while(sum>=350){used.pop();sum=used.reduce(function(p,c){return p+c;},0);if(!used.length){used=[R(30,100)];sum=used[0];}}return{kind:'angle',av:360-sum,q:'Angles of '+used.join('\u00b0, ')+'\u00b0 and x meet at a point. Find x.',disv:[180-sum>0?180-sum:sum,360+sum,sum],e:'Angles around a point add to 360\u00b0. x = 360 \u2212 ('+used.join(' + ')+') = '+(360-sum)+'\u00b0.'};};
 SK.gtri=function(L){var a=R(30,80),b=R(30,80);while(a+b>=170)b=R(20,60);return{kind:'angle',av:180-a-b,q:'Two angles of a triangle are '+a+'\u00b0 and '+b+'\u00b0. Find the third.',disv:[360-a-b,90-(a+b-90),a+b],e:'A triangle\u2019s angles add to 180\u00b0. Third = 180 \u2212 '+a+' \u2212 '+b+' = '+(180-a-b)+'\u00b0.'};};
 SK.gtype=function(L){var x=pick([R(1,89),90,R(91,179),180,R(181,359)]),c=x<90?'Acute':x===90?'Right':x<180?'Obtuse':x===180?'Straight':'Reflex';return{kind:'angtype',a:c,q:'What type of angle is '+x+'\u00b0?',e:'Acute < 90\u00b0, right = 90\u00b0, obtuse 90\u2013180\u00b0, straight = 180\u00b0, reflex > 180\u00b0. '+x+'\u00b0 is '+c.toLowerCase()+'.'};};
+SK.gpara=function(L){
+var a=R(50,130);
+return{
+kind:'angle',
+av:180-a,
+q:'One angle of a parallelogram is '+a+'\u00b0. Find the adjacent angle x.',
+disv:[a,a+20,360-a],
+e:'Adjacent angles in a parallelogram add to 180\u00b0. x = 180 \u2212 '+a+' = '+(180-a)+'\u00b0.'
+};
+};
+SK.gparaopp=function(L){
+var a=R(50,130);
+return{
+kind:'angle',
+av:a,
+q:'One angle of a parallelogram is '+a+'\u00b0. Find the opposite angle x.',
+disv:[180-a,a+15,90],
+e:'Opposite angles in a parallelogram are equal. x = '+a+'\u00b0.'
+};
+};
+SK.grect=function(L){
+return{
+kind:'angle',
+av:90,
+q:'One angle of a rectangle is x. Find x.',
+disv:[45,120,180],
+e:'All angles in a rectangle are 90\u00b0. Therefore x = 90\u00b0.'
+};
+};
+SK.gsquare=function(L){
+return{
+kind:'angle',
+av:90,
+q:'Each interior angle of a square is x. Find x.',
+disv:[60,120,180],
+e:'All angles in a square are 90\u00b0. Therefore x = 90\u00b0.'
+};
+};
+SK.grhomb=function(L){
+var a=R(40,140);
+return{
+kind:'angle',
+av:180-a,
+q:'One angle of a rhombus is '+a+'\u00b0. Find the adjacent angle x.',
+disv:[a,a+20,360-a],
+e:'Adjacent angles in a rhombus add to 180\u00b0. x = 180 \u2212 '+a+' = '+(180-a)+'\u00b0.'
+};
+};
+SK.gpentsum=function(L){
+return{
+kind:'angle',
+av:540,
+q:'Find the sum of the interior angles of a pentagon.',
+disv:[360,720,900],
+e:'Sum of interior angles = (5 \u2212 2) \u00d7 180 = 540\u00b0.'
+};
+};
+SK.gpent=function(L){
+return{
+kind:'angle',
+av:108,
+q:'Each interior angle of a regular pentagon is x. Find x.',
+disv:[120,90,72],
+e:'A pentagon has 540\u00b0 of interior angles. 540 \u00f7 5 = 108\u00b0.'
+};
+};
+SK.ghexsum=function(L){
+return{
+kind:'angle',
+av:720,
+q:'Find the sum of the interior angles of a hexagon.',
+disv:[540,900,1080],
+e:'Sum of interior angles = (6 \u2212 2) \u00d7 180 = 720\u00b0.'
+};
+};
+SK.ghex=function(L){
+return{
+kind:'angle',
+av:120,
+q:'Each interior angle of a regular hexagon is x. Find x.',
+disv:[90,108,135],
+e:'A hexagon has 720\u00b0 of interior angles. 720 \u00f7 6 = 120\u00b0.'
+};
+};
+SK.gcorr=function(L){
+var a=R(30,150);
+return{
+kind:'angle',
+av:a,
+q:'Two parallel lines are crossed by a transversal. One corresponding angle is '+a+'\u00b0. Find x.',
+disv:[180-a,a+20,90],
+e:'Corresponding angles are equal. x = '+a+'\u00b0.'
+};
+};
+SK.galt=function(L){
+var a=R(30,150);
+return{
+kind:'angle',
+av:a,
+q:'Two parallel lines are crossed by a transversal. One alternate angle is '+a+'\u00b0. Find x.',
+disv:[180-a,a+10,90],
+e:'Alternate angles are equal. x = '+a+'\u00b0.'
+};
+};
+SK.giso=function(L){
+var a=R(30,80);
+return{
+kind:'angle',
+av:a,
+q:'An isosceles triangle has one base angle of '+a+'\u00b0. Find the other base angle x.',
+disv:[180-a,a+20,90],
+e:'Base angles in an isosceles triangle are equal. x = '+a+'\u00b0.'
+};
+};
+SK.gequi=function(L){
+return{
+kind:'angle',
+av:60,
+q:'Find the value of each angle in an equilateral triangle.',
+disv:[45,90,120],
+e:'All angles in an equilateral triangle are equal and add to 180\u00b0. Each angle = 60\u00b0.'
+};
+};
+SK.goct=function(L){
+return{
+kind:'angle',
+av:135,
+q:'Each interior angle of a regular octagon is x. Find x.',
+disv:[120,140,150],
+e:'Interior angle sum = (8 \u2212 2) \u00d7 180 = 1080\u00b0. 1080 \u00f7 8 = 135\u00b0.'
+};
+};
+SK.gext=function(L){
+var n=pick([5,6,8,10]);
+return{
+kind:'angle',
+av:360/n,
+q:'Find each exterior angle of a regular '+n+'-sided polygon.',
+disv:[180/n,720/n,90],
+e:'Exterior angles of any polygon add to 360\u00b0. Each angle = 360 \u00f7 '+n+' = '+(360/n)+'\u00b0.'
+};
+};
+SK.gquad=function(L){
+var a=R(60,120),b=R(60,120),c=R(60,120);
+while(a+b+c>=350){
+a=R(60,120);
+b=R(60,120);
+c=R(60,120);
+}
+return{
+kind:'angle',
+av:360-a-b-c,
+q:'Three angles of a quadrilateral are '+a+'\u00b0, '+b+'\u00b0 and '+c+'\u00b0. Find x.',
+disv:[180-a-b-c,a+b+c,540-a-b-c],
+e:'Angles in a quadrilateral add to 360\u00b0. x = 360 \u2212 ('+a+' + '+b+' + '+c+') = '+(360-a-b-c)+'\u00b0.'
+};
+};
 /* Area & Volume */
 SK.arect=function(L){var l=R(3,lv(L,[10,14,20,30,50])),w=R(2,lv(L,[8,12,16,24,40]));if(Math.random()<0.5)return{kind:'units',unit:' cm\u00b2',av:l*w,q:'A rectangle is '+l+' cm by '+w+' cm. Find its area.',disv:[2*(l+w),l+w,l*w+l],e:'Area = length \u00d7 width = '+l+' \u00d7 '+w+' = '+(l*w)+' cm\u00b2.'};return{kind:'units',unit:' cm',av:2*(l+w),q:'A rectangle is '+l+' cm by '+w+' cm. Find its perimeter.',disv:[l*w,l+w,2*l+w],e:'Perimeter = 2 \u00d7 (length + width) = 2 \u00d7 ('+l+' + '+w+') = '+(2*(l+w))+' cm.'};};
 SK.atri=function(L){var b=R(4,lv(L,[12,16,22,30,40])),h=R(3,lv(L,[10,14,18,24,32])),half=b*h%2===0,ans=rnd(b*h/2,2);return{kind:'units',unit:' cm\u00b2',dp:half?0:1,av:ans,q:'A triangle has base '+b+' cm and height '+h+' cm. Find its area.',disv:[b*h,rnd(b+h,0),rnd(b*h/2+b,1)],e:'Area = \u00bd \u00d7 base \u00d7 height = \u00bd \u00d7 '+b+' \u00d7 '+h+' = '+ans+' cm\u00b2.'};};
 SK.acirc=function(L){var r=R(2,lv(L,[7,9,12,16,20]));if(Math.random()<0.5)return{kind:'units',unit:' cm\u00b2',dp:2,av:rnd(3.14*r*r,2),q:'A circle has radius '+r+' cm. Find its area. (\u03c0 = 3.14)',disv:[rnd(2*3.14*r,2),rnd(3.14*r,2),rnd(3.14*r*r*2,2)],e:'Area = \u03c0r\u00b2 = 3.14 \u00d7 '+r+'\u00b2 = 3.14 \u00d7 '+(r*r)+' = '+fx(rnd(3.14*r*r,2),2)+' cm\u00b2.'};return{kind:'units',unit:' cm',dp:2,av:rnd(2*3.14*r,2),q:'A circle has radius '+r+' cm. Find its circumference. (\u03c0 = 3.14)',disv:[rnd(3.14*r*r,2),rnd(3.14*r,2),rnd(2*3.14*r+r,2)],e:'Circumference = 2\u03c0r = 2 \u00d7 3.14 \u00d7 '+r+' = '+fx(rnd(2*3.14*r,2),2)+' cm.'};};
 SK.vcub=function(L){var l=R(2,lv(L,[6,9,12,15,20])),w=R(2,lv(L,[6,9,12,15,20])),h=R(2,lv(L,[6,8,10,12,15]));return{kind:'units',unit:' cm\u00b3',av:l*w*h,q:'A cuboid is '+l+' \u00d7 '+w+' \u00d7 '+h+' cm. Find its volume.',disv:[l+w+h,2*(l*w+w*h+l*h),l*w],e:'Volume = length \u00d7 width \u00d7 height = '+l+' \u00d7 '+w+' \u00d7 '+h+' = '+(l*w*h)+' cm\u00b3.'};};
 /* Data */
-SK.dstats=function(L){var n=lv(L,[4,5,5,6,7]),arr=[];for(var i=0;i<n;i++)arr.push(R(1,lv(L,[12,15,20,25,40])));var which=pick(L>=3?['mean','range','mode']:['mean','range']);if(which==='mode'){arr[R(0,n-1)]=arr[R(0,n-1)];var counts={},best=arr[0],bc=0;arr.forEach(function(v){counts[v]=(counts[v]||0)+1;if(counts[v]>bc){bc=counts[v];best=v;}});var modes=Object.keys(counts).filter(function(k){return counts[k]===bc;});if(modes.length>1||bc===1){arr[1]=arr[0];best=arr[0];}return{kind:'int',av:best,q:'Find the mode of: '+arr.join(', '),disv:[Math.max.apply(null,arr),Math.min.apply(null,arr),Math.round(arr.reduce(function(p,c){return p+c;},0)/n)],e:'The mode is the most common value. Here it is '+best+'.'};}if(which==='mean'){var sum=arr.reduce(function(p,c){return p+c;},0),mn=rnd(sum/n,2);return{kind:(Number.isInteger(mn)?'int':'dec'),dp:2,av:mn,q:'Find the mean of: '+arr.join(', '),disv:[sum,Math.max.apply(null,arr)-Math.min.apply(null,arr),rnd(sum/(n-1),2)],e:'Mean = total \u00f7 how many = '+sum+' \u00f7 '+n+' = '+(Number.isInteger(mn)?mn:fx(mn,2))+'.'};}var sorted=arr.slice().sort(function(a,b){return a-b;}),rg=sorted[n-1]-sorted[0];return{kind:'int',av:rg,q:'Find the range of: '+arr.join(', '),disv:[sorted[n-1]+sorted[0],sorted[n-1],Math.round(arr.reduce(function(p,c){return p+c;},0)/n)],e:'Range = largest \u2212 smallest = '+sorted[n-1]+' \u2212 '+sorted[0]+' = '+rg+'.'};};
+SK.dmean=function(L){
+  var n=lv(L,[4,5,5,6,7]);
+  var arr=[];
+
+  for(var i=0;i<n;i++)
+    arr.push(R(1,lv(L,[12,15,20,25,40])));
+
+  var sum=arr.reduce(function(p,c){return p+c;},0);
+  var mean=rnd(sum/n,2);
+
+  return{
+    kind:(Number.isInteger(mean)?'int':'dec'),
+    dp:2,
+    av:mean,
+    q:'Find the mean of: '+arr.join(', '),
+    disv:[
+      sum,
+      Math.max.apply(null,arr)-Math.min.apply(null,arr),
+      rnd(sum/(n-1),2)
+    ],
+    e:'Mean = total ÷ number of values = '+sum+' ÷ '+n+' = '+(Number.isInteger(mean)?mean:fx(mean,2))+'.'
+  };
+};
+SK.dmode=function(L){
+  var n=lv(L,[5,6,6,7,8]);
+  var arr=[];
+
+  for(var i=0;i<n;i++)
+    arr.push(R(1,lv(L,[10,15,20,25,30])));
+
+  var mode=arr[R(0,n-1)];
+  arr[R(0,n-1)]=mode;
+  arr[R(0,n-1)]=mode;
+
+  var counts={};
+  var best=mode;
+  var bc=0;
+
+  arr.forEach(function(v){
+    counts[v]=(counts[v]||0)+1;
+    if(counts[v]>bc){
+      bc=counts[v];
+      best=v;
+    }
+  });
+
+  return{
+    kind:'int',
+    av:best,
+    q:'Find the mode of: '+arr.join(', '),
+    disv:[
+      Math.max.apply(null,arr),
+      Math.min.apply(null,arr),
+      Math.round(arr.reduce(function(p,c){return p+c;},0)/n)
+    ],
+    e:'The mode is the value that appears most often. Here it is '+best+'.'
+  };
+};
+SK.dmedian=function(L){
+  var n=(Math.random()<0.5?5:7);
+  var arr=[];
+
+  for(var i=0;i<n;i++)
+    arr.push(R(1,lv(L,[12,15,20,25,40])));
+
+  arr.sort(function(a,b){return a-b;});
+
+  var med=arr[Math.floor(n/2)];
+
+  return{
+    kind:'int',
+    av:med,
+    q:'Find the median of: '+arr.join(', '),
+    disv:[
+      arr[0],
+      arr[n-1],
+      Math.round(arr.reduce(function(p,c){return p+c;},0)/n)
+    ],
+    e:'The median is the middle value when the numbers are arranged in order. Here it is '+med+'.'
+  };
+};
 SK.dprob=function(L){var r=R(1,lv(L,[4,6,6,8,9])),b=R(1,lv(L,[4,6,6,8,9])),g=L<=1?0:R(1,5),tot=r+b+g,col=pick(g?['red','blue','green']:['red','blue']),cnt=col==='red'?r:col==='blue'?b:g;return{kind:'frac',fn:cnt,fd:tot,q:'A bag has '+r+' red, '+b+' blue'+(g?' and '+g+' green':'')+' counters. P('+col+') = ?',dis:[fstr(tot,cnt),fstr(cnt,tot-cnt),fstr(cnt+1,tot)],e:'Probability = favourable \u00f7 total = '+cnt+'/'+tot+' = '+fstr(cnt,tot)+'.'};};
+SK.dmedian=function(L){
+  var n=(Math.random()<0.5?5:7);
+  var arr=[];
+
+  for(var i=0;i<n;i++)
+    arr.push(R(1,lv(L,[12,15,20,25,40])));
+
+  arr.sort(function(a,b){return a-b;});
+
+  var med=arr[Math.floor(n/2)];
+
+  return{
+    kind:'int',
+    av:med,
+    q:'Find the median of: '+arr.join(', '),
+    disv:[
+      arr[0],
+      arr[n-1],
+      Math.round(arr.reduce(function(p,c){return p+c;},0)/n)
+    ],
+    e:'The median is the middle value when numbers are ordered.'
+  };
+};
+SK.dinterpret=function(L){
+  var a=R(5,20),
+      b=R(5,20),
+      c=R(5,20);
+
+  var mx=Math.max(a,b,c);
+
+  return{
+    kind:'int',
+    av:mx,
+    q:'Scores were '+a+', '+b+', '+c+'. Which score is highest?',
+    disv:[
+      Math.min(a,b,c),
+      a+b+c,
+      Math.round((a+b+c)/3)
+    ],
+    e:'Compare all values and identify the greatest.'
+  };
+};
+SK.dcorr=function(L){
+
+  var pos=Math.random()<0.5;
+
+  return{
+    kind:'text',
+    av:(pos?'Positive':'Negative'),
+    q:(pos?
+      'As study time increases, test scores increase. What type of correlation?':
+      'As screen time increases, test scores decrease. What type of correlation?'),
+    dis:[
+      pos?'Negative':'Positive',
+      'No correlation',
+      'Impossible'
+    ],
+    e:'When two variables move in the same direction, the correlation is positive. Otherwise it is negative.'
+  };
+};
 /* Speed */
 SK.sdt=function(L){var s=R(lv(L,[20,30,40,50,60]),lv(L,[60,80,100,120,140])),t=R(2,lv(L,[5,6,7,8,9])),dist=s*t,which=pick(['speed','distance','time']);if(which==='distance')return{kind:'units',unit:' km',av:dist,q:'A car travels at '+s+' km/h for '+t+' hours. How far does it go?',disv:[s+t,Math.round(s/t),dist+s],e:'Distance = speed \u00d7 time = '+s+' \u00d7 '+t+' = '+dist+' km.'};if(which==='time')return{kind:'units',unit:' hours',av:t,q:'A car travels '+dist+' km at '+s+' km/h. How long does it take?',disv:[t+1,dist*s,t*2],e:'Time = distance \u00f7 speed = '+dist+' \u00f7 '+s+' = '+t+' hours.'};return{kind:'units',unit:' km/h',av:s,q:'A car travels '+dist+' km in '+t+' hours. Find its average speed.',disv:[dist+t,Math.round(dist*t),s+t],e:'Speed = distance \u00f7 time = '+dist+' \u00f7 '+t+' = '+s+' km/h.'};};
 
@@ -522,28 +1671,36 @@ matItem('algebra',function(L){var x=R(2,lv(L,[5,6,8,10,12])),its=distinctVals(fu
 /* =========================================================================
    TOPIC REGISTRY + skill labels
    ========================================================================= */
-var SKILL_LABEL={addsub:'Add & subtract',muldiv:'Multiply & divide',bodmas:'Order of operations',round:'Rounding',place:'Place value',integers:'Integers',
-  fsimp:'Simplify fractions',fequiv:'Equivalent fractions',fas:'Add & subtract fractions',fmul:'Multiply fractions',fof:'Fraction of an amount',fcomp:'Compare fractions',
+var SKILL_LABEL={addsub:'Add & subtract',muldiv:'Multiply & divide',bodmas:'Order of operations',round:'Rounding',place:'Place value',integers:'Integers',factors:'Factors',multiples:'Multiples',evenodd:'Even & odd',
+compare:'Compare numbers',pattern:'Number patterns',prime:'Prime numbers',hcf:'Highest common factor',lcm:'Lowest common multiple',squares:'Squares',sqrt:'Square roots',exp:'Exponents',
+  fsimp:'Simplify fractions',fequiv:'Equivalent fractions',fas:'Add & subtract fractions',fmul:'Multiply fractions',fof:'Fraction of an amount',fcomp:'Compare fractions',fdiv:'Divide fractions',
+fmiximp:'Mixed to improper fractions',fimpmix:'Improper to mixed fractions',foff:'Fraction of a fraction',fdec:'Fraction to decimal',
   das:'Add & subtract decimals',dmul:'Multiply decimals',dround:'Round decimals',dcomp:'Compare decimals',dfrac:'Fractions \u2194 decimals',
-  rsimp:'Simplify ratios',rdiv:'Share in a ratio',rrate:'Unit rates',
-  pof:'Percentage of an amount',pconv:'Convert percentages',pchg:'Increase & decrease',pfind:'Find the percentage',
-  asub:'Substitute into expressions',asolve1:'One-step equations',asolve2:'Two-step equations',aseq:'Number sequences',
-  mlen:'Length units',mmass:'Mass units',mtime:'Time',
-  gline:'Angles on a line',gpoint:'Angles at a point',gtri:'Triangle angles',gtype:'Types of angle',
+  rsimp:'Simplify ratios',rdiv:'Share in a ratio',rrate:'Unit rates',req:'Equivalent ratios',rmiss:'Missing ratio values',rfrac:'Ratio to fraction',fratio:'Fraction to ratio',
+rprop:'Proportions',  pof:'Percentage of an amount',pconv:'Convert percentages',pchg:'Increase & decrease',pfind:'Find the percentage',pdiscount:'Discounts',porig:'Original price',pprofit:'Profit percentage',ploss:'Loss percentage',pdiff:'Percentage increase',pword:'Percentage word problems',
+apattern:'Number patterns',amissing:'Missing number equations',abalance:'Balance equations',aexpr:'Write expressions',
+  asub:'Substitute into expressions',asolve1:'One-step equations',asolve2:'Two-step equations',aseq:'Number sequences',asimp:'Simplify expressions',
+aliketerms:'Collect like terms',aexpand:'Expand brackets',afactor:'Factorise expressions',aexpr:'Write algebraic expressions',aword:'Algebra word problems',aformula:'Formula substitution',acoord:'Coordinates',afunction:'Functions',agraph:'Linear graphs',aineq:'Inequalities', mlen:'Length units',mmass:'Mass units',mtime:'Time',
+ gline:'Angles on a line',gpoint:'Angles at a point',gtri:'Triangle angles',gtype:'Types of angle',gpara:'Parallelogram angles',gparaopp:'Opposite angles in parallelograms',
+grect:'Rectangle angles',gsquare:'Square angles',grhomb:'Rhombus angles',giso:'Isosceles triangles',gequi:'Equilateral triangles',gquad:'Quadrilateral angles',gcorr:'Corresponding angles',galt:'Alternate angles',gpentsum:'Pentagon angle sum',gpent:'Regular pentagons',ghexsum:'Hexagon angle sum',ghex:'Regular hexagons',goct:'Regular octagons',gext:'Exterior angles of polygons',
   arect:'Rectangle area & perimeter',atri:'Triangle area',acirc:'Circle area & circumference',vcub:'Cuboid volume',
-  dstats:'Mean, range & mode',dprob:'Probability',sdt:'Speed, distance & time'};
+  dprob:'Probability',dmode:'Mode',drange:'Range',dmean:'Mean',dmedian:'Median',dinterpret:'Interpret data',dprob:'Probability',dcorr:'Correlation',sdt:'Speed, distance & time'};
 
 var TOPICS=[
-  {id:'numops',name:'Number & Operations',emoji:'\uD83D\uDD22',grade:[4,8],skills:['addsub','muldiv','bodmas','round','place','integers']},
-  {id:'fractions',name:'Fractions',emoji:'\uD83C\uDF55',grade:[4,8],skills:['fsimp','fequiv','fas','fmul','fof','fcomp']},
+  {id:'numops',name:'Number & Operations',emoji:'\uD83D\uDD22',grade:[4,8],skills:['addsub','muldiv','bodmas','round','place','factors','multiples','evenodd','compare','pattern','prime','hcf','lcm','squares','sqrt','exp','integers']},
+  {id:'fractions',name:'Fractions',emoji:'\uD83C\uDF55',grade:[4,8],skills:['fsimp','fequiv','fas','fmul','fof','fcomp','fdiv','fmiximp','fimpmix','foff','fdec']},
   {id:'decimals',name:'Decimals',emoji:'\uD83D\uDCA0',grade:[4,8],skills:['das','dmul','dround','dcomp','dfrac']},
-  {id:'ratios',name:'Ratios',emoji:'\u2696\uFE0F',grade:[5,8],skills:['rsimp','rdiv','rrate']},
-  {id:'percent',name:'Percentages',emoji:'\uD83D\uDCC8',grade:[5,8],skills:['pof','pconv','pchg','pfind']},
-  {id:'algebra',name:'Algebra',emoji:'\uD83E\uDDE9',grade:[6,8],skills:['asub','asolve1','asolve2','aseq']},
+  {id:'ratios',name:'Ratios',emoji:'\u2696\uFE0F',grade:[5,8],skills:['rsimp','req','rmiss','rdiv','rfrac','fratio','rprop','rrate']},
+  {id:'percent',name:'Percentages',emoji:'\uD83D\uDCC8',grade:[5,8],skills:['pof','pconv','pchg','pfind','pdiscount','porig','pprofit','ploss','pdiff','pword']},
+  {id:'algebra', name:'Algebra', emoji:'🧩', grade:[5,8], skills:[   /* Grade 5 — Introductory Algebra */  'apattern',   'amissing',   'abalance',   'aexpr',
+   /* Grade 6 — Intermediate Algebra */   'asub',   'asolve1',   'aseq',   'aword',
+   /* Grade 7 — Core Algebra */   'asolve2',   'asimp',   'aliketerms',   'aexpand',
+   /* Grade 8 — Advanced Algebra */   'afactor',   'aformula',   'acoord',   'afunction',   'agraph',   'aineq' ]},
   {id:'measure',name:'Measurement',emoji:'\uD83D\uDCCF',grade:[4,8],skills:['mlen','mmass','mtime']},
-  {id:'geometry',name:'Geometry',emoji:'\uD83D\uDCD0',grade:[5,8],skills:['gline','gpoint','gtri','gtype']},
+  {id:'geometry',name:'Geometry',emoji:'\uD83D\uDCD0',grade:[5,8],skills:[/* Grade 5 */'gtype','gline','gpoint','gtri','grect','gsquare',/* Grade 6 */'giso','gequi','gpara','gparaopp','grhomb','gquad',/* Grade 7 */'gcorr','galt','gpentsum','gpent','ghexsum',
+'ghex',/* Grade 8 */'goct','gext']},
   {id:'areavol',name:'Area & Volume',emoji:'\uD83D\uDCE6',grade:[5,8],skills:['arect','atri','acirc','vcub']},
-  {id:'data',name:'Data & Probability',emoji:'\uD83C\uDFB2',grade:[5,8],skills:['dstats','dprob']},
+  {id:'data', name:'Data & Probability', emoji:'🎲', grade:[5,8], skills:[   'dmode',   'drange',   'dmean',   'dmedian',   'dinterpret',   'dprob',   'dcorr' ]},
   {id:'rates',name:'Speed & Time',emoji:'\uD83D\uDE97',grade:[6,8],skills:['sdt']}
 ];
 var LEVELS=5, QSET=25;
@@ -581,11 +1738,95 @@ function gradeTopics(){return TOPICS.filter(function(t){return APP.grade>=t.grad
 /* ---- persistence ---- */
 var MEM={};
 function lstore(){try{var s=window.localStorage;s.setItem('__t','1');s.removeItem('__t');return s;}catch(e){return null;}}
-function loadProg(){try{var s=lstore();var raw=s?s.getItem('yf_quest_v3'):MEM.prog;var p=raw?JSON.parse(raw):null;if(!p)p={topics:{},stats:{}};if(!p.stats)p.stats={};if(!p.stats.byTopic)p.stats.byTopic={};return p;}catch(e){return {topics:{},stats:{byTopic:{}}};}}
+function loadProg(){try{var s=lstore();var raw=s?s.getItem('yf_quest_v3'):MEM.prog;var p=raw?JSON.parse(raw):null;if(!p)p={topics:{},stats:{}};if(!p.stats)p.stats={};if(!p.stats.byTopic)p.stats.byTopic={};if(!p.profile)p.profile={name:''};return p;}catch(e){return {topics:{},stats:{byTopic:{}},profile:{name:''}};}}
 function saveProg(){try{var raw=JSON.stringify(APP.prog);var s=lstore();if(s)s.setItem('yf_quest_v3',raw);else MEM.prog=raw;}catch(e){MEM.prog=JSON.stringify(APP.prog);}}
 function tp(tid){if(!APP.prog.topics[tid])APP.prog.topics[tid]={unlocked:1,best:{}};return APP.prog.topics[tid];}
 function st(){var s=APP.prog.stats;if(!s.byTopic)s.byTopic={};return s;}
 APP.prog=loadProg();
+if(!APP.prog.profile)APP.prog.profile={name:''};
+function nm(){return (APP.prog.profile&&APP.prog.profile.name)?APP.prog.profile.name:'Explorer';}
+
+/* ---- profile / name ---- */
+function renderProfileCard(){
+  var p=$('profileCard');if(!p)return;
+  p.innerHTML='<div class="profile"><div class="avatar">'+esc((nm()[0]||'E').toUpperCase())+'</div>'
+    +'<div class="pn"><div class="nm">'+esc(nm())+'</div><div class="ed" id="editName">Edit name</div></div></div>';
+  var en=document.getElementById('editName');if(en)en.onclick=function(){askName(false);};
+}
+function askName(initial){
+  var cur=(APP.prog.profile&&APP.prog.profile.name)||'';
+  $('modalBox').innerHTML='<h3>'+(initial?'Welcome! What\u2019s your name?':'Edit your name')+'</h3>'
+    +'<p>'+(initial?'We\u2019ll cheer you on by name as you learn.':'Update the name we use to cheer you on.')+'</p>'
+    +'<input id="nameInp" class="nameinp" maxlength="20" placeholder="Your first name" value="'+esc(cur)+'">'
+    +'<div class="actions">'+(initial?'':'<button class="btn ghost" id="nmCancel">Cancel</button>')+'<button class="btn green" id="nmSave">Save</button></div>';
+  $('modal').classList.add('show');var inp=$('nameInp');if(inp)inp.focus();
+  if($('nmCancel'))$('nmCancel').onclick=function(){$('modal').classList.remove('show');};
+  $('nmSave').onclick=function(){var v=(inp.value||'').trim().slice(0,20)||'Explorer';APP.prog.profile.name=v;saveProg();$('modal').classList.remove('show');renderProfileCard();renderSidebar();renderWelcome();};
+  if(inp)inp.addEventListener('keydown',function(e){if(e.key==='Enter')$('nmSave').click();});
+}
+
+/* ---- 1000+ motivational quotes (built programmatically) ---- */
+var QUOTES=(function(){
+  var curated=[
+    "Mistakes are proof that you are trying.","Every expert was once a beginner.","You don\u2019t have to be perfect to be amazing.",
+    "Maths is not about being fast \u2014 it\u2019s about not giving up.","A problem is just a puzzle waiting to be solved.","Your brain grows every time you try something hard.",
+    "Small steps every day lead to big results.","It\u2019s okay to be stuck \u2014 that\u2019s where learning begins.","Believe you can, and you\u2019re already halfway there.",
+    "The more you practise, the luckier you get.","Hard work beats talent when talent doesn\u2019t work hard.","Mistakes mean you\u2019re leaving your comfort zone.",
+    "Numbers are friends, not scary monsters.","You are capable of amazing things.","Don\u2019t watch the clock; do what it does \u2014 keep going.",
+    "Great things never come from comfort zones.","One problem at a time, you\u2019re getting stronger.","Courage is trying even when it feels hard.",
+    "Every champion was once a contender who refused to give up.","Your only limit is the one you set yourself.","Dream big, start small, but most of all, start.",
+    "The secret to getting ahead is getting started.","Learning is a treasure that follows you everywhere.","Be curious, not afraid.",
+    "Today\u2019s tricky problem is tomorrow\u2019s easy one.","Smart is not something you are \u2014 it\u2019s something you become.","Effort is the magic ingredient.",
+    "Keep your eyes on the stars and your feet on the ground.","Practice makes progress.","You can do anything, but not everything at once \u2014 one step now.",
+    "The brave may not live forever, but the cautious do not learn at all.","Stars can\u2019t shine without darkness \u2014 keep going.","Be a warrior, not a worrier.",
+    "Fall seven times, stand up eight.","Doing your best is more important than being the best.","A little progress each day adds up to big results.",
+    "Your attitude decides your altitude.","Challenges are what make life interesting.","The expert in anything was once a beginner.",
+    "You miss 100% of the shots you don\u2019t take.","Difficult roads often lead to beautiful destinations.","Push yourself, because no one else will do it for you.",
+    "Great minds discuss ideas; curious minds ask questions.","Every accomplishment starts with the decision to try.","Believe in the magic of your own effort."
+  ];
+  var start=["Keep going","Stay curious","Take your time","Trust your brain","Believe in yourself","Keep trying","Stay focused","Think it through","Don\u2019t give up","Be brave","Stay positive","Keep practising","Push a little further","Stay patient","Keep your head up","Give it your best","Stay determined","Keep exploring","Aim high","Stay strong","Keep learning","Be proud of your effort","Take the next step","Keep your spark alive","Stay sharp","Keep climbing","Be fearless with mistakes","Stay hungry to learn","Keep asking why","Stretch your thinking","Keep at it","Stay confident","Be a problem-solver","Keep building","Stay amazing","Keep shining"];
+  var mid=["every problem makes you smarter","mistakes are how your brain grows","maths is a puzzle you can crack","you\u2019re closer than you think","small steps add up to big wins","practice turns hard into easy","your effort is your superpower","every try teaches you something","you can do hard things","numbers are on your side","there\u2019s always another way to try","progress beats perfection","you get a little stronger every day","curiosity is your best tool","challenges make you braver","you were built for this","learning is the real win","one step at a time wins the race","your brain loves a good challenge","slow and steady cracks the problem","today\u2019s tricky is tomorrow\u2019s easy","you have more in you than you know","great thinkers all started as beginners","the best way out is always through","you\u2019re writing your own success story","keep the questions coming","champions are made of practice","you\u2019re sharper than yesterday","every expert started where you are","believing is already half the journey"];
+  var out={},list=[];curated.forEach(function(q){if(!out[q]){out[q]=1;list.push(q);}});
+  start.forEach(function(s){mid.forEach(function(m){var q=s+' \u2014 '+m+'.';if(!out[q]){out[q]=1;list.push(q);}});});
+  return list;
+})();
+function showQuote(){var r=$('quoteRibbon');if(!r)return;$('quoteText').textContent=QUOTES[Math.floor(Math.random()*QUOTES.length)];r.classList.add('show');}
+
+/* ---- AI chat (OpenAI) ---- */
+var CHAT={msgs:[],busy:false};
+function chatGet(k,d){try{return localStorage.getItem(k)||d;}catch(e){return (MEM[k]||d);}}
+function chatPut(k,v){try{localStorage.setItem(k,v);}catch(e){MEM[k]=v;}}
+function renderChat(){var b=$('chatMsgs');if(!b)return;
+  b.innerHTML=CHAT.msgs.map(function(m){return '<div class="cmsg '+m.role+'">'+esc(m.text).replace(/\n/g,'<br>')+'</div>';}).join('')
+    +(CHAT.busy?'<div class="cmsg bot typing">Buddy is thinking\u2026</div>':'');
+  b.scrollTop=b.scrollHeight;}
+function chatGreet(){if(!CHAT.msgs.length)CHAT.msgs.push({role:'bot',text:'Hi '+nm()+'! I\u2019m Foundry Buddy \uD83E\uDD16  Ask me anything about maths \u2014 like \u201cwhat is a fraction?\u201d or \u201cwhy do we use percentages?\u201d \u2014 and I\u2019ll explain it with a simple real-life example.'});renderChat();}
+function openChat(){$('chatPanel').classList.add('show');$('chatFab').style.display='none';chatGreet();var i=$('chatInput');if(i)i.focus();}
+function closeChat(){$('chatPanel').classList.remove('show');$('chatFab').style.display='flex';}
+function toggleSet(){var s=$('chatSet');s.classList.toggle('show');if(s.classList.contains('show')){$('chatKey').value=chatGet('yf_openai_key','');$('chatModelInp').value=chatGet('yf_openai_model','');}}
+async function chatSend(){
+  var inp=$('chatInput'),text=(inp.value||'').trim();if(!text||CHAT.busy)return;inp.value='';
+  CHAT.msgs.push({role:'user',text:text});renderChat();
+  var key=chatGet('yf_openai_key','');
+  if(!key){CHAT.msgs.push({role:'bot',text:'A grown-up needs to add an OpenAI key first \u2014 tap the \u2699 button up top. Then I can help with any maths question!'});renderChat();toggleSet();return;}
+  CHAT.busy=true;renderChat();
+  try{
+    var sys='You are Foundry Buddy, a warm, encouraging maths tutor for a child named '+nm()+' in grade '+APP.grade+' (ages about 9 to 14). Explain maths ideas simply and step by step, and ALWAYS include one fun real-world example the child can picture. Keep replies short (2 to 5 sentences), friendly and age-appropriate. Only talk about maths and learning. If asked something off-topic or not suitable for a child, gently bring it back to maths. Never write anything inappropriate for children.';
+    var msgs=[{role:'system',content:sys}].concat(CHAT.msgs.slice(-10).map(function(m){return {role:m.role==='user'?'user':'assistant',content:m.text};}));
+    var res=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+key},body:JSON.stringify({model:chatGet('yf_openai_model','')||'gpt-4o-mini',messages:msgs,max_tokens:320,temperature:0.6})});
+    if(!res.ok){var t=await res.text();throw new Error('OpenAI '+res.status);}
+    var data=await res.json();
+    var reply=(data&&data.choices&&data.choices[0]&&data.choices[0].message&&data.choices[0].message.content)?data.choices[0].message.content.trim():'Hmm, I didn\u2019t get a reply. Try asking again!';
+    CHAT.busy=false;CHAT.msgs.push({role:'bot',text:reply});renderChat();
+  }catch(e){CHAT.busy=false;CHAT.msgs.push({role:'bot',text:'I couldn\u2019t reach my brain just now ('+e.message+'). A grown-up can check the OpenAI key in \u2699 and try again.'});renderChat();}
+}
+function wireChat(){
+  $('chatFab').onclick=openChat;$('chatClose').onclick=closeChat;$('chatGear').onclick=toggleSet;
+  $('chatClear').onclick=function(){CHAT.msgs=[];chatGreet();};
+  $('chatSend').onclick=chatSend;
+  $('chatInput').addEventListener('keydown',function(e){if(e.key==='Enter')chatSend();});
+  $('chatSaveKey').onclick=function(){chatPut('yf_openai_key',$('chatKey').value.trim());chatPut('yf_openai_model',($('chatModelInp').value||'').trim());$('chatSet').classList.remove('show');CHAT.msgs.push({role:'bot',text:'All set! Ask me a maths question whenever you\u2019re ready, '+nm()+'. \uD83D\uDE80'});renderChat();};
+}
 
 function topicMastered(tid){var p=tp(tid);for(var L=1;L<=LEVELS;L++)if((p.best[L]||0)<90)return false;return true;}
 function levelsDone(tid){var p=tp(tid),n=0;for(var L=1;L<=LEVELS;L++)if((p.best[L]||0)>=90)n++;return n;}
@@ -600,6 +1841,7 @@ function syncTop(){
 
 /* ---- sidebar ---- */
 function renderSidebar(){
+  renderProfileCard();
   var gs=$('gradeSel');gs.innerHTML='';
   [4,5,6,7,8].forEach(function(g){var x=el('button',APP.grade===g?'on':'',''+g);x.onclick=function(){APP.grade=g;APP.activeTopic=null;renderSidebar();renderWelcome();};gs.appendChild(x);});
   var tl=$('topicList');tl.innerHTML='';
@@ -625,7 +1867,7 @@ $('resetBtn').onclick=function(){confirmReset();};
 function renderWelcome(){
   var m=$('main');m.innerHTML='';
   var hero=el('div','hero');
-  hero.innerHTML='<div class="htext"><h1>Spark curiosity,<br><span class="p">build</span> <span class="o">maths skills</span></h1>'
+  hero.innerHTML='<div class="htext"><h1>Hi '+esc(nm())+'!<br><span class="p">Ready</span> <span class="o">to practise?</span></h1>'
     +'<p>Fresh questions every time \u2014 multiple choice, word problems, find-the-mistake and drag &amp; drop. Pick a topic on the left, climb 5 levels, and master them all.</p>'
     +'<div class="cta"><button class="btn orange" id="wStart">Start practising \u2192</button><button class="btn ghost blue" id="wSpeed">⚡ Speed Test</button></div></div>'
     +'<div class="herofig"><div class="fblock a"></div><div class="fblock c"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div><div class="fblock b"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m-6 4h6m-6 4h4M5 3h14v18H5z"/></svg></div><div class="dot y"></div><div class="dot p"></div></div>';
@@ -639,7 +1881,7 @@ function renderWelcome(){
   m.appendChild(el('div','sectlab','📚 Pick a topic to begin'));
   var help=el('p',null,'<span style="color:#7b8694;font-weight:700">Choose any topic from the menu on the left. Each topic has 5 levels of 25 questions \u2014 score 90% to unlock the next.</span>');
   m.appendChild(help);
-  $('wStart').onclick=function(){var t=gradeTopics()[0];selectTopic(t.id);};
+  $('wStart').onclick=function(){showQuote();var t=gradeTopics()[0];selectTopic(t.id);};
   $('wSpeed').onclick=renderSpeedSetup;
 }
 function statCard(ic,v,l){return '<div class="statcard"><div class="ic" style="font-size:20px">'+ic+'</div><div class="v">'+v+'</div><div class="l">'+l+'</div></div>';}
@@ -690,20 +1932,19 @@ function buildCustomQueue(skills,topicIds,L,n){
     if(!q)continue;var sig=sigOf(q);if(seen[sig])continue;seen[sig]=1;out.push(q);}
   return out;
 }
-function buildSpeedQueue(L,n){
-  var topics=gradeTopics(),seen={},out=[],att=0;
-  while(out.length<n&&att<n*50){att++;var t=pickr(topics),sk=pickr(t.skills);var q=genMCQFromSkill(sk,L);if(!q)continue;q._topic=t.id;var sig=sigOf(q);if(seen[sig])continue;seen[sig]=1;out.push(q);}
-  return out;
-}
+function makeSpeedGen(topicIds,L){var seen={};return function(){
+  for(var tries=0;tries<40;tries++){var tid=pickr(topicIds);var topic=TOPICS.filter(function(x){return x.id===tid;})[0];var q=genMCQFromSkill(pickr(topic.skills),L);if(!q)continue;var sig=sigOf(q);if(seen[sig])continue;seen[sig]=1;q._topic=tid;return q;}
+  var tid2=pickr(topicIds),tp2=TOPICS.filter(function(x){return x.id===tid2;})[0];var q2=genMCQFromSkill(pickr(tp2.skills),L);if(q2)q2._topic=tid2;return q2;};}
 
 /* ---- session ---- */
 function startLevel(tid,L){var t=TOPICS.filter(function(x){return x.id===tid;})[0];
   beginSession({mode:'level',tid:tid,L:L,title:t.emoji+' '+t.name,sub:'Level '+L+' · '+LVNAME[L-1],queue:buildLevelQueue(tid,L,QSET),timed:false});}
 function beginSession(o){
-  APP.session={mode:o.mode,tid:o.tid,L:o.L,title:o.title,sub:o.sub,queue:o.queue,timed:o.timed,idx:0,correct:0,total:o.queue.length,tStart:Date.now(),locked:false};
+  APP.session={mode:o.mode,tid:o.tid,L:o.L,title:o.title,sub:o.sub,queue:o.queue||[],timed:!!o.timed,dur:o.dur||0,endless:!!o.endless,speedGen:o.speedGen,idx:0,correct:0,total:o.queue?o.queue.length:0,tStart:Date.now(),locked:false,done:false};
+  showQuote();
   renderPlay();showQuestion();
 }
-function quitSession(){var ss=APP.session;if(ss&&ss.timer)clearInterval(ss.timer);
+function quitSession(){var ss=APP.session;if(ss&&ss.timer)clearInterval(ss.timer);if(ss)ss.done=true;
   if(ss&&ss.mode==='level'){renderLevelMap(ss.tid);}else{APP.activeTopic=null;renderSidebar();renderWelcome();}}
 function renderPlay(){
   var ss=APP.session,m=$('main');m.innerHTML='';
@@ -720,11 +1961,18 @@ function renderPlay(){
   if(ss.timed)ss.timer=setInterval(updateMetrics,200);
 }
 function updateMetrics(){var ss=APP.session,mt=$('metrics');if(!mt)return;
-  var h='<span class="qcount">Q '+Math.min(ss.idx+1,ss.total)+'/'+ss.total+'</span>';
-  if(ss.timed)h='<span class="timer">'+((Date.now()-ss.tStart)/1000).toFixed(1)+'s</span> '+h;
-  mt.innerHTML=h;var pb=$('pbarI');if(pb)pb.style.width=(ss.idx/ss.total*100)+'%';}
+  if(ss.timed){var rem=ss.dur-(Date.now()-ss.tStart)/1000;
+    if(rem<=0){if(!ss.done)finishSession();return;}
+    var mm=Math.floor(rem/60),sc=Math.floor(rem%60),t=mm+':'+(sc<10?'0':'')+sc;
+    mt.innerHTML='<span class="timer'+(rem<10?' low':'')+'">\u23F1 '+t+'</span> <span class="qcount">Q '+(ss.idx+1)+'</span>';
+    var pb=$('pbarI');if(pb)pb.style.width=Math.min(100,(Date.now()-ss.tStart)/1000/ss.dur*100)+'%';
+  }else{
+    mt.innerHTML='<span class="qcount">Q '+Math.min(ss.idx+1,ss.total)+'/'+ss.total+'</span>';
+    var pb2=$('pbarI');if(pb2)pb2.style.width=(ss.idx/ss.total*100)+'%';
+  }}
 function showQuestion(){
   var ss=APP.session;ss.locked=false;if($('streakMsg'))$('streakMsg').textContent='';
+  if(ss.endless&&ss.idx>=ss.queue.length){var nq=ss.speedGen();if(nq)ss.queue.push(nq);}
   var q=ss.queue[ss.idx];if(!q){q=buildLevelQueue(ss.tid||gradeTopics()[0].id,ss.L||1,1)[0];ss.queue[ss.idx]=q;}
   if(q.type==='mcq'||q.type==='word')renderMCQ(q,q.type);
   else if(q.type==='mistake')renderMistake(q);
@@ -732,14 +1980,17 @@ function showQuestion(){
   else if(q.type==='match')renderMatch(q.act);
   updateMetrics();
 }
-function advance(){var ss=APP.session;ss.idx++;if(ss.idx<ss.total)showQuestion();else finishSession();}
+function advance(){var ss=APP.session;if(!ss||ss.done)return;
+  if(ss.timed&&(Date.now()-ss.tStart)/1000>=ss.dur){finishSession();return;}
+  ss.idx++;if(ss.endless){showQuestion();}else{if(ss.idx<ss.total)showQuestion();else finishSession();}}
 function finishSession(){
-  var ss=APP.session;if(ss.timer)clearInterval(ss.timer);
-  var acc=Math.round(ss.correct/ss.total*100),promoted=false,nextL=null;
+  var ss=APP.session;if(ss.done)return;ss.done=true;if(ss.timer)clearInterval(ss.timer);
+  var answered=ss.endless?(ss.answered||0):ss.total;
+  var acc=answered?Math.round(ss.correct/answered*100):0,promoted=false,nextL=null;
   if(ss.mode==='level'){var p=tp(ss.tid);p.best[ss.L]=Math.max(p.best[ss.L]||0,acc);
     if(acc>=90&&ss.L<LEVELS){if(p.unlocked<ss.L+1){p.unlocked=ss.L+1;promoted=true;}nextL=ss.L+1;}}
-  if(ss.mode==='speed'){var s=st();s.speed=s.speed||{};var avg=(Date.now()-ss.tStart)/1000/ss.total;if(!s.speed.bestAcc||acc>s.speed.bestAcc)s.speed.bestAcc=acc;if(!s.speed.bestAvg||avg<s.speed.bestAvg)s.speed.bestAvg=Math.round(avg*10)/10;s.speed.runs=(s.speed.runs||0)+1;}
-  saveProg();renderSidebar();renderResults(acc,promoted,nextL);
+  if(ss.mode==='speed'){var s=st();s.speed=s.speed||{};var avg=answered?ss.dur/answered:0;if(!s.speed.bestAcc||acc>s.speed.bestAcc)s.speed.bestAcc=acc;if(avg&&(!s.speed.bestAvg||avg<s.speed.bestAvg))s.speed.bestAvg=Math.round(avg*10)/10;s.speed.runs=(s.speed.runs||0)+1;}
+  saveProg();renderSidebar();renderResults(acc,promoted,nextL,answered);
 }
 
 /* ---- renderers ---- */
@@ -811,9 +2062,9 @@ function finishFeedback(ok,extraHtml,concept){
   record(ok);var ss=APP.session;
   if(ss.timed){var fb=$('fb');fb.className='fb show '+(ok?'good':'bad');
     fb.innerHTML='<div class="ftop"><span class="badge">'+(ok?'\u2713':'\u2715')+'</span>'+(ok?'Correct!':('Answer: '+esc(ss.cur.it?ss.cur.it.a:'')))+'</div>';
-    if(ok)burst();setTimeout(advance,ok?550:1100);return;}
+    if(ok)burst();setTimeout(function(){advance();},ok?550:1100);return;}
   var fb=$('fb');fb.className='fb show '+(ok?'good':'bad');
-  var head=ok?pickr(['Nice work!','Spot on!','You\u2019ve got it!','Brilliant!','Correct!']):'Not quite';
+  var head=ok?pickr(['Nice work, '+nm()+'!','Spot on, '+nm()+'!','You\u2019ve got it!','Brilliant, '+nm()+'!','Correct!']):'Not quite, '+nm();
   fb.innerHTML='<div class="ftop"><span class="badge">'+(ok?'\u2713':'\u2715')+'</span>'+head+'</div>'
     +(extraHtml?'<div class="why">'+extraHtml+'</div>':'')+(concept?'<div class="conc"><b>How it works:</b> '+esc(concept)+'</div>':'');
   var act=el('div','actions');act.innerHTML='<button class="btn green" id="nextBtn">'+(ss.idx+1<ss.total?'Next question \u2192':'See results \u2192')+'</button>';
@@ -822,23 +2073,25 @@ function finishFeedback(ok,extraHtml,concept){
 function record(ok){
   var ss=APP.session,s=st();ss.answered=(ss.answered||0)+1;
   s.answered=(s.answered||0)+1;if(ok)s.correct=(s.correct||0)+1;
-  var tid=ss.queue[ss.idx]._topic;if(tid){if(!s.byTopic[tid])s.byTopic[tid]={a:0,c:0};s.byTopic[tid].a++;if(ok)s.byTopic[tid].c++;}
+  var tid=ss.queue[ss.idx]&&ss.queue[ss.idx]._topic;if(tid){if(!s.byTopic[tid])s.byTopic[tid]={a:0,c:0};s.byTopic[tid].a++;if(ok)s.byTopic[tid].c++;}
   if(ok){ss.correct++;APP.xp+=10;APP.streak++;APP.best=Math.max(APP.best,APP.streak);s.bestStreak=Math.max(s.bestStreak||0,APP.streak);if(APP.streak>=3&&$('streakMsg'))$('streakMsg').textContent='🔥 '+APP.streak+' in a row!';}
   else APP.streak=0;
   saveProg();syncTop();
 }
 
 /* ---- results ---- */
-function renderResults(acc,promoted,nextL){
+function renderResults(acc,promoted,nextL,answered){
   var ss=APP.session,m=$('main');m.innerHTML='';
+  answered=answered||ss.total;
   var face=acc>=90?'🏆':acc>=70?'🎉':acc>=50?'💪':'📚';
   var r=el('div','result');
-  var html='<div class="big">'+face+'</div><div class="acc">'+acc+'%</div><div class="sub">'+ss.correct+' of '+ss.total+' correct</div>';
-  if(ss.timed){var secs=(Date.now()-ss.tStart)/1000;html+='<div class="stats"><div class="stat2"><div class="v">'+secs.toFixed(0)+'s</div><div class="l">Total time</div></div>'
-    +'<div class="stat2"><div class="v">'+(secs/ss.total).toFixed(1)+'s</div><div class="l">Per question</div></div>'
+  var head=acc>=90?('Amazing, '+nm()+'!'):acc>=70?('Well done, '+nm()+'!'):acc>=50?('Good effort, '+nm()+'!'):('Keep going, '+nm()+'!');
+  var html='<div class="big">'+face+'</div><h2>'+esc(head)+'</h2><div class="acc">'+acc+'%</div><div class="sub">'+ss.correct+' of '+answered+' correct</div>';
+  if(ss.timed){var per=answered?ss.dur/answered:0;html+='<div class="stats"><div class="stat2"><div class="v">'+answered+'</div><div class="l">Answered</div></div>'
+    +'<div class="stat2"><div class="v">'+(per?per.toFixed(1):'\u2014')+'s</div><div class="l">Per question</div></div>'
     +'<div class="stat2"><div class="v">'+acc+'%</div><div class="l">Accuracy</div></div></div>';}
   if(ss.mode==='level'){if(acc>=90)html+='<div class="banner win">'+(promoted?('★ Level complete! Level '+nextL+' unlocked.'):'★ Level cleared with top marks!')+'</div>';
-    else html+='<div class="banner again">You need 90% to advance \u2014 give it another go!</div>';}
+    else html+='<div class="banner again">You need 90% to advance \u2014 give it another go, '+esc(nm())+'!</div>';}
   r.innerHTML=html;
   var acts=el('div','actions');
   function btn(cls,label,fn){var b=el('button','btn '+cls,label);b.onclick=fn;return b;}
@@ -854,7 +2107,7 @@ function renderResults(acc,promoted,nextL){
 function renderAnalytics(){
   var m=$('main');m.innerHTML='';
   var bk=el('button','back','\u2190 Back to overview');bk.onclick=function(){renderWelcome();};m.appendChild(bk);
-  m.appendChild(el('div','sectlab','📊 Performance'));
+  m.appendChild(el('div','sectlab','📊 '+nm()+'\u2019s Performance'));
   var s=st(),acc=s.answered?Math.round(s.correct/s.answered*100):0;
   var totalLevels=0,mastered=0;TOPICS.forEach(function(t){totalLevels+=levelsDone(t.id);if(topicMastered(t.id))mastered++;});
   var g=el('div','an-grid');
@@ -879,21 +2132,30 @@ function renderAnalytics(){
 }
 function anCard(ic,v,l){return '<div class="an-card"><div class="ic">'+ic+'</div><div class="v">'+v+'</div><div class="l">'+l+'</div></div>';}
 
-/* ---- speed test ---- */
-var SPEED={n:20,L:2};
+/* ---- speed test (duration + topic selection) ---- */
+var SPEED={dur:120,L:2,topics:null};
 function renderSpeedSetup(){
   var m=$('main');m.innerHTML='';
+  if(!SPEED.topics){SPEED.topics={};gradeTopics().forEach(function(t){SPEED.topics[t.id]=true;});}
   var bk=el('button','back','\u2190 Back to overview');bk.onclick=function(){renderWelcome();};m.appendChild(bk);
   m.appendChild(el('div','sectlab','⚡ Speed Test'));
-  m.appendChild(el('p',null,'<span style="color:#7b8694;font-weight:700">Answer as many as you can, as fast as you can. You\u2019ll get your accuracy and time per question \u2014 great timed-test practice. Questions come from your Grade '+APP.grade+' topics.</span>'));
+  m.appendChild(el('p',null,'<span style="color:#7b8694;font-weight:700">Pick how long you want to practise and which topics to include, then answer as many as you can before the timer runs out. You\u2019ll get your accuracy and your time per question \u2014 great timed-test practice, '+esc(nm())+'!</span>'));
   var card=el('div','lwrap');
-  card.innerHTML='<div class="clab">How many questions?</div><div class="seg" id="snum"></div><div class="clab">Difficulty level</div><div class="seg" id="slvl"></div>';
+  card.innerHTML='<div class="clab">Test duration</div><div class="seg" id="sdur"></div><div class="clab">Difficulty level</div><div class="seg" id="slvl"></div><div class="clab">Topics to include</div><div id="stopics" style="display:flex;flex-wrap:wrap;gap:8px"></div>';
   m.appendChild(card);
-  var sn=card.querySelector('#snum');[10,20,30].forEach(function(n){var b=el('button',SPEED.n===n?'on':'',''+n);b.onclick=function(){SPEED.n=n;[].forEach.call(sn.children,function(c,j){c.className=([10,20,30][j]===n?'on':'');});};sn.appendChild(b);});
+  var durs=[[60,'1 min'],[120,'2 min'],[180,'3 min'],[300,'5 min']];
+  var sd=card.querySelector('#sdur');durs.forEach(function(d){var b=el('button',SPEED.dur===d[0]?'on':'',d[1]);b.onclick=function(){SPEED.dur=d[0];[].forEach.call(sd.children,function(c,j){c.className=(durs[j][0]===d[0]?'on':'');});};sd.appendChild(b);});
   var sl=card.querySelector('#slvl');[1,2,3,4,5].forEach(function(L){var b=el('button',SPEED.L===L?'on':'',''+L);b.onclick=function(){SPEED.L=L;[].forEach.call(sl.children,function(c,j){c.className=((j+1)===L?'on':'');});};sl.appendChild(b);});
-  var go=el('button','btn orange','Start Speed Test \u2192');go.style.marginTop='16px';
-  go.onclick=function(){beginSession({mode:'speed',title:'⚡ Speed Test',sub:SPEED.n+' questions · Level '+SPEED.L,queue:buildSpeedQueue(SPEED.L,SPEED.n),timed:true});};
+  var stp=card.querySelector('#stopics');
+  function drawTopics(){stp.innerHTML='';gradeTopics().forEach(function(t){var on=SPEED.topics[t.id];var chk=el('div','chk'+(on?' on':''),'<span class="box">'+(on?'\u2713':'')+'</span>'+t.emoji+' '+t.name);chk.onclick=function(){SPEED.topics[t.id]=!SPEED.topics[t.id];drawTopics();updateSpeedGo();};stp.appendChild(chk);});}
+  drawTopics();
+  var go=el('button','btn orange','Start Speed Test \u2192');go.id='speedGo';go.style.marginTop='16px';
+  go.onclick=function(){var ids=gradeTopics().filter(function(t){return SPEED.topics[t.id];}).map(function(t){return t.id;});if(!ids.length)return;
+    var label=durs.filter(function(d){return d[0]===SPEED.dur;})[0][1];
+    beginSession({mode:'speed',title:'⚡ Speed Test',sub:label+' · Level '+SPEED.L+' · '+ids.length+' topic'+(ids.length>1?'s':''),timed:true,dur:SPEED.dur,endless:true,queue:[],speedGen:makeSpeedGen(ids,SPEED.L)});};
   m.appendChild(go);
+  function updateSpeedGo(){var any=gradeTopics().some(function(t){return SPEED.topics[t.id];});$('speedGo').disabled=!any;$('speedGo').textContent=any?'Start Speed Test \u2192':'Pick at least one topic';}
+  updateSpeedGo();
 }
 
 /* ---- custom mix ---- */
@@ -941,7 +2203,7 @@ function confirmReset(){
   mb.innerHTML='<h3>Reset all progress?</h3><p>This clears every unlocked level, best score and stat. This can\u2019t be undone.</p><div class="actions"><button class="btn ghost" id="rCancel">Cancel</button><button class="btn" id="rGo" style="background:var(--red);color:#fff">Reset everything</button></div>';
   $('modal').classList.add('show');
   $('rCancel').onclick=function(){$('modal').classList.remove('show');};
-  $('rGo').onclick=function(){APP.prog={topics:{},stats:{byTopic:{}}};APP.xp=0;APP.streak=0;APP.best=0;saveProg();$('modal').classList.remove('show');APP.activeTopic=null;renderSidebar();renderWelcome();};
+  $('rGo').onclick=function(){var name=APP.prog.profile?APP.prog.profile.name:'';APP.prog={topics:{},stats:{byTopic:{}},profile:{name:name}};APP.xp=0;APP.streak=0;APP.best=0;saveProg();$('modal').classList.remove('show');APP.activeTopic=null;renderSidebar();renderWelcome();};
 }
 
 /* confetti */
@@ -949,7 +2211,9 @@ function burst(){var s=$('spark'),emo=['⭐','✨','🎉','💫'],cx=window.inne
   for(var i=0;i<14;i++){var e=el('i',null,pickr(emo));e.style.left=cx+'px';e.style.top=cy+'px';var a=Math.random()*6.28,d=120+Math.random()*160;e.style.setProperty('--dx',Math.cos(a)*d+'px');e.style.setProperty('--dy',(Math.sin(a)*d-80)+'px');e.style.setProperty('--rot',(Math.random()*720-360)+'deg');s.appendChild(e);setTimeout((function(x){return function(){x.remove();};})(e),1000);}}
 
 /* boot */
-renderSidebar();renderWelcome();
+wireChat();
+renderSidebar();
+if(!APP.prog.profile.name){askName(true);}else{renderWelcome();}
 </script>
 </body>
 </html>
