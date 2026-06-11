@@ -5,30 +5,63 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AlgoLab — Young Foundry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
-  --navy:#07111E; --navy-mid:#0D1B2A; --navy-light:#1B2D44;
-  --gold:#C9A84C; --gold-warm:#A07830; --gold-pale:#E8D5A3;
-  --cream:#F5EFE0; --cream-dark:#D4C9B0;
-  --surface:rgba(201,168,76,0.06); --surface-hover:rgba(201,168,76,0.12);
-  --border:rgba(201,168,76,0.15); --border-strong:rgba(201,168,76,0.3);
-  --text-1:#F5EFE0; --text-2:#8B9AAF; --text-3:#5A6A80;
-  --coral:#D4836B; --sage:#7BA384; --sky:#6B9FBF; --plum:#9B7BB5;
-  --amber:#D4A54B; --terra:#C47A5A; --mint:#5DB8A3; --rose:#C47A8A;
+  /* Young Foundry theme tokens */
+  --red:#E53935; --green:#43A047; --light:#F8F9FA; --dark:#2d3748;
+  --yellow:#FDD835; --blue:#1E88E5; --orange:#F97316; --purple:#8B5CF6;
+  --paper:#ffffff; --ink:#2d3748; --muted:#7b8694; --line:#eceef1;
+  --soft:#eef1f5;
+  --head:'Fredoka One',cursive;
+  --body:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --shadow:0 14px 34px -16px rgba(45,55,72,.28);
+  --shadow-sm:0 6px 16px -8px rgba(45,55,72,.25);
+  /* legacy token names (referenced from JS inline styles) remapped onto YF palette */
+  --gold:var(--blue); --gold-warm:#1565C0; --gold-pale:var(--dark);
+  --cream:var(--ink); --cream-dark:var(--muted);
+  --surface:var(--paper); --surface-hover:var(--soft);
+  --border:var(--line); --border-strong:#dfe3e8;
+  --text-1:var(--ink); --text-2:var(--muted); --text-3:#98a2b0;
+  --coral:var(--red); --sage:var(--green); --sky:var(--blue); --plum:var(--purple);
+  --amber:var(--orange); --terra:var(--red); --mint:var(--blue); --rose:var(--orange);
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(165deg,var(--navy),var(--navy-mid) 50%,var(--navy-light));
-  font-family:'DM Sans',sans-serif;color:var(--text-1);min-height:100vh}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--light);
+  font-family:var(--body);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:var(--head);font-weight:400!important}
+a{color:inherit;text-decoration:none}
+
+/* ─── BACKGROUND BLOBS (match homepage) ─── */
+.blob{position:fixed;z-index:0;opacity:.07;pointer-events:none}
+.blob.tl{top:-60px;left:-60px;width:380px;color:var(--red)}
+.blob.br{bottom:-80px;right:-80px;width:420px;color:var(--green)}
+
+/* ─── TOPBAR (match homepage) ─── */
+.topbar{position:relative;z-index:10;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  max-width:1280px;margin:0 auto;padding:16px 24px}
+.brand{font-family:var(--head);font-size:26px;cursor:pointer;white-space:nowrap}
+.brand .g{color:var(--green)} .brand .r{color:var(--red)}
+.tspacer{flex:1}
+.app-pill{display:inline-flex;align-items:center;gap:6px;background:var(--soft);
+  border:2px solid var(--line);border-radius:999px;padding:6px 14px;
+  font-size:12px;font-weight:900;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+.back-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;
+  border:2px solid var(--line);border-radius:999px;padding:8px 16px;
+  font-size:13px;font-weight:900;color:var(--dark);transition:all .2s;box-shadow:var(--shadow-sm)}
+.back-pill:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+#app{position:relative;z-index:1}
 
 /* ─── ANIMATIONS ─── */
 @keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
-@keyframes glow{0%,100%{box-shadow:0 0 16px rgba(201,168,76,.2)}50%{box-shadow:0 0 36px rgba(201,168,76,.5)}}
+@keyframes glow{0%,100%{box-shadow:0 0 16px rgba(30,136,229,.18)}50%{box-shadow:0 0 36px rgba(30,136,229,.4)}}
 @keyframes pop{0%{transform:scale(0) rotate(-20deg)}60%{transform:scale(1.2) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
 @keyframes swap{0%{transform:translateX(0)}50%{transform:translateY(-24px)}100%{transform:translateX(var(--dx))}}
-@keyframes highlight{0%{box-shadow:0 0 0 0 var(--gold)}50%{box-shadow:0 0 0 8px rgba(201,168,76,.3)}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes highlight{0%{box-shadow:0 0 0 0 var(--blue)}50%{box-shadow:0 0 0 8px rgba(30,136,229,.3)}100%{box-shadow:0 0 0 0 transparent}}
 @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .anim-up{animation:slideUp .5s ease both}
 .anim-up-1{animation:slideUp .5s ease .1s both}
@@ -39,7 +72,7 @@ body{background:linear-gradient(165deg,var(--navy),var(--navy-mid) 50%,var(--nav
 .anim-hl{animation:highlight .6s ease}
 
 /* ─── LAYOUT ─── */
-.container{max-width:960px;margin:0 auto;padding:20px 16px;position:relative}
+.container{max-width:960px;margin:0 auto;padding:20px 16px;position:relative;z-index:1}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .grid-4{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
@@ -54,91 +87,110 @@ body{background:linear-gradient(165deg,var(--navy),var(--navy-mid) 50%,var(--nav
 .hidden{display:none!important}
 
 /* ─── COMPONENTS ─── */
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px}
-.panel-lg{padding:24px}
-.card{background:linear-gradient(145deg,rgba(201,168,76,.06),rgba(201,168,76,.02));
-  border:1px solid var(--border);border-radius:14px;padding:16px;
-  cursor:pointer;transition:all .3s}
-.card:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(0,0,0,.4),0 0 0 1px rgba(201,168,76,.15)}
-.card.locked{opacity:.35;cursor:not-allowed}.card.locked:hover{transform:none;box-shadow:none}
+.panel{background:var(--paper);border:2px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow-sm)}
+.panel-lg{padding:24px;border-radius:24px}
+.card{background:var(--paper);
+  border:2px solid var(--line);border-radius:20px;padding:16px;
+  cursor:pointer;transition:all .2s;box-shadow:var(--shadow-sm)}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:var(--blue)}
+.card.locked{opacity:.45;cursor:not-allowed}.card.locked:hover{transform:none;box-shadow:var(--shadow-sm);border-color:var(--line)}
 
-.btn{font-family:inherit;border:none;border-radius:10px;padding:11px 24px;
-  font-size:14px;font-weight:600;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.1)}
+.btn{font-family:var(--body);border:none;border-radius:999px;padding:11px 24px;
+  font-size:14px;font-weight:900;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 15px -3px rgba(0,0,0,.12)}
 .btn:active{transform:translateY(0)}
-.btn[disabled]{opacity:.4;cursor:not-allowed;filter:none}
-.btn[disabled]:hover{transform:none}
-.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-warm));color:var(--navy)}
-.btn-outline{background:var(--surface);border:1px solid var(--border);color:var(--cream)}
-.btn-sm{padding:8px 14px;font-size:13px;border-radius:8px}
-.btn-xs{padding:5px 10px;font-size:11px;border-radius:6px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn[disabled]:hover{transform:none;box-shadow:none}
+.btn-gold{background:var(--green);color:#fff}
+.btn-outline{background:#fff;border:2px solid var(--line);color:var(--dark)}
+.btn-sm{padding:8px 16px;font-size:13px}
+.btn-xs{padding:5px 12px;font-size:11px}
 
-.pill{background:var(--surface);border:1px solid var(--border);border-radius:20px;
-  padding:6px 14px;display:inline-flex;align-items:center;gap:6px;font-size:13px}
-.tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:8px;font-weight:500}
+.pill{background:#fff;border:2px solid var(--line);border-radius:999px;
+  padding:6px 14px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink)}
+.tag{display:inline-block;font-size:11px;padding:3px 10px;border-radius:999px;font-weight:800}
 
 .mono{font-family:'JetBrains Mono',monospace}
 
 /* ─── ARRAY VISUALIZATION ─── */
 .arr-container{display:flex;justify-content:center;gap:6px;padding:8px 0;flex-wrap:wrap}
-.arr-cell{min-width:44px;height:44px;border-radius:10px;display:flex;align-items:center;
-  justify-content:center;font-weight:700;font-size:16px;transition:all .35s;
-  border:2px solid var(--border);background:var(--surface);position:relative}
-.arr-cell.active{border-color:var(--gold);background:rgba(201,168,76,.18);box-shadow:0 0 16px rgba(201,168,76,.25)}
-.arr-cell.comparing{border-color:var(--amber);background:rgba(212,165,75,.18)}
-.arr-cell.sorted{border-color:var(--sage);background:rgba(123,163,132,.15)}
-.arr-cell.found{border-color:var(--gold);background:rgba(201,168,76,.25);animation:pulse .5s}
-.arr-cell.pivot{border-color:var(--coral);background:rgba(212,131,107,.18)}
-.arr-cell.left-ptr{border-bottom:3px solid var(--sky)}
-.arr-cell.right-ptr{border-bottom:3px solid var(--coral)}
-.arr-cell .idx{position:absolute;top:-16px;font-size:9px;color:var(--text-3);font-weight:400}
+.arr-cell{min-width:44px;height:44px;border-radius:12px;display:flex;align-items:center;
+  justify-content:center;font-weight:800;font-size:16px;transition:all .35s;
+  border:2px solid var(--line);background:var(--paper);color:var(--ink);position:relative;box-shadow:var(--shadow-sm)}
+.arr-cell.active{border-color:var(--blue);background:rgba(30,136,229,.1);box-shadow:0 0 16px rgba(30,136,229,.25)}
+.arr-cell.comparing{border-color:var(--orange);background:rgba(249,115,22,.12)}
+.arr-cell.sorted{border-color:var(--green);background:rgba(67,160,71,.12)}
+.arr-cell.found{border-color:var(--blue);background:rgba(30,136,229,.18);animation:pulse .5s}
+.arr-cell.pivot{border-color:var(--red);background:rgba(229,57,53,.12)}
+.arr-cell.left-ptr{border-bottom:3px solid var(--blue)}
+.arr-cell.right-ptr{border-bottom:3px solid var(--red)}
+.arr-cell .idx{position:absolute;top:-16px;font-size:9px;color:var(--text-3);font-weight:700}
 
 /* ─── TRACE TABLE ─── */
 .trace{width:100%;border-collapse:collapse;font-size:12px;margin-top:8px}
-.trace th{color:var(--gold);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--border);text-align:left}
-.trace td{padding:5px 8px;border-bottom:1px solid rgba(201,168,76,.08);color:var(--text-2)}
+.trace th{color:var(--blue);font-weight:800;padding:6px 8px;border-bottom:2px solid var(--line);text-align:left}
+.trace td{padding:5px 8px;border-bottom:1px solid var(--line);color:var(--muted)}
 .trace tr:last-child td{border-bottom:none}
-.trace tr.current td{color:var(--gold);font-weight:500;background:rgba(201,168,76,.06)}
+.trace tr.current td{color:var(--blue);font-weight:700;background:rgba(30,136,229,.06)}
 
 /* ─── SPEED CONTROL ─── */
-.speed-control{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-3)}
-.speed-control input[type=range]{width:80px;accent-color:var(--gold)}
+.speed-control{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-3);font-weight:700}
+.speed-control input[type=range]{width:80px;accent-color:var(--blue)}
 
 /* ─── PROGRESS / XP ─── */
-.xp-bar{height:6px;background:rgba(201,168,76,.12);border-radius:3px;overflow:hidden}
-.xp-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold-warm));border-radius:3px;transition:width .6s ease}
-.belt-badge{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600}
+.xp-bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden}
+.xp-fill{height:100%;background:linear-gradient(90deg,var(--green),#66BB6A);border-radius:4px;transition:width .6s ease}
+.belt-badge{display:inline-flex;align-items:center;gap:4px;padding:4px 12px;border-radius:999px;font-size:11px;font-weight:900}
 
 /* ─── PREDICT BOX ─── */
-.predict-box{background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.15);
-  border-radius:12px;padding:14px}
-.predict-input{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--border);
-  border-radius:8px;padding:10px 12px;color:var(--cream);font-family:inherit;font-size:13px;outline:none}
-.predict-input:focus{border-color:var(--gold)}
+.predict-box{background:rgba(30,136,229,.06);border:2px solid var(--line);
+  border-radius:14px;padding:14px}
+.predict-input{width:100%;background:#fff;border:2px solid var(--line);
+  border-radius:12px;padding:10px 14px;color:var(--ink);font-family:var(--body);font-weight:700;font-size:14px;outline:none}
+.predict-input::placeholder{color:var(--text-3)}
+.predict-input:focus{border-color:var(--blue)}
 
 /* ─── CODE PANEL ─── */
-.code-panel{background:rgba(0,0,0,.35);border:1px solid rgba(201,168,76,.1);
-  border-radius:12px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:12px;
-  line-height:1.8;color:var(--text-2);overflow-x:auto}
-.code-panel .line{padding:1px 0;border-left:2px solid transparent;padding-left:8px}
-.code-panel .line.active{color:var(--gold);border-left-color:var(--gold);background:rgba(201,168,76,.06)}
-.code-panel .kw{color:var(--coral)}.code-panel .fn{color:var(--sky)}
-.code-panel .num{color:var(--amber)}.code-panel .str{color:var(--sage)}
-.code-panel .cmt{color:var(--text-3);font-style:italic}
+.code-panel{background:var(--soft);border:2px solid var(--line);
+  border-radius:14px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:12px;
+  line-height:1.8;color:#4a5568;overflow-x:auto}
+.code-panel .line{padding:1px 0;border-left:3px solid transparent;padding-left:8px}
+.code-panel .line.active{color:var(--blue);border-left-color:var(--blue);background:rgba(30,136,229,.08);font-weight:600}
+.code-panel .kw{color:var(--red);font-weight:600}.code-panel .fn{color:var(--blue)}
+.code-panel .num{color:var(--orange)}.code-panel .str{color:var(--green)}
+.code-panel .cmt{color:var(--muted);font-style:italic}
 
 /* ─── SCROLLBAR ─── */
-::-webkit-scrollbar{width:5px}
-::-webkit-scrollbar-track{background:rgba(201,168,76,.03)}
-::-webkit-scrollbar-thumb{background:rgba(201,168,76,.18);border-radius:3px}
-::selection{background:rgba(201,168,76,.3);color:var(--cream)}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--soft)}
+::-webkit-scrollbar-thumb{background:#cfd6dd;border-radius:3px}
+::selection{background:rgba(30,136,229,.2);color:var(--ink)}
 
 @media(max-width:600px){
   .grid-2{grid-template-columns:1fr}
   .arr-cell{min-width:38px;height:38px;font-size:14px}
+  .brand{font-size:22px}
 }
 </style>
 </head>
 <body>
+
+<!-- background blobs (match homepage) -->
+<svg class="blob tl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <path fill="currentColor" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,89.1,-.5C88.2,15.3,83.8,30.6,75.5,43.6C67.2,56.6,55,67.2,41.2,74.6C27.4,82,12,86.1,-2,85.3C-16,84.6,-32,79,-46.5,71.6C-61,64.2,-74,55,-81.2,42.4C-88.4,29.9,-89.8,14.9,-88.2,.9C-86.5,-13.2,-81.7,-26.4,-74.4,-38C-67,-49.7,-57,-59.9,-44.2,-67.5C-31.4,-75.2,-15.7,-80.4,.6,-81.3C16.9,-82.2,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)"/>
+</svg>
+<svg class="blob br" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <path fill="currentColor" d="M39.5,-65.3C52.3,-59.7,64.5,-51.4,71.5,-39.8C78.5,-28.2,80.4,-14.1,79.8,-.3C79.1,13.5,75.9,27.1,69.4,39.4C62.9,51.8,53.1,62.9,40.8,70.3C28.5,77.8,14.2,81.6,.4,81C-13.4,80.4,-26.8,75.3,-39,68.1C-51.2,60.8,-62.3,51.3,-70.2,39.5C-78.1,27.7,-82.9,13.8,-83.1,-.2C-83.3,-14.1,-79,-28.2,-71.4,-39.8C-63.8,-51.4,-52.9,-60.3,-40.5,-66.1C-28.2,-71.9,-14.1,-74.6,-.3,-74.2C14.5,-73.7,26.7,-70.9,39.5,-65.3Z" transform="translate(100 100)"/>
+</svg>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="brand" href="index.html"><span class="r">The Young</span> <span class="g">Foundry</span></a>
+  <div class="tspacer"></div>
+  <span class="app-pill">🧪 AlgoLab</span>
+  <a class="back-pill" href="index.html">← Back to Hub</a>
+</div>
+
 <div id="app"></div>
 
 <script>
@@ -153,18 +205,18 @@ const h=(tag,props,...ch)=>{const el=document.createElement(tag);if(props)Object
 // ═══════════════════════════════════════════
 //  YF LOGO
 // ═══════════════════════════════════════════
-const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><line x1="4" y1="8" x2="14" y2="22" stroke="#F5EFE0" stroke-width="3.2" stroke-linecap="round"/><line x1="24" y1="8" x2="14" y2="22" stroke="#F5EFE0" stroke-width="3.2" stroke-linecap="round"/><line x1="14" y1="22" x2="14" y2="36" stroke="#F5EFE0" stroke-width="3.2" stroke-linecap="round"/><line x1="28" y1="8" x2="28" y2="36" stroke="#C9A84C" stroke-width="3.2" stroke-linecap="round"/><line x1="28" y1="8" x2="40" y2="8" stroke="#C9A84C" stroke-width="3.2" stroke-linecap="round"/><line x1="28" y1="22" x2="38" y2="22" stroke="#C9A84C" stroke-width="3.2" stroke-linecap="round"/><line x1="4" y1="42" x2="44" y2="42" stroke="#C9A84C" stroke-width=".8" opacity=".35"/></svg>`;
+const LOGO=s=>`<svg width="${s}" height="${s}" viewBox="0 0 48 48" fill="none"><line x1="4" y1="8" x2="14" y2="22" stroke="#E53935" stroke-width="3.2" stroke-linecap="round"/><line x1="24" y1="8" x2="14" y2="22" stroke="#E53935" stroke-width="3.2" stroke-linecap="round"/><line x1="14" y1="22" x2="14" y2="36" stroke="#E53935" stroke-width="3.2" stroke-linecap="round"/><line x1="28" y1="8" x2="28" y2="36" stroke="#43A047" stroke-width="3.2" stroke-linecap="round"/><line x1="28" y1="8" x2="40" y2="8" stroke="#43A047" stroke-width="3.2" stroke-linecap="round"/><line x1="28" y1="22" x2="38" y2="22" stroke="#43A047" stroke-width="3.2" stroke-linecap="round"/><line x1="4" y1="42" x2="44" y2="42" stroke="#43A047" stroke-width=".8" opacity=".35"/></svg>`;
 
 // ═══════════════════════════════════════════
 //  BELTS — Kumon-style progression
 // ═══════════════════════════════════════════
 const BELTS=[
-  {name:'White Belt',color:'#ccc',bg:'rgba(200,200,200,.12)',xp:0},
-  {name:'Yellow Belt',color:'#D4A54B',bg:'rgba(212,165,75,.12)',xp:30},
-  {name:'Green Belt',color:'#7BA384',bg:'rgba(123,163,132,.12)',xp:80},
-  {name:'Blue Belt',color:'#6B9FBF',bg:'rgba(107,159,191,.12)',xp:150},
-  {name:'Gold Belt',color:'#C9A84C',bg:'rgba(201,168,76,.15)',xp:250},
-  {name:'Black Belt',color:'#F5EFE0',bg:'rgba(245,239,224,.1)',xp:400},
+  {name:'White Belt',color:'#7b8694',bg:'rgba(123,134,148,.12)',xp:0},
+  {name:'Yellow Belt',color:'#C99700',bg:'rgba(253,216,53,.22)',xp:30},
+  {name:'Green Belt',color:'#43A047',bg:'rgba(67,160,71,.12)',xp:80},
+  {name:'Blue Belt',color:'#1E88E5',bg:'rgba(30,136,229,.12)',xp:150},
+  {name:'Gold Belt',color:'#F97316',bg:'rgba(249,115,22,.14)',xp:250},
+  {name:'Black Belt',color:'#2d3748',bg:'rgba(45,55,72,.1)',xp:400},
 ];
 function getBelt(xp){for(let i=BELTS.length-1;i>=0;i--)if(xp>=BELTS[i].xp)return{...BELTS[i],level:i,next:BELTS[i+1]||null};return{...BELTS[0],level:0,next:BELTS[1]}}
 
@@ -173,7 +225,7 @@ function getBelt(xp){for(let i=BELTS.length-1;i>=0;i--)if(xp>=BELTS[i].xp)return
 // ═══════════════════════════════════════════
 const ALGOS=[
   {
-    id:'linear-search', title:'Linear Search', emoji:'🔍', color:'var(--amber)', hex:'#D4A54B',
+    id:'linear-search', title:'Linear Search', emoji:'🔍', color:'var(--amber)', hex:'#F97316',
     category:'Searching', difficulty:1, xpReward:10,
     desc:'Check each item one by one until you find what you want.',
     pseudocode:[
@@ -208,7 +260,7 @@ const ALGOS=[
     answer:(data)=>data.arr.indexOf(data.target)+1,
   },
   {
-    id:'binary-search', title:'Binary Search', emoji:'⚡', color:'var(--sky)', hex:'#6B9FBF',
+    id:'binary-search', title:'Binary Search', emoji:'⚡', color:'var(--sky)', hex:'#1E88E5',
     category:'Searching', difficulty:2, xpReward:15,
     desc:'Cut the sorted list in half each time — much faster!',
     pseudocode:[
@@ -246,7 +298,7 @@ const ALGOS=[
     answer:(data)=>{let l=0,h=data.arr.length-1,s=0;while(l<=h){const m=Math.floor((l+h)/2);s++;if(data.arr[m]===data.target)return s;if(data.arr[m]<data.target)l=m+1;else h=m-1;}return s;},
   },
   {
-    id:'bubble-sort', title:'Bubble Sort', emoji:'🫧', color:'var(--coral)', hex:'#D4836B',
+    id:'bubble-sort', title:'Bubble Sort', emoji:'🫧', color:'var(--coral)', hex:'#E53935',
     category:'Sorting', difficulty:1, xpReward:12,
     desc:'Compare neighbors and swap if out of order. Biggest bubbles up!',
     pseudocode:[
@@ -278,7 +330,7 @@ const ALGOS=[
     answer:(data)=>{const a=[...data.arr];let s=0;for(let i=0;i<a.length-1;i++)for(let j=0;j<a.length-1-i;j++)if(a[j]>a[j+1]){[a[j],a[j+1]]=[a[j+1],a[j]];s++;}return s;},
   },
   {
-    id:'selection-sort', title:'Selection Sort', emoji:'👆', color:'var(--plum)', hex:'#9B7BB5',
+    id:'selection-sort', title:'Selection Sort', emoji:'👆', color:'var(--plum)', hex:'#8B5CF6',
     category:'Sorting', difficulty:2, xpReward:14,
     desc:'Find the smallest unsorted item and put it in place.',
     pseudocode:[
@@ -310,7 +362,7 @@ const ALGOS=[
     answer:(data)=>{const a=[...data.arr];let s=0;for(let i=0;i<a.length-1;i++){let m=i;for(let j=i+1;j<a.length;j++)if(a[j]<a[m])m=j;if(m!==i){[a[i],a[m]]=[a[m],a[i]];s++;}}return s;},
   },
   {
-    id:'counting', title:'Counting Algorithm', emoji:'🔢', color:'var(--sage)', hex:'#7BA384',
+    id:'counting', title:'Counting Algorithm', emoji:'🔢', color:'var(--sage)', hex:'#43A047',
     category:'Basics', difficulty:1, xpReward:8,
     desc:'Count how many items match a condition — the foundation of data analysis.',
     pseudocode:[
@@ -341,7 +393,7 @@ const ALGOS=[
     answer:(data)=>data.arr.filter(x=>x>data.threshold).length,
   },
   {
-    id:'find-max', title:'Find Maximum', emoji:'📈', color:'var(--terra)', hex:'#C47A5A',
+    id:'find-max', title:'Find Maximum', emoji:'📈', color:'var(--terra)', hex:'#E53935',
     category:'Basics', difficulty:1, xpReward:8,
     desc:'Track the biggest number as you scan through a list.',
     pseudocode:[
@@ -368,7 +420,7 @@ const ALGOS=[
     answer:(data)=>Math.max(...data.arr),
   },
   {
-    id:'sum-average', title:'Sum & Average', emoji:'➗', color:'var(--mint)', hex:'#5DB8A3',
+    id:'sum-average', title:'Sum & Average', emoji:'➗', color:'var(--mint)', hex:'#1E88E5',
     category:'Basics', difficulty:1, xpReward:8,
     desc:'Add everything up, then divide to find the average.',
     pseudocode:[
@@ -393,7 +445,7 @@ const ALGOS=[
     answer:(data)=>data.arr.reduce((a,b)=>a+b,0),
   },
   {
-    id:'insertion-sort', title:'Insertion Sort', emoji:'🃏', color:'var(--rose)', hex:'#C47A8A',
+    id:'insertion-sort', title:'Insertion Sort', emoji:'🃏', color:'var(--rose)', hex:'#F97316',
     category:'Sorting', difficulty:2, xpReward:14,
     desc:'Pick up each card and slide it into the right spot — like sorting a hand of cards.',
     pseudocode:[
@@ -678,11 +730,11 @@ function renderVisualization(algo,as){
       </div>
 
       ${as.prediction!==''?`<div class="grid-2 mb-16">
-        <div style="background:rgba(201,168,76,.06);border-radius:12px;padding:14px;border:1px solid rgba(201,168,76,.1)">
+        <div style="background:rgba(30,136,229,.07);border-radius:12px;padding:14px;border:1px solid rgba(30,136,229,.2)">
           <div style="font-size:11px;color:var(--gold);font-weight:600;margin-bottom:4px">Your Prediction</div>
           <div style="font-size:24px;font-weight:700;color:var(--cream)">${as.prediction}</div>
         </div>
-        <div style="background:rgba(123,163,132,.06);border-radius:12px;padding:14px;border:1px solid rgba(123,163,132,.1)">
+        <div style="background:rgba(67,160,71,.07);border-radius:12px;padding:14px;border:1px solid rgba(67,160,71,.2)">
           <div style="font-size:11px;color:var(--sage);font-weight:600;margin-bottom:4px">Actual Answer</div>
           <div style="font-size:24px;font-weight:700;color:var(--cream)">${actual}</div>
         </div>
@@ -707,7 +759,7 @@ function renderVisualization(algo,as){
         `📊 ${algo.title}`}
     </h3>
     ${arrHTML}
-    <div style="font-size:13px;color:${statusColor};margin-top:10px;min-height:20px;line-height:1.5;padding:8px 12px;background:rgba(0,0,0,.2);border-radius:8px" class="mono">${statusMsg}</div>
+    <div style="font-size:13px;color:${statusColor};margin-top:10px;min-height:20px;line-height:1.5;padding:8px 12px;background:var(--soft);border-radius:8px" class="mono">${statusMsg}</div>
     ${controlsHTML}
   </div>`;
 }
