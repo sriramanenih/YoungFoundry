@@ -5,50 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ThinkFirst — Young Foundry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-/* ─── YOUNG FOUNDRY DESIGN TOKENS ─── */
+/* ─── YOUNG FOUNDRY HOMEPAGE THEME TOKENS ─── */
 :root {
-  --yf-navy: #07111E;
-  --yf-navy-mid: #0D1B2A;
-  --yf-navy-light: #1B2D44;
-  --yf-gold: #C9A84C;
-  --yf-gold-warm: #A07830;
-  --yf-gold-pale: #E8D5A3;
-  --yf-gold-muted: #8B7340;
-  --yf-cream: #F5EFE0;
-  --yf-cream-dark: #D4C9B0;
-  --yf-surface: rgba(201,168,76,0.06);
-  --yf-surface-hover: rgba(201,168,76,0.12);
-  --yf-border: rgba(201,168,76,0.15);
-  --yf-border-strong: rgba(201,168,76,0.3);
-  --yf-text-primary: #F5EFE0;
-  --yf-text-secondary: #8B9AAF;
-  --yf-text-muted: #5A6A80;
-  --yf-coral: #D4836B;
-  --yf-sage: #7BA384;
-  --yf-sky: #6B9FBF;
-  --yf-plum: #9B7BB5;
-  --yf-amber: #D4A54B;
-  --yf-terracotta: #C47A5A;
+  --red:#E53935; --green:#43A047; --light:#F8F9FA; --dark:#2d3748;
+  --yellow:#FDD835; --blue:#1E88E5; --orange:#F97316; --purple:#8B5CF6;
+  --paper:#ffffff; --ink:#2d3748; --muted:#7b8694; --line:#eceef1;
+  --soft:#eef1f5;
+  --head:'Fredoka One',cursive;
+  --body:'Nunito',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  --shadow:0 14px 34px -16px rgba(45,55,72,.28);
+  --shadow-sm:0 6px 16px -8px rgba(45,55,72,.25);
+
+  /* legacy app tokens remapped onto the light YF palette
+     (kept so JS-generated inline styles keep resolving) */
+  --yf-navy: #ffffff;
+  --yf-navy-mid: #ffffff;
+  --yf-navy-light: #f6f8fa;
+  --yf-gold: var(--orange);
+  --yf-gold-warm: #ea580c;
+  --yf-gold-pale: #c2540a;
+  --yf-gold-muted: var(--muted);
+  --yf-cream: var(--ink);
+  --yf-cream-dark: #4a5568;
+  --yf-surface: var(--soft);
+  --yf-surface-hover: #e4e9f0;
+  --yf-border: var(--line);
+  --yf-border-strong: #dde2e9;
+  --yf-text-primary: var(--ink);
+  --yf-text-secondary: var(--muted);
+  --yf-text-muted: #97a1ad;
+  --yf-coral: var(--red);
+  --yf-sage: var(--green);
+  --yf-sky: var(--blue);
+  --yf-plum: var(--purple);
+  --yf-amber: var(--orange);
+  --yf-terracotta: var(--red);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  background: var(--light);
+  color: var(--ink);
+  font-family: var(--body);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
 
 #yf-thinkfirst {
-  min-height: 100vh;
-  background: linear-gradient(165deg, var(--yf-navy) 0%, var(--yf-navy-mid) 50%, var(--yf-navy-light) 100%);
-  font-family: 'DM Sans', sans-serif;
-  color: var(--yf-text-primary);
+  font-family: var(--body);
+  color: var(--ink);
   position: relative;
-  overflow: hidden;
+  z-index: 1;
 }
+
+#yf-thinkfirst h1, #yf-thinkfirst h2, #yf-thinkfirst h3 {
+  font-family: var(--head);
+  font-weight: 400 !important;
+  letter-spacing: .2px;
+}
+
+/* ─── BACKGROUND BLOBS (match homepage) ─── */
+.blob { position: fixed; z-index: 0; opacity: .07; pointer-events: none; }
+.blob.tl { top: -60px; left: -60px; width: 380px; color: var(--red); }
+.blob.br { bottom: -80px; right: -80px; width: 420px; color: var(--green); }
+
+/* ─── TOPBAR (match homepage) ─── */
+.topbar { position: relative; z-index: 10; display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  max-width: 1280px; margin: 0 auto; padding: 16px 24px; }
+.brand { font-family: var(--head); font-size: 26px; cursor: pointer; white-space: nowrap; text-decoration: none; color: inherit; }
+.brand .g { color: var(--green); } .brand .r { color: var(--red); }
+.tspacer { flex: 1; }
+.app-pill { display: inline-flex; align-items: center; gap: 7px; background: var(--soft);
+  border: 2px solid var(--line); border-radius: 999px; padding: 6px 14px;
+  font-size: 12px; font-weight: 900; color: var(--muted); text-transform: uppercase; letter-spacing: .6px; }
+.back-pill { display: inline-flex; align-items: center; gap: 7px; background: #fff;
+  border: 2px solid var(--line); border-radius: 999px; padding: 9px 18px;
+  font-size: 14px; font-weight: 900; color: var(--dark); text-decoration: none;
+  box-shadow: var(--shadow-sm); transition: all .2s ease; }
+.back-pill:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 
 /* ─── ANIMATIONS ─── */
 @keyframes yf-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes yf-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
 @keyframes yf-slideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes yf-glow { 0%,100% { box-shadow: 0 0 20px rgba(201,168,76,0.2); } 50% { box-shadow: 0 0 40px rgba(201,168,76,0.45); } }
+@keyframes yf-glow { 0%,100% { box-shadow: 0 0 20px rgba(67,160,71,0.18); } 50% { box-shadow: 0 0 40px rgba(67,160,71,0.4); } }
 @keyframes yf-spinStar { from { transform: rotate(0deg) scale(0); } to { transform: rotate(360deg) scale(1); } }
 
 .yf-animate-up { animation: yf-slideUp 0.5s ease both; }
@@ -64,113 +110,122 @@
 
 /* ─── CARDS ─── */
 .yf-card {
-  background: linear-gradient(145deg, rgba(201,168,76,0.06), rgba(201,168,76,0.02));
-  border: 1px solid var(--yf-border);
-  border-radius: 14px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 20px;
   padding: 18px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: all 0.2s ease;
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-sm);
 }
 .yf-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(0,0,0,0.5), 0 0 0 1px rgba(201,168,76,0.15);
+  box-shadow: var(--shadow);
 }
 .yf-card.locked {
-  background: rgba(255,255,255,0.02);
-  opacity: 0.35;
+  background: var(--soft);
+  opacity: 0.55;
   cursor: not-allowed;
+  box-shadow: none;
 }
 .yf-card.locked:hover { transform: none; box-shadow: none; }
 
 /* ─── PANELS ─── */
 .yf-panel {
-  background: var(--yf-surface);
-  border: 1px solid var(--yf-border);
-  border-radius: 18px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 20px;
   padding: 20px;
+  box-shadow: var(--shadow-sm);
 }
 
 /* ─── BUTTONS ─── */
 .yf-btn {
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--body);
   border: none;
-  border-radius: 10px;
+  border-radius: 999px;
   padding: 12px 28px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 900;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
 }
-.yf-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
-.yf-btn:active { transform: translateY(0); filter: brightness(0.95); }
+.yf-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.12); }
+.yf-btn:active { transform: translateY(0); box-shadow: none; }
 .yf-btn-gold {
-  background: linear-gradient(135deg, var(--yf-gold), var(--yf-gold-warm));
-  color: var(--yf-navy);
+  background: var(--green);
+  color: #fff;
 }
 .yf-btn-outline {
-  background: var(--yf-surface);
-  border: 1px solid var(--yf-border);
-  color: var(--yf-cream);
+  background: #fff;
+  border: 2px solid var(--line);
+  color: var(--dark);
 }
 .yf-btn-step {
-  background: var(--yf-surface-hover);
-  border: 1px solid var(--yf-border-strong);
-  color: var(--yf-cream);
-  padding: 10px 14px;
+  background: #fff;
+  border: 2px solid var(--line);
+  color: var(--dark);
+  padding: 10px 16px;
   font-size: 13px;
-  border-radius: 10px;
+  font-weight: 800;
+  border-radius: 999px;
 }
+.yf-btn-step:hover { border-color: var(--blue); }
 .yf-btn[disabled] {
-  background: rgba(255,255,255,0.03);
-  color: var(--yf-text-muted);
+  background: var(--soft);
+  color: var(--muted);
   cursor: not-allowed;
 }
-.yf-btn[disabled]:hover { transform: none; filter: none; }
+.yf-btn[disabled]:hover { transform: none; box-shadow: none; }
 
 /* ─── PILLS ─── */
 .yf-pill {
-  background: var(--yf-surface);
-  border: 1px solid var(--yf-border);
-  border-radius: 20px;
+  background: var(--paper);
+  border: 2px solid var(--line);
+  border-radius: 999px;
   padding: 7px 14px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   font-size: 13px;
-  font-family: 'DM Sans', sans-serif;
+  font-weight: 800;
+  font-family: var(--body);
+  box-shadow: var(--shadow-sm);
 }
-.yf-pill button { background: none; border: none; color: inherit; cursor: pointer; font-family: inherit; font-size: inherit; padding: 0; }
+.yf-pill button { background: none; border: none; color: inherit; cursor: pointer; font-family: inherit; font-size: inherit; font-weight: 800; padding: 0; }
 
 /* ─── TAGS ─── */
 .yf-tag {
   display: inline-block;
   font-size: 11px;
-  padding: 3px 10px;
-  border-radius: 8px;
-  font-weight: 500;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-weight: 900;
+  letter-spacing: .3px;
 }
 
 /* ─── FLOWCHART ─── */
 .yf-flow-node {
   text-align: center;
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 700;
   max-width: 380px;
   margin: 0 auto;
   width: 100%;
   transition: all 0.3s;
-  color: var(--yf-cream);
+  color: var(--ink);
 }
-.yf-flow-node.terminal { border-radius: 20px; padding: 9px 18px; }
-.yf-flow-node.process { border-radius: 8px; padding: 11px 16px; }
-.yf-flow-node.decision { border-radius: 8px; padding: 11px 16px; }
+.yf-flow-node.terminal { border-radius: 999px; padding: 9px 18px; }
+.yf-flow-node.process { border-radius: 12px; padding: 11px 16px; }
+.yf-flow-node.decision { border-radius: 12px; padding: 11px 16px; }
 .yf-flow-node.active { animation: yf-pulse 1.5s infinite; }
-.yf-flow-arrow { text-align: center; color: rgba(201,168,76,0.27); font-size: 14px; line-height: 1; margin: 2px 0; }
+.yf-flow-arrow { text-align: center; color: #c3cad3; font-size: 14px; line-height: 1; margin: 2px 0; }
 
 /* ─── GRID ─── */
 .yf-challenge-grid {
@@ -183,59 +238,52 @@
 .yf-textarea {
   width: 100%;
   min-height: 100px;
-  background: rgba(0,0,0,0.25);
-  border: 1px solid var(--yf-border);
-  border-radius: 12px;
+  background: var(--soft);
+  border: 2px solid var(--line);
+  border-radius: 14px;
   padding: 14px;
-  color: var(--yf-cream);
-  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 600;
   font-size: 14px;
   resize: vertical;
   outline: none;
+  transition: border-color .15s, background .15s;
 }
-.yf-textarea:focus { border-color: var(--yf-gold); }
-
-/* ─── BACKGROUND ─── */
-.yf-bg {
-  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
-}
-.yf-bg-shape {
-  position: absolute;
-  border: 1px solid rgba(201,168,76,0.05);
-  animation: yf-float 5s ease-in-out infinite;
-}
+.yf-textarea:focus { border-color: var(--blue); background: #fff; }
 
 /* ─── MODAL ─── */
 .yf-modal-overlay {
-  position: fixed; inset: 0; background: rgba(7,17,30,0.85);
+  position: fixed; inset: 0; background: rgba(45,55,72,0.45);
   display: flex; align-items: center; justify-content: center;
   z-index: 100; padding: 20px;
 }
 .yf-modal {
-  background: linear-gradient(145deg, var(--yf-navy-mid), var(--yf-navy-light));
-  border-radius: 20px; padding: 32px; max-width: 340px; text-align: center;
-  border: 1px solid var(--yf-border-strong);
+  background: var(--paper);
+  border-radius: 24px; padding: 32px; max-width: 340px; text-align: center;
+  border: 2px solid var(--line);
+  box-shadow: var(--shadow);
 }
 
 /* ─── DONE BADGE ─── */
 .yf-done-badge {
   position: absolute; top: 10px; right: 10px;
-  background: var(--yf-gold); border-radius: 50%;
+  background: var(--green); border-radius: 50%;
   width: 22px; height: 22px; display: flex; align-items: center;
-  justify-content: center; font-size: 11px; color: var(--yf-navy); font-weight: 700;
+  justify-content: center; font-size: 11px; color: #fff; font-weight: 900;
 }
 
 /* ─── PROGRESS ─── */
 .yf-progress-bar { display: flex; gap: 3px; margin-bottom: 8px; }
-.yf-progress-seg { flex: 1; height: 3px; border-radius: 2px; transition: background 0.4s; }
-.yf-progress-seg.active { background: linear-gradient(90deg, var(--yf-gold), var(--yf-gold-warm)); }
-.yf-progress-seg.inactive { background: rgba(201,168,76,0.1); }
+.yf-progress-seg { flex: 1; height: 4px; border-radius: 2px; transition: background 0.4s; }
+.yf-progress-seg.active { background: var(--green); }
+.yf-progress-seg.inactive { background: #e3e8ee; }
 
 /* ─── SCROLLBAR ─── */
-#yf-thinkfirst ::-webkit-scrollbar { width: 5px; }
-#yf-thinkfirst ::-webkit-scrollbar-track { background: rgba(201,168,76,0.05); }
-#yf-thinkfirst ::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.2); border-radius: 3px; }
-#yf-thinkfirst ::selection { background: rgba(201,168,76,0.3); color: var(--yf-cream); }
+#yf-thinkfirst ::-webkit-scrollbar { width: 6px; }
+#yf-thinkfirst ::-webkit-scrollbar-track { background: var(--soft); }
+#yf-thinkfirst ::-webkit-scrollbar-thumb { background: #cdd5de; border-radius: 3px; }
+#yf-thinkfirst ::selection { background: rgba(30,136,229,0.2); color: var(--ink); }
 
 /* ─── MAZE GRID ─── */
 .yf-maze { display: grid; grid-template-columns: repeat(5, 46px); gap: 3px; }
@@ -287,22 +335,24 @@
 </style>
 </head>
 <body>
-<div id="yf-thinkfirst">
-  <!-- Background -->
-  <div class="yf-bg">
-    <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:0.03">
-      <defs><pattern id="yfgrid" width="60" height="60" patternUnits="userSpaceOnUse">
-        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#C9A84C" stroke-width="0.5"/>
-      </pattern></defs>
-      <rect width="100%" height="100%" fill="url(#yfgrid)"/>
-    </svg>
-    <div class="yf-bg-shape" style="width:60px;height:60px;border-radius:50%;top:8%;left:3%;animation-duration:4s"></div>
-    <div class="yf-bg-shape" style="width:110px;height:110px;border-radius:16px;top:26%;left:23%;animation-duration:5s;animation-delay:0.7s"></div>
-    <div class="yf-bg-shape" style="width:160px;height:160px;border-radius:50%;top:44%;left:43%;animation-duration:6s;animation-delay:1.4s"></div>
-    <div class="yf-bg-shape" style="width:210px;height:210px;border-radius:16px;top:62%;left:63%;animation-duration:7s;animation-delay:2.1s"></div>
-    <div class="yf-bg-shape" style="width:260px;height:260px;border-radius:50%;top:80%;left:83%;animation-duration:8s;animation-delay:2.8s"></div>
-  </div>
 
+<!-- background blobs (exact match to homepage) -->
+<svg class="blob tl" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <path fill="currentColor" d="M44.7,-76.4C58.8,-69.2,71.8,-59.1,79.6,-45.8C87.4,-32.6,90,-16.3,89.1,-.5C88.2,15.3,83.8,30.6,75.5,43.6C67.2,56.6,55,67.2,41.2,74.6C27.4,82,12,86.1,-2,85.3C-16,84.6,-32,79,-46.5,71.6C-61,64.2,-74,55,-81.2,42.4C-88.4,29.9,-89.8,14.9,-88.2,.9C-86.5,-13.2,-81.7,-26.4,-74.4,-38C-67,-49.7,-57,-59.9,-44.2,-67.5C-31.4,-75.2,-15.7,-80.4,.6,-81.3C16.9,-82.2,30.6,-83.6,44.7,-76.4Z" transform="translate(100 100)"/>
+</svg>
+<svg class="blob br" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+  <path fill="currentColor" d="M39.5,-65.3C52.3,-59.7,64.5,-51.4,71.5,-39.8C78.5,-28.2,80.4,-14.1,79.8,-.3C79.1,13.5,75.9,27.1,69.4,39.4C62.9,51.8,53.1,62.9,40.8,70.3C28.5,77.8,14.2,81.6,.4,81C-13.4,80.4,-26.8,75.3,-39,68.1C-51.2,60.8,-62.3,51.3,-70.2,39.5C-78.1,27.7,-82.9,13.8,-83.1,-.2C-83.3,-14.1,-79,-28.2,-71.4,-39.8C-63.8,-51.4,-52.9,-60.3,-40.5,-66.1C-28.2,-71.9,-14.1,-74.6,-.3,-74.2C14.5,-73.7,26.7,-70.9,39.5,-65.3Z" transform="translate(100 100)"/>
+</svg>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <a class="brand" href="index.html"><span class="r">The Young</span> <span class="g">Foundry</span></a>
+  <div class="tspacer"></div>
+  <span class="app-pill">🤔 ThinkFirst</span>
+  <a class="back-pill" href="index.html">← Back to Hub</a>
+</div>
+
+<div id="yf-thinkfirst">
   <!-- Screens get rendered here -->
   <div id="yf-app"></div>
 
@@ -330,13 +380,13 @@ const $$ = (sel, ctx) => [...(ctx || document).querySelectorAll(sel)];
 
 // ─── YF LOGO SVG ───
 const YF_LOGO = (size = 48) => `<svg width="${size}" height="${size}" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <line x1="4" y1="8" x2="14" y2="22" stroke="#F5EFE0" stroke-width="3.2" stroke-linecap="round"/>
-  <line x1="24" y1="8" x2="14" y2="22" stroke="#F5EFE0" stroke-width="3.2" stroke-linecap="round"/>
-  <line x1="14" y1="22" x2="14" y2="36" stroke="#F5EFE0" stroke-width="3.2" stroke-linecap="round"/>
-  <line x1="28" y1="8" x2="28" y2="36" stroke="#C9A84C" stroke-width="3.2" stroke-linecap="round"/>
-  <line x1="28" y1="8" x2="40" y2="8" stroke="#C9A84C" stroke-width="3.2" stroke-linecap="round"/>
-  <line x1="28" y1="22" x2="38" y2="22" stroke="#C9A84C" stroke-width="3.2" stroke-linecap="round"/>
-  <line x1="4" y1="42" x2="44" y2="42" stroke="#C9A84C" stroke-width="0.8" opacity="0.35"/>
+  <line x1="4" y1="8" x2="14" y2="22" stroke="#E53935" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="24" y1="8" x2="14" y2="22" stroke="#E53935" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="14" y1="22" x2="14" y2="36" stroke="#E53935" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="28" y1="8" x2="28" y2="36" stroke="#43A047" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="28" y1="8" x2="40" y2="8" stroke="#43A047" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="28" y1="22" x2="38" y2="22" stroke="#43A047" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="4" y1="42" x2="44" y2="42" stroke="#2d3748" stroke-width="0.8" opacity="0.35"/>
 </svg>`;
 
 // ─── STATE ───
@@ -381,7 +431,7 @@ const state = {
 // ─── CHALLENGE DATA ───
 const CHALLENGES = [
   {
-    id:1, title:"Making a Sandwich", emoji:"🥪", difficulty:"Starter", color:"var(--yf-sage)", colorHex:"#7BA384",
+    id:1, title:"Making a Sandwich", emoji:"🥪", difficulty:"Starter", color:"var(--green)", colorHex:"#43A047",
     description:"Break down sandwich-making into steps. What comes first?",
     concept:"Sequential Thinking",
     lesson:"Every program runs steps in ORDER. Miss a step or swap two, and you get peanut butter on the outside!",
@@ -396,7 +446,7 @@ const CHALLENGES = [
     thinkPrompt:"What would happen if you tried to spread peanut butter before getting the bread?",
   },
   {
-    id:2, title:"Should I Wear a Jacket?", emoji:"🧥", difficulty:"Starter", color:"var(--yf-coral)", colorHex:"#D4836B",
+    id:2, title:"Should I Wear a Jacket?", emoji:"🧥", difficulty:"Starter", color:"var(--red)", colorHex:"#E53935",
     description:"Use YES/NO decisions to figure out what to wear!",
     concept:"Conditional Logic (If/Else)",
     lesson:"Computers make decisions using IF-THEN-ELSE. 'IF it's cold, THEN wear a jacket, ELSE wear a t-shirt.' Every app you use is full of these!",
@@ -409,7 +459,7 @@ const CHALLENGES = [
     thinkPrompt:"Can you think of MORE conditions? What about wind or snow?",
   },
   {
-    id:3, title:"Brushing Your Teeth", emoji:"🪥", difficulty:"Starter", color:"var(--yf-sky)", colorHex:"#6B9FBF",
+    id:3, title:"Brushing Your Teeth", emoji:"🪥", difficulty:"Starter", color:"var(--blue)", colorHex:"#1E88E5",
     description:"Some steps repeat! Learn about loops.",
     concept:"Loops (Repetition)",
     lesson:"Instead of writing 'brush brush brush' 100 times, we say 'REPEAT 100 TIMES: brush'. Loops save us from writing the same thing over and over!",
@@ -424,7 +474,7 @@ const CHALLENGES = [
     thinkPrompt:"What if you didn't have a loop and had to write 'brush' 30 times? That's why programmers love loops!",
   },
   {
-    id:4, title:"Find the Tallest Friend", emoji:"📏", difficulty:"Explorer", color:"var(--yf-amber)", colorHex:"#D4A54B",
+    id:4, title:"Find the Tallest Friend", emoji:"📏", difficulty:"Explorer", color:"var(--orange)", colorHex:"#F97316",
     description:"Compare heights one by one — like a computer searches!",
     concept:"Linear Search Algorithm",
     lesson:"When a computer looks through a list to find something, it checks ONE item at a time. This is called LINEAR SEARCH — it goes in a line!",
@@ -439,7 +489,7 @@ const CHALLENGES = [
     thinkPrompt:"You checked everyone one by one. Is there a faster way if they were already sorted by height?",
   },
   {
-    id:5, title:"Sort Your Bookshelf", emoji:"📚", difficulty:"Explorer", color:"var(--yf-gold)", colorHex:"#C9A84C",
+    id:5, title:"Sort Your Bookshelf", emoji:"📚", difficulty:"Explorer", color:"#CA8A04", colorHex:"#CA8A04",
     description:"Put books in order by swapping neighbors — Bubble Sort!",
     concept:"Bubble Sort Algorithm",
     lesson:"Bubble Sort compares TWO neighbors at a time and swaps them if they're in the wrong order. The biggest 'bubbles up' to the end!",
@@ -449,7 +499,7 @@ const CHALLENGES = [
     thinkPrompt:"Count how many swaps you made. What if the list was already sorted? Would you still need to check?",
   },
   {
-    id:6, title:"Robot Maze Navigator", emoji:"🤖", difficulty:"Inventor", color:"var(--yf-plum)", colorHex:"#9B7BB5",
+    id:6, title:"Robot Maze Navigator", emoji:"🤖", difficulty:"Inventor", color:"var(--purple)", colorHex:"#8B5CF6",
     description:"Guide a robot through a maze using your own flowchart!",
     concept:"Algorithm Design",
     lesson:"Real programmers PLAN their solution as a flowchart BEFORE writing code. You just did what professional developers do every day!",
@@ -595,7 +645,7 @@ function renderThink(ch) {
   return `<div class="yf-panel" style="padding:24px">
     <h3 style="font-size:17px;margin-bottom:10px;color:var(--yf-gold-pale);font-weight:600">🤔 Think First!</h3>
     <p style="color:var(--yf-text-secondary);line-height:1.6;margin-bottom:16px;font-size:14px">Before we start building, take a moment to PREDICT what will happen. Real coders always think about the problem before touching the keyboard!</p>
-    <div style="background:rgba(201,168,76,0.08);border-radius:12px;padding:14px;margin-bottom:16px;border:1px solid rgba(201,168,76,0.15)">
+    <div style="background:rgba(249,115,22,0.08);border-radius:12px;padding:14px;margin-bottom:16px;border:1px solid rgba(249,115,22,0.25)">
       <p style="font-size:14px;color:var(--yf-gold);font-weight:500">💭 ${ch.thinkPrompt}</p>
     </div>
     <textarea class="yf-textarea" id="yf-prediction" placeholder="Write your prediction here... What do you think will happen?" oninput="YF.state.prediction=this.value">${state.prediction}</textarea>
@@ -623,10 +673,10 @@ function renderSequence(ch) {
       <h3 style="font-size:15px;margin-bottom:4px;color:var(--yf-gold)">📋 Your Flowchart</h3>
       <p style="font-size:12px;color:var(--yf-text-muted);margin-bottom:16px">Tap steps below to add them in order. Tap a placed step to remove it.</p>
       <div class="yf-flex-col yf-gap-6" style="min-height:80px">
-        ${flowNode('terminal','START','#7BA384',false)}
+        ${flowNode('terminal','START','#43A047',false)}
         ${placed.map((item,i) => flowArrow() + `<div onclick="YF.seqRemove(${i})" style="cursor:pointer">${flowNode('process',item.icon+' '+item.text, ch.colorHex, false)}</div>`).join('')}
         ${placed.length > 0 ? flowArrow() : ''}
-        ${flowNode('terminal','END','#D4836B',false)}
+        ${flowNode('terminal','END','#E53935',false)}
       </div>
     </div>
     <div class="yf-panel">
@@ -643,18 +693,18 @@ function renderDecision(ch) {
   const node = ch.decisions.find(d => d.id === state.decNode);
   return `<div class="yf-panel">
     <h3 style="font-size:15px;margin-bottom:16px;color:var(--yf-coral)">🌳 Decision Tree</h3>
-    ${flowNode('terminal','START','#7BA384',false)}
+    ${flowNode('terminal','START','#43A047',false)}
     ${state.decPath.map(p =>
       flowArrow() +
-      flowNode('decision', p.emoji+' '+p.question, '#C9A84C', false) +
+      flowNode('decision', p.emoji+' '+p.question, '#F97316', false) +
       `<div style="text-align:center;color:${p.answer==='yes'?'var(--yf-sage)':'var(--yf-coral)'};font-size:12px;font-weight:600;margin:4px 0">${p.answer==='yes'?'✅ YES':'❌ NO'}</div>`
     ).join('')}
-    ${!state.decResult && node ? flowArrow() + flowNode('decision', node.emoji+' '+node.question, '#C9A84C', true) +
+    ${!state.decResult && node ? flowArrow() + flowNode('decision', node.emoji+' '+node.question, '#F97316', true) +
       `<div class="yf-flex-center yf-gap-14 yf-mt-12">
-        <button class="yf-btn" style="background:rgba(123,163,132,0.15);border:2px solid var(--yf-sage);color:var(--yf-sage);font-weight:600" onclick="YF.decChoose('yes')">✅ YES</button>
-        <button class="yf-btn" style="background:rgba(212,131,107,0.15);border:2px solid var(--yf-coral);color:var(--yf-coral);font-weight:600" onclick="YF.decChoose('no')">❌ NO</button>
+        <button class="yf-btn" style="background:rgba(67,160,71,0.12);border:2px solid var(--yf-sage);color:var(--yf-sage);font-weight:600" onclick="YF.decChoose('yes')">✅ YES</button>
+        <button class="yf-btn" style="background:rgba(229,57,53,0.10);border:2px solid var(--yf-coral);color:var(--yf-coral);font-weight:600" onclick="YF.decChoose('no')">❌ NO</button>
       </div>` : ''}
-    ${state.decResult ? flowArrow() + flowNode('terminal', state.decResult, '#7BA384', false) : ''}
+    ${state.decResult ? flowArrow() + flowNode('terminal', state.decResult, '#43A047', false) : ''}
   </div>`;
 }
 
@@ -664,16 +714,16 @@ function renderLoop(ch) {
   return `<div class="yf-panel">
     <h3 style="font-size:15px;margin-bottom:16px;color:var(--yf-sky)">🔄 Spot the Loops!</h3>
     <div class="yf-flex-col yf-gap-6">
-      ${flowNode('terminal','START','#7BA384',false)}
+      ${flowNode('terminal','START','#43A047',false)}
       ${ch.loopSteps.map((s,i) => {
         const isActive = i === state.loopStep && !state.loopDone;
         const isPast = i < state.loopStep || state.loopDone;
-        const col = isActive ? (s.type==='loop'?'#C9A84C':ch.colorHex) : isPast ? '#7BA38466' : '#5A6A80';
+        const col = isActive ? (s.type==='loop'?'#F97316':ch.colorHex) : isPast ? '#43A04766' : '#9aa5b1';
         const loopBadge = isActive && s.type==='loop' ? `<div style="position:absolute;right:-8px;top:50%;transform:translateY(-50%);background:var(--yf-gold);color:var(--yf-navy);border-radius:16px;padding:3px 10px;font-size:11px;font-weight:700;white-space:nowrap">🔄 Loop ${state.loopCount+1}/3</div>` : '';
         return flowArrow() + `<div style="position:relative">${flowNode('process', s.icon+' '+s.text+(s.type==='loop'?' (×'+s.count+')':''), col, isActive)}${loopBadge}</div>`;
       }).join('')}
       ${flowArrow()}
-      ${flowNode('terminal','END', state.loopDone?'#7BA384':'#5A6A80', false)}
+      ${flowNode('terminal','END', state.loopDone?'#43A047':'#9aa5b1', false)}
     </div>
     ${!state.loopDone ? `<button class="yf-btn yf-btn-gold yf-w-full yf-mt-16" onclick="YF.loopAdvance()">
       ${isLoop ? `🔄 Brush again! (${state.loopCount+1}/3)` : `Next Step → ${step?.icon}`}
@@ -689,14 +739,14 @@ function renderSearch(ch) {
       ${ch.searchData.map((p,i) => {
         const isCurr = i === state.searchIdx && !state.searchDone;
         const isTallest = state.searchTallest?.name === p.name;
-        return `<div class="yf-person" style="background:${isCurr?'rgba(201,168,76,0.12)':i<state.searchIdx?'var(--yf-surface)':'rgba(255,255,255,0.02)'};border:2px solid ${isCurr?'var(--yf-gold)':isTallest?'var(--yf-gold)':'transparent'}">
+        return `<div class="yf-person" style="background:${isCurr?'rgba(249,115,22,0.12)':i<state.searchIdx?'var(--yf-surface)':'rgba(255,255,255,0.02)'};border:2px solid ${isCurr?'var(--yf-gold)':isTallest?'var(--yf-gold)':'transparent'}">
           <div style="font-size:28px">${p.emoji}</div>
           <div style="font-size:12px;font-weight:600;margin-top:4px;color:var(--yf-cream)">${p.name}</div>
           <div style="font-size:11px;color:var(--yf-text-muted)">${i<=state.searchIdx||state.searchDone ? p.height+'cm' : '???'}</div>
         </div>`;
       }).join('')}
     </div>
-    ${state.searchTallest ? `<div style="background:rgba(201,168,76,0.08);border-radius:10px;padding:10px;margin-bottom:12px;text-align:center;border:1px solid rgba(201,168,76,0.15)">
+    ${state.searchTallest ? `<div style="background:rgba(249,115,22,0.08);border-radius:10px;padding:10px;margin-bottom:12px;text-align:center;border:1px solid rgba(249,115,22,0.25)">
       <span style="color:var(--yf-gold);font-size:13px">👑 Current Tallest: ${state.searchTallest.emoji} ${state.searchTallest.name} (${state.searchTallest.height}cm)</span>
     </div>` : ''}
     ${state.searchComparisons.length > 0 ? `<div class="yf-mb-12" style="max-height:110px;overflow-y:auto">
@@ -716,7 +766,7 @@ function renderSort(ch) {
       ${arr.map((val,idx) => {
         const isCmp = state.sortComparing.includes(idx) && !state.sortDone;
         const isSorted = idx >= arr.length - state.sortPass;
-        return `<div class="yf-sort-bar" style="height:${54+val*6}px;background:${isCmp?'linear-gradient(180deg,var(--yf-gold),var(--yf-gold-warm))':isSorted?'linear-gradient(180deg,var(--yf-sage),#7BA38488)':'var(--yf-surface)'};border:2px solid ${isCmp?'var(--yf-gold)':'var(--yf-border)'}">
+        return `<div class="yf-sort-bar" style="height:${54+val*6}px;background:${isCmp?'linear-gradient(180deg,var(--yf-gold),var(--yf-gold-warm))':isSorted?'linear-gradient(180deg,var(--yf-sage),#43A04788)':'var(--yf-surface)'};border:2px solid ${isCmp?'var(--yf-gold)':'var(--yf-border)'}">
           <span style="font-size:18px">${ch.bookEmojis[ch.sortData.indexOf(val)]}</span>
           <span style="font-size:14px;font-weight:700;margin-top:4px;color:var(--yf-cream)">${val}</span>
         </div>`;
@@ -743,24 +793,24 @@ function renderMaze(ch) {
           const isPos = state.mazePos[0]===r && state.mazePos[1]===c;
           const isEnd = r===ch.end[0] && c===ch.end[1];
           const isPath = state.mazePath.some(p => p[0]===r && p[1]===c);
-          let bg = cell===1?'rgba(201,168,76,0.12)':isPos?'var(--yf-plum)':isEnd?'var(--yf-gold)':isPath?'rgba(155,123,181,0.15)':'rgba(255,255,255,0.03)';
-          let brd = isEnd?'2px solid var(--yf-gold)':cell===1?'1px solid rgba(201,168,76,0.08)':'1px solid transparent';
+          let bg = cell===1?'rgba(249,115,22,0.12)':isPos?'var(--yf-plum)':isEnd?'var(--yf-gold)':isPath?'rgba(139,92,246,0.12)':'rgba(255,255,255,0.03)';
+          let brd = isEnd?'2px solid var(--yf-gold)':cell===1?'1px solid rgba(249,115,22,0.08)':'1px solid transparent';
           return `<div class="yf-maze-cell" style="background:${bg};border:${brd}">${isPos?'🤖':isEnd?'🏁':cell===1?'🧱':''}</div>`;
         }).join('')).join('')}
       </div>
     </div>
     ${state.mazePlan.length > 0 ? `<div style="background:rgba(0,0,0,0.2);border-radius:10px;padding:10px;margin-bottom:12px;font-size:12px;color:var(--yf-plum);display:flex;flex-wrap:wrap;gap:4px">
-      ${state.mazePlan.map(p => `<span style="background:rgba(155,123,181,0.15);padding:2px 8px;border-radius:6px">${p.label}</span>`).join('')}
+      ${state.mazePlan.map(p => `<span style="background:rgba(139,92,246,0.12);padding:2px 8px;border-radius:6px">${p.label}</span>`).join('')}
     </div>` : ''}
     ${state.mazePlanning ? `
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px">
-        <button class="yf-btn" style="background:rgba(155,123,181,0.1);border:1px solid rgba(155,123,181,0.25);color:var(--yf-plum);padding:10px;font-size:13px" onclick="YF.mazeAdd(-1,0)">⬆️ Up</button>
-        <button class="yf-btn" style="background:rgba(155,123,181,0.1);border:1px solid rgba(155,123,181,0.25);color:var(--yf-plum);padding:10px;font-size:13px" onclick="YF.mazeAdd(1,0)">⬇️ Down</button>
-        <button class="yf-btn" style="background:rgba(155,123,181,0.1);border:1px solid rgba(155,123,181,0.25);color:var(--yf-plum);padding:10px;font-size:13px" onclick="YF.mazeAdd(0,-1)">⬅️ Left</button>
-        <button class="yf-btn" style="background:rgba(155,123,181,0.1);border:1px solid rgba(155,123,181,0.25);color:var(--yf-plum);padding:10px;font-size:13px" onclick="YF.mazeAdd(0,1)">➡️ Right</button>
+        <button class="yf-btn" style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.35);color:var(--yf-plum);padding:10px;font-size:13px" onclick="YF.mazeAdd(-1,0)">⬆️ Up</button>
+        <button class="yf-btn" style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.35);color:var(--yf-plum);padding:10px;font-size:13px" onclick="YF.mazeAdd(1,0)">⬇️ Down</button>
+        <button class="yf-btn" style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.35);color:var(--yf-plum);padding:10px;font-size:13px" onclick="YF.mazeAdd(0,-1)">⬅️ Left</button>
+        <button class="yf-btn" style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.35);color:var(--yf-plum);padding:10px;font-size:13px" onclick="YF.mazeAdd(0,1)">➡️ Right</button>
       </div>
       <div class="yf-flex yf-gap-8">
-        <button class="yf-btn" style="flex:1;background:rgba(212,131,107,0.1);border:1px solid rgba(212,131,107,0.25);color:var(--yf-coral)" onclick="YF.mazeClear()">Clear</button>
+        <button class="yf-btn" style="flex:1;background:rgba(229,57,53,0.08);border:1px solid rgba(229,57,53,0.30);color:var(--yf-coral)" onclick="YF.mazeClear()">Clear</button>
         <button class="yf-btn ${state.mazePlan.length>0?'yf-btn-gold':''}" style="flex:2" ${state.mazePlan.length===0?'disabled':''} onclick="YF.mazeRun()">▶️ Run My Plan!</button>
       </div>
     ` : ''}
@@ -790,11 +840,11 @@ function renderCompare(ch) {
       <h3 style="font-size:20px;color:var(--yf-gold);font-weight:700">${stars===3?'Perfect! 🎉':stars===2?'Great job! 👏':'Good try! 💪'}</h3>
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px">
-      <div style="background:rgba(201,168,76,0.06);border-radius:14px;padding:16px;border:1px solid rgba(201,168,76,0.12)">
+      <div style="background:rgba(249,115,22,0.07);border-radius:14px;padding:16px;border:1px solid rgba(249,115,22,0.12)">
         <h4 style="font-size:12px;color:var(--yf-gold);margin-bottom:8px;font-weight:600">🤔 What You Predicted</h4>
         <p style="font-size:13px;color:var(--yf-text-secondary);line-height:1.5">${state.prediction || "You skipped the prediction — next time, try guessing first!"}</p>
       </div>
-      <div style="background:rgba(123,163,132,0.06);border-radius:14px;padding:16px;border:1px solid rgba(123,163,132,0.12)">
+      <div style="background:rgba(67,160,71,0.07);border-radius:14px;padding:16px;border:1px solid rgba(67,160,71,0.22)">
         <h4 style="font-size:12px;color:var(--yf-sage);margin-bottom:8px;font-weight:600">🔨 What Actually Happened</h4>
         <p style="font-size:13px;color:var(--yf-text-secondary);line-height:1.5">${whatHappened}</p>
       </div>
