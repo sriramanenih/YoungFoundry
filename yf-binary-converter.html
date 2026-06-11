@@ -228,6 +228,39 @@
     letter-spacing: 1px; margin: 20px 0 16px;
   }
 
+  /* === STORY CARDS (why ASCII / Unicode exist) === */
+  .story-card {
+    background: var(--paper);
+    border: 2px solid var(--line);
+    border-radius: 20px; padding: 22px 24px;
+    margin-top: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .story-card h3 {
+    font-family: var(--head); font-weight: 400;
+    font-size: 18px; color: var(--dark);
+    margin-bottom: 14px; display: flex;
+    align-items: center; gap: 8px;
+  }
+  .story-step { display: flex; gap: 12px; margin-bottom: 14px; }
+  .story-step:last-child { margin-bottom: 0; }
+  .story-step .s-ico {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: var(--soft); border: 2px solid var(--line);
+    display: grid; place-items: center; font-size: 18px;
+    flex: 0 0 auto;
+  }
+  .story-step .s-txt { font-size: 13.5px; line-height: 1.6; color: var(--ink); font-weight: 600; }
+  .story-step .s-title {
+    font-weight: 900; font-size: 12px; color: var(--blue);
+    text-transform: uppercase; letter-spacing: .6px; margin-bottom: 2px;
+  }
+  .story-step code {
+    font-family: var(--font-mono); font-size: 12px;
+    background: var(--soft); border: 1px solid var(--line);
+    border-radius: 6px; padding: 1px 6px; color: var(--purple);
+  }
+
   /* === RESULTS === */
   .results {
     margin-top: 24px; display: none;
@@ -430,6 +463,59 @@
       <input type="text" id="asciiCodes" placeholder="72 105 33">
       <button class="convert-btn alt" onclick="decodeAscii()">🔁 Decode to Text!</button>
     </div>
+
+    <div class="story-card">
+      <h3>📜 Why Was ASCII Invented?</h3>
+      <div class="story-step">
+        <div class="s-ico">🤯</div>
+        <div class="s-txt">
+          <div class="s-title">The Problem — before 1963</div>
+          Every computer company used its <strong>own secret number code</strong> for letters.
+          An IBM computer couldn't read what another machine wrote — it was like every computer
+          speaking a different language. Even telegraph machines had their own codes!
+        </div>
+      </div>
+      <div class="story-step">
+        <div class="s-ico">🤝</div>
+        <div class="s-txt">
+          <div class="s-title">The Fix — 1963</div>
+          American engineers agreed on <strong>one shared table</strong>: ASCII —
+          the <strong>A</strong>merican <strong>S</strong>tandard <strong>C</strong>ode for
+          <strong>I</strong>nformation <strong>I</strong>nterchange. Same number = same letter,
+          on <em>every</em> machine. Suddenly computers could talk to each other!
+        </div>
+      </div>
+      <div class="story-step">
+        <div class="s-ico">🧮</div>
+        <div class="s-txt">
+          <div class="s-title">The Logic — why 128 characters?</div>
+          They chose <strong>7 bits</strong> per character, and 7 bits give
+          <code>2×2×2×2×2×2×2 = 128</code> combinations — just enough for
+          26 UPPERCASE + 26 lowercase + 10 digits + punctuation, plus 33 invisible
+          "control" codes like <strong>Enter</strong> and <strong>Backspace</strong>.
+          Fewer bits wouldn't fit the alphabet; more bits would waste expensive memory.
+        </div>
+      </div>
+      <div class="story-step">
+        <div class="s-ico">🪄</div>
+        <div class="s-txt">
+          <div class="s-title">The Clever Design</div>
+          The table is full of tricks: <strong>A</strong> is <code>01000001</code> (65) and
+          <strong>a</strong> is <code>01100001</code> (97) — flip <strong>one bit</strong> to
+          change case! And digit characters start at 48, so the last 4 bits of
+          <code>'5'</code> are literally the number 5.
+        </div>
+      </div>
+      <div class="story-step">
+        <div class="s-ico">🌏</div>
+        <div class="s-txt">
+          <div class="s-title">The Catch…</div>
+          128 slots only covered <strong>English</strong>. No తెలుగు, no हिन्दी, no é,
+          and definitely no 😀. The world needed something bigger —
+          that's the story of the <strong>Unicode tab</strong>!
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- UNICODE PANEL -->
@@ -442,6 +528,61 @@
       <label>Code point → Character (like <b>U+1F680</b> or decimal <b>128640</b>)</label>
       <input type="text" id="codepointInput" placeholder="U+1F680">
       <button class="convert-btn alt" onclick="decodeCodepoint()">🔁 Decode to Character!</button>
+    </div>
+
+    <div class="story-card">
+      <h3>🌍 Why Was Unicode Invented?</h3>
+      <div class="story-step">
+        <div class="s-ico">😵</div>
+        <div class="s-txt">
+          <div class="s-title">The Problem — the 1980s</div>
+          ASCII had only 128 slots — fine for English, useless for Telugu, Hindi, Chinese,
+          Arabic, Greek… So every country invented its <strong>own extension</strong>, reusing
+          the same numbers. The number 233 might mean <strong>é</strong> in France but a
+          totally different letter in Russia!
+        </div>
+      </div>
+      <div class="story-step">
+        <div class="s-ico">📨</div>
+        <div class="s-txt">
+          <div class="s-title">The Gibberish</div>
+          When a file travelled to a computer using a different code table, the text turned
+          into garbage like <code>Ã©</code> or <code>â€™</code>. This mess even has a name:
+          <strong>mojibake</strong> (Japanese for "character transformation"). The internet
+          made it a worldwide headache.
+        </div>
+      </div>
+      <div class="story-step">
+        <div class="s-ico">💡</div>
+        <div class="s-txt">
+          <div class="s-title">The Fix — 1991</div>
+          Unicode's big idea: give <strong>every character of every language its own
+          permanent number</strong> (a "code point") in one giant universal table.
+          <code>U+0041</code> is A, <code>U+0C05</code> is అ, <code>U+1F680</code> is 🚀 —
+          the same on every computer on Earth. Today it holds over
+          <strong>150,000 characters</strong>, with room for 1.1 million.
+        </div>
+      </div>
+      <div class="story-step">
+        <div class="s-ico">🧠</div>
+        <div class="s-txt">
+          <div class="s-title">The Logic — UTF-8's genius trick (1992)</div>
+          Big numbers need up to 21 bits, but storing every letter in 4 bytes would waste
+          space. <strong>UTF-8</strong> is flexible: common characters use
+          <strong>1 byte</strong>, rarer ones 2, 3, or 4. Best of all, the first 128 numbers
+          are <strong>exactly ASCII</strong> — so every old ASCII file still works perfectly.
+          That backwards-compatibility is why UTF-8 now powers ~98% of the web!
+        </div>
+      </div>
+      <div class="story-step">
+        <div class="s-ico">😀</div>
+        <div class="s-txt">
+          <div class="s-title">Bonus: Emoji</div>
+          Emoji joined Unicode in 2010. Your phone receives a number like
+          <code>U+1F600</code> and <em>draws</em> the picture itself — which is why the same
+          emoji looks slightly different on different phones.
+        </div>
+      </div>
     </div>
   </div>
 
