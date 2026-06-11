@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Math Journey — The Young Foundry</title>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/journey.css" />
+</head>
+<body class="journey-page">
+
+  <!-- ── HUD ─────────────────────────────────────── -->
+  <nav id="platform-hud">
+    <a href="index.html" class="hud-logo" style="text-decoration:none">
+      <span>🏭</span>
+      <span><span class="tyf">The Young</span> <span class="foundry">Foundry</span></span>
+    </a>
+    <div class="hud-stats">
+      <div class="hud-stat hud-xp">
+        <span class="icon">⚡</span>
+        <span id="hud-xp-val">0</span>
+        <span class="label" style="font-size:0.75rem;opacity:0.7">XP</span>
+      </div>
+      <div class="hud-stat hud-coin">
+        <span class="icon">🪙</span>
+        <span id="hud-coin-val">0</span>
+      </div>
+      <div class="hud-stat" style="background:var(--brand-green);color:white;padding:4px 12px;border-radius:var(--r-full);font-size:0.85rem">
+        Lv <span id="hud-level-val">1</span>
+        <div class="xp-bar-track" style="width:48px;margin-left:8px">
+          <div class="xp-bar-fill" id="hud-xp-bar" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════
+       ONE-WINDOW JOURNEY MAP
+       Grade 1 at the bottom → Grade 10 at the top.
+  ══════════════════════════════════════════════ -->
+  <main class="journey-screen">
+
+    <!-- Welcome banner explaining real-world math -->
+    <div style="background:rgba(255,255,255,0.12);padding:var(--sp-md) var(--sp-lg);border-radius:var(--r-lg);margin:0 var(--sp-lg);border-left:4px solid var(--brand-green);backdrop-filter:blur(6px)">
+      <p style="margin:0;font-size:0.9rem;line-height:1.6;color:rgba(255,255,255,0.95)">
+        <strong>💡 Why math?</strong> Every concept here is already being used by someone, right now.
+        Chefs use ratios · Doctors use statistics · Engineers use geometry · Architects use coordinates.
+        <strong style="color:var(--brand-yellow)">Click any concept below to explore it.</strong>
+      </p>
+    </div>
+
+    <!-- Compact header strip with avatar -->
+    <header class="journey-topbar">
+      <div class="journey-title-wrap">
+        <h1 class="journey-title">🗺️ Your <em>Epic</em> Math Journey</h1>
+        <p class="journey-tagline">Climb from Grade 1 to the summit. Click any concept to explore it.</p>
+      </div>
+      <div class="avatar-chip" id="avatar-chip" title="Your avatar grows as you master more math">
+        <span class="avatar-chip-emoji" id="avatar-emoji">🌱</span>
+        <span class="avatar-chip-info">
+          <strong id="avatar-title">Seeds of Curiosity</strong>
+          <span class="avatar-chip-bar"><span class="avatar-chip-fill" id="avatar-progress-fill" style="width:2%"></span></span>
+          <small id="avatar-progress-label">0 / 25 activities</small>
+        </span>
+      </div>
+    </header>
+
+    <!-- The map: bands rendered by JS, Senior on top, Foundation at bottom -->
+    <div class="journey-map" id="journey-map">
+      <!-- Rendered by js/journey.js -->
+    </div>
+
+    <!-- Summit + legend footer strip -->
+    <footer class="journey-legend">
+      <span class="legend-item"><span class="legend-dot legend-done">✓</span> Mastered</span>
+      <span class="legend-item"><span class="legend-dot legend-active">▶</span> In progress</span>
+      <span class="legend-item"><span class="legend-dot legend-ready">→</span> Ready</span>
+      <span class="legend-item"><span class="legend-dot legend-locked">🔒</span> Locked</span>
+      <a href="index.html" class="legend-back">← World Map</a>
+    </footer>
+  </main>
+
+  <!-- ── Concept detail modal ─────────────────────── -->
+  <div class="concept-modal-overlay" id="concept-modal" hidden>
+    <div class="concept-modal" role="dialog" aria-modal="true">
+      <button class="concept-modal-close" id="concept-modal-close" aria-label="Close">✕</button>
+      <div class="concept-modal-head">
+        <span class="concept-modal-icon" id="cm-icon">🔢</span>
+        <div>
+          <h2 class="concept-modal-name" id="cm-name">Concept</h2>
+          <p class="concept-modal-grade" id="cm-grade">Grade</p>
+        </div>
+      </div>
+      <p class="concept-modal-insight" id="cm-insight"></p>
+      <div class="concept-modal-section">
+        <div class="concept-professions-label">💼 Professions that use this daily</div>
+        <div class="profession-pills" id="cm-professions"></div>
+      </div>
+      <p class="concept-modal-builds" id="cm-builds"></p>
+      <div class="concept-modal-actions" id="cm-actions"></div>
+    </div>
+  </div>
+
+  <!-- ── Scripts ─────────────────────────────────── -->
+  <script src="js/engine.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/journey.js"></script>
+
+</body>
+</html>
