@@ -1,0 +1,459 @@
+/* ════════════════════════════════════════════════
+   THE YOUNG FOUNDRY — CURRICULUM JOURNEY MAP
+   One-window view · Grade 1 (bottom) → Grade 10 (top)
+   ════════════════════════════════════════════════ */
+
+.journey-page {
+  overflow: hidden;           /* the map owns the screen */
+}
+
+.journey-screen {
+  height: 100vh;
+  padding-top: 58px;          /* clear the fixed HUD */
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #2a1a70 0%, #4527A0 30%, #E53935 75%, #FBC02D 100%);
+}
+
+/* ── Top bar: title + avatar ────────────────────── */
+.journey-topbar {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-md);
+  padding: 10px var(--sp-lg);
+  color: white;
+}
+.journey-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.6vw, 1.6rem);
+  line-height: 1.1;
+}
+.journey-title em { color: var(--brand-yellow); font-style: normal; }
+.journey-tagline {
+  font-size: clamp(0.7rem, 1.6vw, 0.85rem);
+  opacity: 0.8;
+  font-weight: 600;
+  margin-top: 2px;
+}
+.avatar-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: var(--r-xl);
+  padding: 6px 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.avatar-chip-emoji {
+  font-size: 1.9rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.25));
+}
+.avatar-chip-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 130px;
+}
+.avatar-chip-info strong {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  line-height: 1.15;
+}
+.avatar-chip-bar {
+  display: block;
+  height: 5px;
+  background: rgba(255,255,255,0.25);
+  border-radius: var(--r-full);
+  overflow: hidden;
+}
+.avatar-chip-fill {
+  display: block;
+  height: 100%;
+  background: var(--brand-yellow);
+  border-radius: var(--r-full);
+  transition: width 1s ease;
+}
+.avatar-chip-info small { font-size: 0.65rem; opacity: 0.75; font-weight: 700; }
+
+/* ── The map: 4 stacked band rows ───────────────── */
+.journey-map {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;    /* JS renders Senior first → top */
+  gap: 6px;
+  padding: 0 var(--sp-lg) 6px;
+}
+
+.band-row {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: var(--sp-md);
+  border-radius: var(--r-lg);
+  padding: 8px var(--sp-md);
+  position: relative;
+  border: 2px solid transparent;
+}
+/* Band looks — each stage of the climb has its own air */
+.band-row.band-senior     { background: linear-gradient(135deg, #EDE7F6 0%, #D1C4E9 100%); border-color: #B39DDB; }
+.band-row.band-myp        { background: linear-gradient(135deg, #E3F2FD 0%, #BBDEFB 100%); border-color: #90CAF9; }
+.band-row.band-pyp        { background: linear-gradient(135deg, #FFF3E0 0%, #FFE0B2 100%); border-color: #FFB74D; }
+.band-row.band-foundation { background: linear-gradient(135deg, #FFFDE7 0%, #FFF9C4 100%); border-color: #FFF176; }
+
+.band-row.band-senior     { --band-color: #5B4FCF; --band-dark: #4527A0; }
+.band-row.band-myp        { --band-color: #1E88E5; --band-dark: #0D47A1; }
+.band-row.band-pyp        { --band-color: #E53935; --band-dark: #C62828; }
+.band-row.band-foundation { --band-color: #F9A825; --band-dark: #F57F17; }
+
+/* Band sidebar: badge + name + grades */
+.band-side {
+  flex-shrink: 0;
+  width: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  border-right: 2px dashed var(--band-color);
+  padding-right: var(--sp-sm);
+}
+.band-side .band-emoji {
+  font-size: clamp(1.2rem, 2.6vh, 1.8rem);
+  line-height: 1;
+}
+.band-side .band-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.68rem, 1.6vh, 0.85rem);
+  color: var(--band-dark);
+  line-height: 1.1;
+}
+.band-side .band-grades {
+  font-size: clamp(0.58rem, 1.3vh, 0.7rem);
+  font-weight: 800;
+  color: white;
+  background: var(--band-color);
+  padding: 1px 9px;
+  border-radius: var(--r-full);
+  white-space: nowrap;
+}
+.band-side .band-here {
+  font-size: 0.6rem;
+  font-weight: 800;
+  color: var(--brand-green-dark);
+  background: white;
+  border: 1.5px solid var(--brand-green);
+  border-radius: var(--r-full);
+  padding: 1px 8px;
+  margin-top: 2px;
+  white-space: nowrap;
+  animation: pulse-badge 2s ease infinite;
+}
+@keyframes pulse-badge {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.07); }
+}
+
+/* Concept chips area */
+.band-concepts {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 4px;
+  flex-wrap: wrap;
+  align-content: center;
+}
+
+/* ── Concept chip ───────────────────────────────── */
+.concept-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  background: white;
+  border: 2px solid var(--band-color);
+  border-radius: var(--r-lg);
+  padding: clamp(4px, 1vh, 9px) 8px;
+  width: clamp(82px, 9.5vw, 116px);
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+.concept-chip:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 8px 20px -8px var(--band-color);
+  z-index: 2;
+}
+.concept-chip .chip-emoji {
+  font-size: clamp(1.05rem, 2.6vh, 1.5rem);
+  line-height: 1;
+}
+.concept-chip .chip-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.55rem, 1.35vh, 0.68rem);
+  color: var(--text-dark);
+  line-height: 1.15;
+  text-align: center;
+}
+.concept-chip .chip-status {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 800;
+  border: 2px solid white;
+  background: var(--band-color);
+  color: white;
+}
+.concept-chip.is-done   .chip-status { background: var(--brand-green); }
+.concept-chip.is-active .chip-status { background: var(--brand-orange); }
+.concept-chip.is-done   { border-color: var(--brand-green); }
+.concept-chip.is-active { border-color: var(--brand-orange); box-shadow: 0 0 0 3px rgba(249,115,22,0.25); }
+.concept-chip.is-locked {
+  opacity: 0.55;
+  filter: grayscale(0.5);
+}
+.concept-chip.is-locked .chip-status { background: var(--text-soft); }
+.concept-chip.is-key::after {
+  content: '🔑';
+  position: absolute;
+  top: -8px;
+  left: -7px;
+  font-size: 0.7rem;
+  filter: drop-shadow(0 1px 2px rgba(0,0,0,0.3));
+}
+
+/* Avatar marker travelling up the map */
+.band-avatar-marker {
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.6rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.35));
+  z-index: 3;
+  animation: bob 2.2s ease-in-out infinite;
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(-50%); }
+  50%      { transform: translateY(calc(-50% - 5px)); }
+}
+
+/* ── Legend footer ──────────────────────────────── */
+.journey-legend {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-lg);
+  padding: 6px var(--sp-lg) 10px;
+  flex-wrap: wrap;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.legend-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  border: 2px solid white;
+  color: white;
+}
+.legend-done   { background: var(--brand-green); }
+.legend-active { background: var(--brand-orange); }
+.legend-ready  { background: var(--brand-blue); }
+.legend-locked { background: var(--text-soft); font-size: 0.55rem; }
+.legend-back {
+  color: white;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  text-decoration: none;
+  opacity: 0.85;
+  padding: 3px 12px;
+  border: 1.5px solid rgba(255,255,255,0.4);
+  border-radius: var(--r-full);
+}
+.legend-back:hover { opacity: 1; background: rgba(255,255,255,0.12); }
+
+/* ── Concept detail modal ───────────────────────── */
+.concept-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 16, 96, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--sp-lg);
+  z-index: 1000;
+}
+.concept-modal-overlay[hidden] { display: none; }
+.concept-modal {
+  background: white;
+  border-radius: var(--r-xl);
+  max-width: 480px;
+  width: 100%;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: var(--sp-lg);
+  position: relative;
+  border-top: 8px solid var(--modal-accent, var(--brand-green));
+  box-shadow: var(--shadow-lg);
+  animation: modal-pop 0.25s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+@keyframes modal-pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+.concept-modal-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: var(--bg);
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.concept-modal-close:hover { background: var(--border); color: var(--text-dark); }
+.concept-modal-head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-md);
+  margin-bottom: var(--sp-md);
+}
+.concept-modal-icon { font-size: 2.4rem; line-height: 1; }
+.concept-modal-name {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--text-dark);
+  line-height: 1.15;
+}
+.concept-modal-grade {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-soft);
+  margin-top: 2px;
+}
+.concept-modal-insight {
+  font-size: 0.92rem;
+  color: var(--text-mid);
+  font-weight: 700;
+  line-height: 1.55;
+  padding: 10px 14px;
+  background: var(--bg);
+  border-radius: var(--r-md);
+  border-left: 4px solid var(--modal-accent, var(--brand-green));
+  margin-bottom: var(--sp-md);
+}
+.concept-modal-section { margin-bottom: var(--sp-md); }
+.concept-professions-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+  margin-bottom: 6px;
+}
+.profession-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.profession-pill {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-full);
+  color: var(--text-mid);
+  white-space: nowrap;
+}
+.concept-modal-builds {
+  font-size: 0.78rem;
+  color: var(--text-soft);
+  font-weight: 700;
+  margin-bottom: var(--sp-md);
+}
+.concept-modal-actions {
+  display: flex;
+  justify-content: center;
+}
+.concept-modal-actions .concept-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: white;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  padding: 10px 22px;
+  border-radius: var(--r-full);
+  background: var(--modal-accent, var(--brand-green));
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.concept-modal-actions .concept-link:hover { transform: translateY(-2px); opacity: 0.9; }
+.concept-modal-actions .concept-coming-soon {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--text-soft);
+  padding: 9px 18px;
+  background: var(--bg);
+  border: 1.5px dashed var(--border);
+  border-radius: var(--r-full);
+}
+
+/* ── Small screens: the map scrolls instead ─────── */
+@media (max-width: 720px), (max-height: 560px) {
+  .journey-page { overflow: auto; }
+  .journey-screen { height: auto; min-height: 100vh; }
+  .band-row { flex-direction: column; }
+  .band-side {
+    width: 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 8px;
+    border-right: none;
+    border-bottom: 2px dashed var(--band-color);
+    padding: 0 0 6px;
+    margin-bottom: 6px;
+  }
+  .band-concepts { padding: 4px 0; }
+  .concept-chip { width: 88px; }
+  .journey-topbar { flex-direction: column; align-items: stretch; text-align: center; }
+  .avatar-chip { justify-content: center; }
+}
