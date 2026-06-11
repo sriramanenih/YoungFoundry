@@ -219,6 +219,14 @@
     box-shadow: 0 10px 20px rgba(67,160,71,0.3);
   }
   .convert-btn:active { transform: scale(0.98); }
+  .convert-btn.alt { background: var(--blue); }
+  .convert-btn.alt:hover { box-shadow: 0 10px 20px rgba(30,136,229,0.3); }
+
+  .or-divider {
+    text-align: center; color: var(--muted);
+    font-size: 12px; font-weight: 900;
+    letter-spacing: 1px; margin: 20px 0 16px;
+  }
 
   /* === RESULTS === */
   .results {
@@ -376,6 +384,12 @@
     <button class="tab-btn" data-tab="number" onclick="switchTab('number')">
       <span class="tab-emoji">🔢</span> Number
     </button>
+    <button class="tab-btn" data-tab="ascii" onclick="switchTab('ascii')">
+      <span class="tab-emoji">🔤</span> ASCII
+    </button>
+    <button class="tab-btn" data-tab="unicode" onclick="switchTab('unicode')">
+      <span class="tab-emoji">🌍</span> Unicode
+    </button>
     <button class="tab-btn" data-tab="color" onclick="switchTab('color')">
       <span class="tab-emoji">🎨</span> Color
     </button>
@@ -402,6 +416,32 @@
       <label>Enter a whole number (0 – 99999)</label>
       <input type="number" id="numberInput" placeholder="42" value="42" min="0" max="99999">
       <button class="convert-btn" onclick="convertNumber()">⚡ Convert to Binary!</button>
+    </div>
+  </div>
+
+  <!-- ASCII PANEL -->
+  <div class="panel" id="panel-ascii">
+    <div class="input-card">
+      <label>Text → ASCII codes</label>
+      <textarea id="asciiInput" placeholder="Try typing: Code!" maxlength="200">Hi!</textarea>
+      <button class="convert-btn" onclick="convertAscii()">⚡ Convert to ASCII!</button>
+      <div class="or-divider">— OR —</div>
+      <label>ASCII codes → Text (decimal like <b>72 105 33</b>, or 8-bit binary like <b>01001000</b>)</label>
+      <input type="text" id="asciiCodes" placeholder="72 105 33">
+      <button class="convert-btn alt" onclick="decodeAscii()">🔁 Decode to Text!</button>
+    </div>
+  </div>
+
+  <!-- UNICODE PANEL -->
+  <div class="panel" id="panel-unicode">
+    <div class="input-card">
+      <label>Text or emoji → Unicode code points</label>
+      <textarea id="unicodeInput" placeholder="Try typing: Hi 🚀" maxlength="200">Hi 🚀</textarea>
+      <button class="convert-btn" onclick="convertUnicode()">⚡ Convert to Unicode!</button>
+      <div class="or-divider">— OR —</div>
+      <label>Code point → Character (like <b>U+1F680</b> or decimal <b>128640</b>)</label>
+      <input type="text" id="codepointInput" placeholder="U+1F680">
+      <button class="convert-btn alt" onclick="decodeCodepoint()">🔁 Decode to Character!</button>
     </div>
   </div>
 
@@ -638,6 +678,179 @@ function convertNumber() {
       (num <= 255 ? `Since ${num} fits in 8 bits (0–255), it needs just <strong>1 byte</strong>.` :
        num <= 65535 ? `Since ${num} is bigger than 255, it won't fit in 1 byte — it needs <strong>2 bytes</strong>!` :
        `That's a big number! It needs <strong>${totalBytes} bytes</strong> to store.`),
+  });
+}
+
+function convertAscii() {
+  const text = document.getElementById('asciiInput').value;
+  if (!text) return alert('Type something first!');
+
+  const chars = [...text];
+  const groups = [];
+  let rows = '', nonAscii = 0;
+  chars.forEach(ch => {
+    const code = ch.codePointAt(0);
+    const isAscii = code <= 127;
+    if (isAscii) groups.push(toBin(code));
+    else nonAscii++;
+    rows += `<tr>
+      <td class="char-col">${ch === ' ' ? '␣' : ch.replace(/</g,'&lt;')}</td>
+      <td class="bits-col">${isAscii ? code : '—'}</td>
+      <td class="binary-col">${isAscii ? '0x' + code.toString(16).toUpperCase().padStart(2, '0') : '—'}</td>
+      <td class="binary-col">${isAscii ? toBin(code) : 'not in ASCII — try the Unicode tab!'}</td>
+    </tr>`;
+  });
+
+  const breakdownHtml = `<table class="breakdown">
+    <tr><th>Char</th><th>ASCII Code</th><th>Hex</th><th>Binary</th></tr>
+    ${rows}
+  </table>`;
+
+  renderResults({
+    title: 'Your Text as ASCII Codes',
+    binaryHtml: groups.length ? formatBinaryGroups(groups) :
+      'No ASCII characters found — emoji and accented letters live in Unicode!',
+    stats: [
+      { val: chars.length, label: 'Characters' },
+      { val: chars.length - nonAscii, label: 'ASCII Chars' },
+      { val: nonAscii, label: 'Beyond ASCII' },
+      { val: (groups.length * 8).toLocaleString(), label: 'Total Bits' },
+    ],
+    breakdownHtml,
+    funFact: `ASCII was invented in 1963 and has just <strong>128 characters</strong> (codes 0–127), ` +
+      `each fitting in <strong>7 bits</strong> — computers store them in one 8-bit byte. ` +
+      `Capital <strong>A</strong> is code <strong>65</strong> and lowercase <strong>a</strong> is <strong>97</strong> — ` +
+      `exactly 32 apart, just one flipped bit!`,
+  });
+}
+
+function decodeAscii() {
+  const raw = document.getElementById('asciiCodes').value.trim();
+  if (!raw) return alert('Enter some ASCII codes first — like 72 105 33');
+
+  const tokens = raw.split(/[\s,]+/);
+  const codes = [];
+  for (const t of tokens) {
+    let code;
+    if (/^[01]{7,8}$/.test(t)) code = parseInt(t, 2);
+    else if (/^\d+$/.test(t)) code = parseInt(t, 10);
+    else return alert(`"${t}" is not a valid ASCII code — use numbers 0–127 or 8-bit binary!`);
+    if (code > 127) return alert(`"${t}" is bigger than 127 — that's beyond ASCII! Try the Unicode tab.`);
+    codes.push(code);
+  }
+
+  const text = codes.map(c => String.fromCharCode(c)).join('');
+  const previewHtml = `<div style="font-family:var(--font-mono);font-size:26px;font-weight:700;color:var(--dark);background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;word-break:break-all">${text.replace(/</g,'&lt;')}</div>`;
+
+  const breakdownHtml = `<table class="breakdown">
+    <tr><th>Code</th><th>Char</th><th>Hex</th><th>Binary</th></tr>
+    ${codes.map(c => `<tr>
+      <td class="bits-col">${c}</td>
+      <td class="char-col">${c === 32 ? '␣' : String.fromCharCode(c).replace(/</g,'&lt;')}</td>
+      <td class="binary-col">0x${c.toString(16).toUpperCase().padStart(2, '0')}</td>
+      <td class="binary-col">${toBin(c)}</td>
+    </tr>`).join('')}
+  </table>`;
+
+  renderResults({
+    title: 'Your ASCII Codes, Decoded!',
+    binaryHtml: formatBinaryGroups(codes.map(c => toBin(c))),
+    stats: [
+      { val: codes.length, label: 'Codes Entered' },
+      { val: codes.length, label: 'Characters Made' },
+      { val: (codes.length * 8).toLocaleString(), label: 'Total Bits' },
+      { val: Math.max(...codes), label: 'Biggest Code' },
+    ],
+    breakdownHtml,
+    funFact: `You just did what computers do billions of times every second — turned plain numbers back into text! ` +
+      `The code <strong>${codes[0]}</strong> became "<strong>${(codes[0] === 32 ? '␣' : text[0]).replace(/</g,'&lt;')}</strong>". ` +
+      `Every message you've ever sent travels as numbers like these.`,
+    previewHtml,
+  });
+}
+
+function unicodeRow(ch) {
+  const cp = ch.codePointAt(0);
+  const bytes = new TextEncoder().encode(ch);
+  const bins = Array.from(bytes).map(b => toBin(b)).join(' ');
+  return `<tr>
+    <td class="char-col">${ch === ' ' ? '␣' : ch.replace(/</g,'&lt;')}</td>
+    <td class="bits-col">U+${cp.toString(16).toUpperCase().padStart(4, '0')}</td>
+    <td style="font-weight:800">${cp.toLocaleString()}</td>
+    <td class="binary-col">${bins}</td>
+    <td class="bits-col">${bytes.length} byte${bytes.length > 1 ? 's' : ''}</td>
+  </tr>`;
+}
+
+function convertUnicode() {
+  const text = document.getElementById('unicodeInput').value;
+  if (!text) return alert('Type something first — emoji welcome!');
+
+  const chars = [...text];
+  const bytes = new TextEncoder().encode(text);
+  const groups = Array.from(bytes).map(b => toBin(b));
+  const maxCp = Math.max(...chars.map(c => c.codePointAt(0)));
+
+  const breakdownHtml = `<table class="breakdown">
+    <tr><th>Char</th><th>Code Point</th><th>Decimal</th><th>UTF-8 Binary</th><th>Size</th></tr>
+    ${chars.map(unicodeRow).join('')}
+  </table>`;
+
+  renderResults({
+    title: 'Your Text as Unicode',
+    binaryHtml: formatBinaryGroups(groups),
+    stats: [
+      { val: chars.length, label: 'Code Points' },
+      { val: bytes.length, label: 'UTF-8 Bytes' },
+      { val: (bytes.length * 8).toLocaleString(), label: 'Total Bits' },
+      { val: 'U+' + maxCp.toString(16).toUpperCase().padStart(4, '0'), label: 'Biggest Code Point' },
+    ],
+    breakdownHtml,
+    funFact: `Unicode gives every character on Earth its own number — more than <strong>150,000</strong> so far, ` +
+      `with room for over <strong>1.1 million</strong>! Plain English letters need just <strong>1 byte</strong> in UTF-8, ` +
+      `but emoji like 🚀 need <strong>4 bytes</strong>. That's why emoji "cost" more space in a message!`,
+  });
+}
+
+function decodeCodepoint() {
+  const raw = document.getElementById('codepointInput').value.trim();
+  if (!raw) return alert('Enter a code point first — like U+1F680 or 128640!');
+
+  const tokens = raw.split(/[\s,]+/);
+  const cps = [];
+  for (const t of tokens) {
+    let cp;
+    if (/^(U\+|u\+|0x|0X)[0-9a-fA-F]+$/.test(t)) cp = parseInt(t.replace(/^(U\+|u\+|0x|0X)/, ''), 16);
+    else if (/^\d+$/.test(t)) cp = parseInt(t, 10);
+    else return alert(`"${t}" doesn't look like a code point — try U+1F680 or 128640!`);
+    if (cp > 0x10FFFF || (cp >= 0xD800 && cp <= 0xDFFF)) return alert(`"${t}" is outside the valid Unicode range!`);
+    cps.push(cp);
+  }
+
+  const text = cps.map(c => String.fromCodePoint(c)).join('');
+  const chars = [...text];
+  const bytes = new TextEncoder().encode(text);
+  const previewHtml = `<div style="font-size:44px;text-align:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px;word-break:break-all">${text.replace(/</g,'&lt;')}</div>`;
+
+  const breakdownHtml = `<table class="breakdown">
+    <tr><th>Char</th><th>Code Point</th><th>Decimal</th><th>UTF-8 Binary</th><th>Size</th></tr>
+    ${chars.map(unicodeRow).join('')}
+  </table>`;
+
+  renderResults({
+    title: 'Your Code Points, Decoded!',
+    binaryHtml: formatBinaryGroups(Array.from(bytes).map(b => toBin(b))),
+    stats: [
+      { val: cps.length, label: 'Code Points' },
+      { val: bytes.length, label: 'UTF-8 Bytes' },
+      { val: (bytes.length * 8).toLocaleString(), label: 'Total Bits' },
+      { val: 'U+' + Math.max(...cps).toString(16).toUpperCase().padStart(4, '0'), label: 'Biggest Code Point' },
+    ],
+    breakdownHtml,
+    funFact: `Every emoji you've ever sent is secretly a number! <strong>U+1F680</strong> is the rocket 🚀, ` +
+      `<strong>U+1F600</strong> is the grinning face 😀. Your phone looks up the number and draws the picture — ` +
+      `that's why emoji can look different on different phones.`,
+    previewHtml,
   });
 }
 
